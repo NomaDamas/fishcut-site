@@ -69,16 +69,16 @@
 <h2 id="flow">2. From connecting to uploading</h2>
 <ol class="steps">
 	<li>
-		<h3>Prepare Google access</h3>
-		<p>If your build includes a Google client, you can use it to connect. To configure your own client, enable YouTube Data API v3 in Google Cloud, create a desktop OAuth client and import its JSON file with <code>fishcut publish app import-google --file &lt;file&gt;</code>.</p>
+		<h3>Open the Publish panel</h3>
+		<p>Select Publish in the editor. The macOS app with a built-in Google client can connect directly. If you use your own desktop OAuth client, import its JSON file with <code class="command">fishcut publish app import-google --file &lt;file&gt;</code>.</p>
 	</li>
 	<li>
-		<h3>Connect with Google</h3>
-		<p>Choose YouTube under Publishing in Settings. Select revenue or post management in the connection options if needed.</p>
-		<p>In your default browser, check the Google account, app name and requested permissions and decide whether to grant access. The result returns to a one-time address on your computer.</p>
+		<h3>Connect YouTube</h3>
+		<p>Read the fishcut Privacy Policy, fishcut Terms of Service and YouTube Terms of Service before connecting. The account owner grants access to the Google account.</p>
+		<p>Select “YouTube 연결” (Connect YouTube) in the Publish panel. Google sign-in opens in your default browser. Choose an account and check the app name and the permissions in section 3. If you allow access, the editor receives the result at a temporary local address using PKCE and a state check.</p>
 		<figure>
-			<img src="{{root}}assets/shots/channel-connect-dark.webp" width="2000" height="1250" alt="The channel management window. Below the example channel's profile, the Google connection section has 'Connect with Google' and 'Refresh connection status' buttons and a note to add an OAuth client first." loading="lazy" />
-			<figcaption>This example shows an earlier version. Menus and button names can differ.</figcaption>
+			<img src="{{root}}assets/shots/channel-connect-dark.webp" width="384" height="190" alt="The channel section of the Publish panel has buttons to connect YouTube, Instagram and TikTok." loading="lazy" />
+			<figcaption>The Publish panel before connecting any accounts. Choose Connect YouTube, then select your Google account in the browser.</figcaption>
 		</figure>
 	</li>
 	<li>
@@ -87,16 +87,16 @@
 	</li>
 	<li>
 		<h3>Review the upload settings</h3>
-		<p>Check the video, channel, title, description, tags, visibility, audience and synthetic content settings. Choose a future time for scheduled publication.</p>
-		<p>The review includes channel defaults and required credits. Review again if the file, copy or settings change.</p>
+		<p>Choose a connected channel and enter the title and description. Check the visibility, audience, synthetic content disclosure and scheduling options for the upload.</p>
+		<p>Select “검토” (Review). Check the video file, channel and final post text. If the review identifies a problem, correct it and run the review again.</p>
 		<figure>
-			<img src="{{root}}assets/shots/upload-settings-dark.webp" width="2000" height="1250" alt="The YouTube upload window. The example channel is on the left. On the right are fields for video title, description, tags, visibility, category, made for kids, synthetic content, and scheduled publish time, with a 'Review upload settings' button." loading="lazy" />
-			<figcaption>These settings illustrate an earlier version. The publishing panel offers immediate upload and scheduled publication.</figcaption>
+			<img src="{{root}}assets/shots/upload-settings-dark.webp" width="384" height="160" alt="Title and description fields above the Review and Publish as reviewed buttons." loading="lazy" />
+			<figcaption>Sample post text. Review and publishing are disabled because this demo has no connected channel.</figcaption>
 		</figure>
 	</li>
 	<li>
-		<h3>Review and publish</h3>
-		<p>In the publishing panel, review the content and choose to send it. The CLI takes the same file and settings with the approval hash from the review. When you request an upload, an agent can use this process to send the video with <code>youtube.upload</code>.</p>
+		<h3>A person checks and uploads</h3>
+		<p>Check the notices about the YouTube Terms of Service, Community Guidelines, copyright and privacy. In the app, select “검토한 그대로 올리기” (Publish as reviewed) to submit the reviewed upload using <code>youtube.upload</code>.</p>
 	</li>
 	<li>
 		<h3>Check the status after upload</h3>
@@ -157,7 +157,7 @@
 <ol class="steps">
 	<li>
 		<h3>Connect an account</h3>
-		<p>The account owner grants access in the default browser. For built-in apps the operator’s auth relay (<code>auth.fishcut.aidenahn.com</code>) exchanges codes and handles TikTok refresh and revocation. It does not store tokens. The result returns to your computer (<code>127.0.0.1</code>).</p>
+		<p>Choose TikTok or Instagram in the Publish panel. The account owner grants access in the default browser. For built-in apps the operator’s auth relay (<code>auth.fishcut.aidenahn.com</code>) exchanges codes and handles TikTok refresh and revocation. It does not store tokens. The result returns to your computer (<code>127.0.0.1</code>).</p>
 	</li>
 	<li>
 		<h3>Review and upload</h3>
@@ -166,7 +166,7 @@
 	</li>
 	<li>
 		<h3>Read metrics</h3>
-		<p>Metrics reads posts and performance for connected accounts. TikTok also provides the bio, verification badge and profile link. With separately authorized TikTok Business credentials for the same account, fishcut reads watch time, completion rate and traffic sources for matching videos. With permission, Instagram supports insights, reading comments, and sending reviewed replies and moderation requests.</p>
+		<p>Metrics reads posts and performance for connected accounts. Channel settings also show the bio, verification badge and profile link when provided by TikTok. With separately authorized TikTok Business credentials for the same account, fishcut reads watch time, completion rate and traffic sources for matching videos. With permission, Instagram supports insights, reading comments, and sending reviewed replies and moderation requests.</p>
 		<p>Discovery supports YouTube API key searches, Instagram public professional accounts and hashtags, TikTok public link lookup and trending video search. Opting into Instagram audio or hashtag search also saves a Facebook user token in Keychain. TikTok trending video search requires separate Discovery approval, an advertiser ID and a dedicated token.</p>
 	</li>
 	<li>

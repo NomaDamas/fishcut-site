@@ -145,16 +145,16 @@
 <h2 id="flow">2. 연결부터 업로드까지</h2>
 <ol class="steps">
 	<li>
-		<h3>Google 연결 준비</h3>
-		<p>설치한 버전에 내장 Google 클라이언트가 있으면 그대로 연결합니다. 직접 구성하려면 Google Cloud에서 YouTube Data API v3를 켜고 데스크톱 OAuth 클라이언트를 만듭니다. 받은 JSON 파일을 <code>fishcut publish app import-google --file &lt;파일&gt;</code>로 가져옵니다.</p>
+		<h3>게시 패널 열기</h3>
+		<p>편집기에서 게시를 선택합니다. 내장 Google 클라이언트가 있는 macOS 앱에서는 바로 YouTube 연결을 시작할 수 있습니다. 자체 클라이언트를 쓰는 경우 데스크톱 앱용 JSON 파일을 <code class="command">fishcut publish app import-google --file &lt;파일&gt;</code>&#x2060;로 등록합니다.</p>
 	</li>
 	<li>
-		<h3>Google로 연결</h3>
-		<p>설정의 게시 구역에서 YouTube 연결을 선택합니다. 수익이나 게시물 관리가 필요하면 연결 옵션에서 해당 항목을 선택하세요.</p>
-		<p>기본 브라우저에서 Google 계정, 앱 이름과 요청 권한을 확인하고 직접 허용합니다. 결과는 이 컴퓨터의 일회용 주소로 돌아옵니다.</p>
+		<h3>YouTube 연결</h3>
+		<p>연결하기 전에 fishcut 개인정보처리방침과 이용약관, YouTube 서비스 약관을 확인합니다. Google 계정의 접근 권한은 계정 소유자가 직접 허용합니다.</p>
+		<p>게시 패널에서 “YouTube 연결”을 누르면 기본 브라우저에서 Google 로그인이 열립니다. 계정을 선택하고 앱 이름과 아래 3절의 권한을 확인합니다. 허용하면 편집기가 이 컴퓨터의 임시 주소로 결과를 받습니다(PKCE, state 검사).</p>
 		<figure>
-			<img src="../assets/shots/channel-connect-dark.webp" width="2000" height="1250" alt="채널 관리 창. 예시 채널의 프로필 아래 Google 연결 칸에 'Google로 연결'과 '연결 상태 새로고침' 버튼이 있고, OAuth 클라이언트를 먼저 넣으라는 안내가 보입니다." loading="lazy" />
-			<figcaption>이전 버전의 연결 화면입니다. 설치한 버전에 따라 메뉴와 버튼 이름이 다릅니다.</figcaption>
+			<img src="../assets/shots/channel-connect-dark.webp" width="384" height="190" alt="게시 패널의 채널 영역에 YouTube 연결, Instagram 연결, TikTok 연결 버튼이 있습니다." loading="lazy" />
+			<figcaption>연결한 채널이 없는 게시 패널입니다. YouTube 연결을 선택하면 브라우저에서 Google 계정을 고릅니다.</figcaption>
 		</figure>
 	</li>
 	<li>
@@ -163,16 +163,16 @@
 	</li>
 	<li>
 		<h3>업로드 설정 검토</h3>
-		<p>영상과 채널, 제목, 설명, 태그, 공개 범위, 아동용 및 합성 콘텐츠 설정을 확인합니다. 공개를 예약하려면 미래 시각을 지정합니다.</p>
-		<p>검토 결과에는 채널 기본값과 필요한 출처 표기를 반영한 내용이 나옵니다. 파일, 글이나 게시 설정을 바꾸면 다시 검토하세요.</p>
+		<p>연결한 채널을 선택하고 게시 글의 제목과 설명을 작성합니다. 공개 범위, 아동용 여부, 합성 콘텐츠 여부와 예약 시각 등 게시 설정을 확인합니다.</p>
+		<p>“검토”를 누르고 올릴 파일과 채널, 최종 문구를 확인합니다. 검토에서 문제가 발견되면 해당 항목을 수정한 뒤 다시 검토합니다.</p>
 		<figure>
-			<img src="../assets/shots/upload-settings-dark.webp" width="2000" height="1250" alt="YouTube 업로드 창. 왼쪽에 예시 채널, 오른쪽에 영상 제목, 설명, 태그, 공개 상태, 카테고리, 아동용 콘텐츠, 합성 콘텐츠, 공개 예정 시각 입력 칸과 '업로드 설정 검토' 버튼이 있습니다." loading="lazy" />
-			<figcaption>이전 버전의 YouTube 설정 예시입니다. 현재 게시 패널에서 지금 올리기와 예약 공개를 선택할 수 있습니다.</figcaption>
+			<img src="../assets/shots/upload-settings-dark.webp" width="384" height="160" alt="게시 글의 제목과 설명 아래 검토와 검토한 그대로 올리기 버튼이 있습니다." loading="lazy" />
+			<figcaption>제목과 설명을 입력한 예시입니다. 이 화면에서는 채널을 연결하지 않아 검토와 게시 버튼이 비활성화돼 있습니다.</figcaption>
 		</figure>
 	</li>
 	<li>
-		<h3>검토 후 게시</h3>
-		<p>게시 패널에서 검토한 내용을 확인하고 전송을 선택합니다. CLI에서는 같은 파일과 설정에 검토 결과의 승인 해시를 함께 전달합니다. 에이전트에게 게시를 요청하면 이 절차를 통해 <code>youtube.upload</code> 권한으로 전송할 수 있습니다.</p>
+		<h3>사람이 확인하고 업로드</h3>
+		<p>YouTube 서비스 약관, 커뮤니티 가이드, 저작권과 개인정보 보호에 관한 고지를 확인합니다. 앱에서는 검토를 마친 뒤 “검토한 그대로 올리기”를 누르면 <code>youtube.upload</code> 권한으로 검토한 내용을 전송합니다.</p>
 	</li>
 	<li>
 		<h3>업로드 뒤 상태 확인</h3>
@@ -233,7 +233,7 @@
 <ol class="steps">
 	<li>
 		<h3>계정 연결</h3>
-		<p>기본 브라우저에서 계정 소유자가 직접 허용합니다. 내장 앱으로 연결할 때 운영자의 인증 중계 서버(<code>auth.fishcut.aidenahn.com</code>)가 코드 교환과 TikTok 토큰 갱신, 폐기를 처리합니다. 토큰은 중계 서버에 저장하지 않으며 연결 결과는 이 컴퓨터(<code>127.0.0.1</code>)로 돌아옵니다.</p>
+		<p>게시 패널에서 TikTok 또는 Instagram 연결을 선택하면 기본 브라우저가 열립니다. 계정 소유자가 직접 권한을 허용합니다. 내장 앱으로 연결할 때 운영자의 인증 중계 서버(<code>auth.fishcut.aidenahn.com</code>)가 코드 교환과 TikTok 토큰 갱신, 폐기를 처리합니다. 토큰은 중계 서버에 저장하지 않으며 연결 결과는 이 컴퓨터(<code>127.0.0.1</code>)로 돌아옵니다.</p>
 	</li>
 	<li>
 		<h3>검토와 업로드</h3>
@@ -242,7 +242,7 @@
 	</li>
 	<li>
 		<h3>지표 읽기</h3>
-		<p>지표 화면은 연결한 계정의 게시물과 성과를 읽습니다. TikTok은 프로필 소개글, 인증 배지와 링크도 표시합니다. 별도로 허용한 TikTok Business 토큰을 연결 채널과 같은 계정으로 설정하면 일치하는 영상의 시청 시간, 완주율과 유입 경로를 추가로 읽습니다. Instagram은 허용한 경우 인사이트와 댓글을 읽고, 검토한 답글이나 댓글 관리 요청을 보냅니다.</p>
+		<p>지표 화면은 연결한 계정의 게시물과 성과를 읽습니다. TikTok이 제공한 경우 채널 설정에서 소개글, 인증 배지와 프로필 링크도 볼 수 있습니다. 별도로 허용한 TikTok Business 토큰을 연결 채널과 같은 계정으로 설정하면 일치하는 영상의 시청 시간, 완주율과 유입 경로를 추가로 읽습니다. Instagram은 허용한 경우 인사이트와 댓글을 읽고, 검토한 답글이나 댓글 관리 요청을 보냅니다.</p>
 		<p>공개 영상 탐색에는 YouTube 검색 키, Instagram 공개 프로 계정 조회와 해시태그 검색, TikTok 공개 링크 정보 조회와 인기 영상 검색이 있습니다. Instagram 음원 또는 해시태그 검색을 선택하면 Facebook 사용자 토큰도 키체인에 보관합니다. TikTok 인기 영상 검색은 별도 Discovery 승인과 광고주 ID 및 전용 토큰이 필요합니다.</p>
 	</li>
 	<li>

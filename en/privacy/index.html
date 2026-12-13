@@ -127,7 +127,7 @@
 <p>Permissions fishcut asks TikTok for:</p>
 <ul>
 	<li><code>user.info.basic</code> identifies the account by name and ID.</li>
-	<li><code>user.info.profile</code> lets fishcut show the bio, verification badge and profile link in channel settings.</li>
+	<li><code>user.info.profile</code> lets fishcut show the bio, verification badge and profile link in channel settings when provided by TikTok.</li>
 	<li><code>user.info.stats</code>: to show the follower count, following count, total likes and video count on the Metrics screen.</li>
 	<li><code>video.list</code>: to read the account's list of videos and each video's numbers for the Metrics screen.</li>
 	<li><code>video.upload</code>: to send drafts to your inbox.</li>
@@ -151,7 +151,7 @@
 		<tr><th scope="col">Information</th><th scope="col">Source</th><th scope="col">Where it is stored</th></tr>
 	</thead>
 	<tbody>
-		<tr><td>TikTok access and refresh tokens, account ID and name, bio, verification badge and profile link</td><td>TikTok sign-in and user information API</td><td>Tokens in macOS Keychain, account data in the local state folder</td></tr>
+		<tr><td>TikTok access and refresh tokens, account ID and name, plus bio, verification badge and profile link when provided</td><td>TikTok sign-in and user information API</td><td>Tokens in macOS Keychain, account data in the local state folder</td></tr>
 		<tr><td>TikTok account metrics (follower count, following count, total likes, video count) and video metrics (title, description, posted time, views, likes, comments, shares, insights)</td><td>TikTok APIs. The Business API only when the account owner has authorized it</td><td>The state folder on this computer</td></tr>
 		<tr><td>Facebook Page ID and name, and the ID and username of the linked Instagram account</td><td>Meta Graph API, after you log in with Facebook</td><td>The state folder on this computer</td></tr>
 		<tr><td>Facebook Page token and optional user token</td><td>Meta sign-in</td><td>macOS Keychain</td></tr>
