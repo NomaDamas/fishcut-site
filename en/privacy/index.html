@@ -76,10 +76,10 @@
       <article class="doc">
 <h1>Privacy Policy</h1>
 <p class="lede">This policy explains what information fishcut stores, where it stores it, and what it uses it for. fishcut is software that runs on your computer, and the operator does not store your videos, tokens or metrics.</p>
-<p class="meta">Effective <time datetime="2026-10-27">2026-10-27</time> / Last updated <time datetime="2026-11-27">2026-11-27</time></p>
+<p class="meta">Effective <time datetime="2026-10-27">2026-10-27</time> / Last updated <time datetime="2026-12-13">2026-12-13</time></p>
 
 <aside class="note">
-	<p>This policy describes the running version and its limits. Automatic deletion and Google checks cannot run on a stopped or sleeping computer. Publishing this policy does not mean that Google, Meta or TikTok has approved the app or granted an exception to offline deletion deadlines. See section 8 for operating conditions and section 7 for storage protection.</p>
+	<p>These features depend on the installed version, platform review and permissions granted to the account. Automatic cleanup runs only while the software is running. Sections 7 and 8 explain storage and retention.</p>
 </aside>
 
 <nav class="toc" aria-label="Contents of this page">
@@ -105,40 +105,44 @@
 <h2 id="scope">1. Where this policy applies</h2>
 <p>This policy applies to fishcut (the desktop app and the command-line tool), an Apache-2.0 open source macOS desktop video editor, and to this website. fishcut is operated by 에이든 (Aiden), a sole proprietorship represented by 안승원 (Seungwon Ahn). Business details are on the <a href="https://www.aidenahn.com/business" target="_blank" rel="noopener">operator page</a>.</p>
 <ul>
-	<li>fishcut runs on your computer. Your videos, projects, tokens and metrics are stored on this computer and are not sent to the operator's servers. The only server the operator runs is the auth relay used to connect Instagram and TikTok, described in section 3.</li>
+	<li>Videos, projects and metrics are stored on this computer. When you use the operator’s Instagram or TikTok connection, the auth relay described in section 3 processes sign-in data and tokens.</li>
 	<li>When you connect through the Google Cloud project that the operator registered, the Google consent screen shows the app name fishcut, and this policy applies.</li>
 	<li>Instagram and TikTok connections use a Meta app and a TikTok app that the operator registered, or apps you registered yourself and entered in fishcut. The consent screens of those services show the app's name, and this policy applies.</li>
 	<li>When you connect with an OAuth client you created yourself, you manage that Google Cloud project. In that case too, the fishcut software handles information in the way this policy describes.</li>
 </ul>
 
 <h2 id="youtube">2. Use of YouTube API Services</h2>
-<p>fishcut uses YouTube API Services to check the YouTube channel you connected and to upload the videos you have checked. When you use the YouTube features, the <a href="https://www.google.com/policies/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> also applies. The YouTube Terms of Service are covered in the <a href="../terms/">Terms of Service</a>.</p>
+<p>fishcut uses YouTube API Services to check channel and video details, publish and manage videos and read metrics. Public video searches use a separate API key. The <a href="https://www.google.com/policies/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> applies to YouTube features. Our <a href="../terms/">Terms of Service</a> cover the YouTube Terms of Service.</p>
 
 <h2 id="meta-tiktok">3. Use of Instagram, Facebook and TikTok APIs</h2>
-<p>Instagram and TikTok connections are optional. If you do not connect these accounts, fishcut does not handle the information below. When you connect one, fishcut posts the videos you have checked to that account, and reads the performance of the videos you posted and of the account to show it on the Metrics screen. When you use these features, the <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Meta Privacy Policy</a> and the <a href="https://www.tiktok.com/legal/page/row/privacy-policy/en" target="_blank" rel="noopener">TikTok Privacy Policy</a> also apply, together with each platform's terms for developers.</p>
+<p>Instagram and TikTok connections are optional. Publishing, analytics for connected accounts and public video discovery have different access requirements. The relevant platform’s developer terms and the <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Meta Privacy Policy</a> or <a href="https://www.tiktok.com/legal/page/row/privacy-policy/en" target="_blank" rel="noopener">TikTok Privacy Policy</a> apply.</p>
 
 <h3 id="tiktok-data">TikTok</h3>
-<p>fishcut uses TikTok for two things: uploading and reading metrics.</p>
+<p>You choose whether to connect an account, add video analytics or search for public videos.</p>
 <ul>
-	<li>Upload: it sends the video for which you pressed the confirm button to the connected account through the TikTok Content Posting API. The default is to send it to your TikTok inbox as a draft (<code>video.upload</code>). It posts directly to your profile (<code>video.publish</code>) only if you turned that on separately when you connected, and in that case you choose who can see the video yourself, with no default. You finish an inbox draft in the TikTok app, where you set the caption and who can see it.</li>
-	<li>Reading metrics: the Metrics screen reads and shows only the metrics of the connected TikTok account itself. Through the TikTok Display API it reads the account's follower count, following count, total likes and video count, and each video's views, likes, comments and shares. When the account owner has authorized access through the TikTok API for Business (Accounts API), it also reads the profile metrics and video insights of that same account (views, likes, comments, shares, average watch time, completion rate and traffic sources) through that API. That access starts only after the account owner authorizes it on TikTok's consent screen, and the owner can revoke it on TikTok at any time.</li>
+	<li>The TikTok Content Posting API sends an inbox draft by default (<code>video.upload</code>). You set the caption and visibility and publish it in TikTok. Direct Post (<code>video.publish</code>) requires app and account authorization. fishcut checks the account’s duration limit, visibility choices and settings for comments, Duet and Stitch. You review the video, choose visibility and disclosures, and agree to music usage and any applicable branded content policy before posting.</li>
+	<li>The Display API provides the connected account’s follower, following, total like and video counts, plus views, likes, comment counts and shares on its public videos. fishcut shows these on the Metrics screen.</li>
+	<li>Additional video analytics through the TikTok API for Business Accounts API require the account owner’s authorization and a separate access token. You specify the connected channel ID and Business account ID. fishcut joins data such as average watch time, completion rate, reach, saves, traffic sources and audience breakdowns only for matching video IDs in both lists.</li>
 </ul>
 <p>Permissions fishcut asks TikTok for:</p>
 <ul>
-	<li><code>user.info.basic</code>: to show the name and ID of your account.</li>
+	<li><code>user.info.basic</code> identifies the account by name and ID.</li>
+	<li><code>user.info.profile</code> lets fishcut show the bio, verification badge and profile link in channel settings.</li>
 	<li><code>user.info.stats</code>: to show the follower count, following count, total likes and video count on the Metrics screen.</li>
 	<li><code>video.list</code>: to read the account's list of videos and each video's numbers for the Metrics screen.</li>
 	<li><code>video.upload</code>: to send drafts to your inbox.</li>
 	<li><code>video.publish</code>: requested only if you turn on direct posting when you connect.</li>
 </ul>
-<p>fishcut does not read information that needs the <code>user.info.profile</code> permission, such as the profile bio, or TikTok messages or other people's account information.</p>
+<p>fishcut does not read TikTok messages. On request, it uses oEmbed without signing in to look up the title and author of a public link. Trending video searches require separate Discovery API access, an advertiser ID and an advertiser-authorized token. fishcut finds public video links for trending hashtags in the selected country and period and records the links, source and retrieval time. These searches do not download videos or retrieve individual video metrics.</p>
 
 <h3 id="instagram-data">Instagram and Facebook</h3>
 <ul>
-	<li>Upload: it posts the video you have checked as a reel to the Instagram professional account you connect, using the Instagram API with Facebook Login for Business. A reel is public as soon as it is published. Instagram does not accept a direct file transfer for reels longer than about 50 seconds, so only if you connected Google Drive, fishcut uploads the video to your Google Drive (<code>drive.file</code>), shares it so that anyone with the link can view it, and sends that address to Instagram.</li>
-	<li>Reading metrics: it reads the connected account's list of posts with likes, comment counts and follower count, and the insights of reels and of the account (views, reach, average watch time and so on). If you allowed the comment-reading permission, it also reads the text of comments on your posts, and it neither reads nor stores the names of the people who wrote them.</li>
-	<li>Permissions: <code>instagram_basic</code>, <code>instagram_content_publish</code>, <code>pages_read_engagement</code> and <code>pages_show_list</code> are used to find the Facebook Pages you manage and the Instagram accounts linked to them, and to post reels. <code>instagram_manage_insights</code> and <code>instagram_manage_comments</code> are optional permissions used to read metrics.</li>
-	<li>fishcut does not read your Facebook or Instagram messages or friends. When you register a public business account as a followed account in reference discovery and press refresh, it can read that account's reels (the first line of the caption, posted date, views, likes and comment counts) through the official Instagram API. These values are saved on this computer as your reference candidates, not as metrics of the connected account.</li>
+	<li>fishcut posts Reels to the Instagram professional account connected through Facebook Login for Business. Trial Reels reach non-followers first. Depending on your selection, you share with followers manually in Instagram or Instagram shares automatically based on performance. The chosen cover URL or frame time, collaborators, audio and volume settings also go to Meta.</li>
+	<li>Google Drive is a separate connection. When connected, fishcut uploads a copy of every video selected for Instagram to Drive, regardless of duration, makes it viewable by anyone with the link and sends that URL to Meta. Otherwise it sends the file directly to Meta from this computer.</li>
+	<li>fishcut reads posts, likes, comment counts, followers, views, reach, watch time and account insights. With comment management access, you can read comments and their IDs, reply to a selected comment, hide it, show it again or delete it.</li>
+	<li><code>instagram_basic</code>, <code>instagram_content_publish</code>, <code>pages_read_engagement</code> and <code>pages_show_list</code> identify Pages and Instagram accounts and allow Reel publishing. <code>instagram_manage_insights</code> enables insights and <code>instagram_manage_comments</code> enables reading and managing comments.</li>
+	<li>When you add a public professional account and request a refresh, Business Discovery reads Reel links, the first caption line, publication date and public counts. Hashtag search requires Meta public content access. It saves links, first caption lines, dates, likes and comment counts from top Reels as reference candidates.</li>
+	<li>Only when you opt into audio or hashtag search during connection does fishcut keep a Facebook user token alongside the Page token in Keychain. Audio search sends the search term and audio type to Meta and requests trending audio if you leave the term blank. fishcut does not read your Facebook or Instagram messages or friends list.</li>
 </ul>
 
 <h3 id="relay">Information stored and the auth relay</h3>
@@ -147,10 +151,11 @@
 		<tr><th scope="col">Information</th><th scope="col">Source</th><th scope="col">Where it is stored</th></tr>
 	</thead>
 	<tbody>
-		<tr><td>TikTok access token, refresh token (in the form sealed by the auth relay), account ID (open ID) and display name</td><td>Issued by TikTok when you connect, and the TikTok user info API</td><td>Tokens in the macOS Keychain; account ID and display name in the fishcut state folder on this computer</td></tr>
+		<tr><td>TikTok access and refresh tokens, account ID and name, bio, verification badge and profile link</td><td>TikTok sign-in and user information API</td><td>Tokens in macOS Keychain, account data in the local state folder</td></tr>
 		<tr><td>TikTok account metrics (follower count, following count, total likes, video count) and video metrics (title, description, posted time, views, likes, comments, shares, insights)</td><td>TikTok APIs. The Business API only when the account owner has authorized it</td><td>The state folder on this computer</td></tr>
 		<tr><td>Facebook Page ID and name, and the ID and username of the linked Instagram account</td><td>Meta Graph API, after you log in with Facebook</td><td>The state folder on this computer</td></tr>
-		<tr><td>Facebook Page access token (long-lived token)</td><td>Issued by Meta from your login</td><td>macOS Keychain</td></tr>
+		<tr><td>Facebook Page token and optional user token</td><td>Meta sign-in</td><td>macOS Keychain</td></tr>
+		<tr><td>TikTok Business analytics token and Discovery advertiser token, and the IDs for each</td><td>Configured separately by you</td><td>Tokens in macOS Keychain or your environment, IDs in your environment</td></tr>
 		<tr><td>Instagram posts, metrics and, if you allowed it, comment text</td><td>Meta Graph API</td><td>The state folder on this computer</td></tr>
 		<tr><td>Meta app and TikTok app credentials (if you use your own app client)</td><td>Added by you, or taken from environment variables you set</td><td>App secrets in the macOS Keychain; other values in the state folder or your environment</td></tr>
 		<tr><td>Upload settings (the caption and other fields you enter) and upload results (status and post address)</td><td>Entered by you, and the responses from Meta and TikTok</td><td>The state folder on this computer</td></tr>
@@ -158,29 +163,32 @@
 </table>
 <ul>
 	<li>While fishcut is running, it reads the metrics of the connected accounts every 6 hours, and right away when you press the sync button on the Metrics screen. When you disconnect a TikTok or Instagram account, it stops reading.</li>
-	<li>Requests to upload videos and to read metrics go directly from your computer to Meta (<code>graph.facebook.com</code>, <code>rupload.facebook.com</code>) and TikTok (<code>open.tiktokapis.com</code>) over HTTPS. Videos and metrics do not pass through the operator's servers.</li>
-	<li>Auth relay (<code>auth.fishcut.aidenahn.com</code>): the client secrets of the TikTok and Instagram apps cannot be put in the app, so this server, run by the operator, only exchanges the login code for tokens and refreshes and revokes TikTok tokens when you connect. It seals the TikTok refresh token before returning it, so only the sealed value is stored on your computer. This server does not store tokens, login codes, videos, metrics or personal information, and it does not log the content of requests. All it keeps is the number of requests per path with the result code, and pseudonymous account and device IDs used to stop abuse, for 3 months. In the advanced settings you can connect with an app client you registered yourself and skip this server.</li>
-	<li>fishcut does not sell the information it reads from TikTok, Instagram or Facebook, and does not share it with third parties. The operator does not receive it, so it is not combined across users, and it is not used for creator discovery, ranking, advertising, profiling, credit assessment, or training AI or machine learning models. Metrics are used only to show them on the Metrics screen to the owner of the connected account.</li>
+	<li>Video transfers, including those using Google Drive, post management and analytics requests use HTTPS between your computer and the relevant services. The auth relay does not handle videos or metrics.</li>
+	<li>For the built-in Instagram and TikTok apps, the operator’s auth relay (<code>auth.fishcut.aidenahn.com</code>) redirects you to consent and exchanges sign-in codes for tokens. It encrypts the Instagram response for the computer that initiated sign-in. It returns a TikTok refresh token sealed to the account and device and handles refresh and revocation. You can bypass the relay by using your own registered app.</li>
+	<li>The relay application does not store login codes, tokens, raw account IDs, IP addresses or request bodies. It limits requests by address and account to prevent abuse. Cloudflare Workers Analytics Engine retains the route, platform, result code and, when available, pseudonymous account and device IDs for three months. See the <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare Privacy Policy</a> for the infrastructure provider’s practices.</li>
+	<li>The operator does not sell connected-account metrics, combine them across users or use them for advertising, profiling, credit assessment or AI training. Searching public videos is a separate user action.</li>
 	<li>If you have an AI agent read the metrics, the service of that agent's provider may receive what it reads. You decide which agent to use and whether to have it read metrics (section 6). fishcut does not pass tokens to agents.</li>
 	<li>You can revoke TikTok access directly on TikTok. Remove fishcut in <a href="https://www.tiktok.com/setting" target="_blank" rel="noopener">TikTok settings</a>, or in the TikTok app under Settings, Security, Manage app permissions. Deletion and revocation are described in section 9.</li>
 </ul>
 <p>Retention is described in section 8, and deletion and revoking access in section 9.</p>
 
 <h2 id="collect">4. Information fishcut accesses and stores</h2>
-<p>YouTube upload is optional. If you do not connect a Google account, fishcut does not handle any of the Google-related information below. Information handled for Instagram and TikTok is listed in section 3.</p>
+<p>YouTube, Google Drive and the API key for public YouTube search are separate choices. See section 3 for Instagram and TikTok.</p>
 <table>
 	<thead>
 		<tr><th scope="col">Information</th><th scope="col">Source</th><th scope="col">Where it is stored</th></tr>
 	</thead>
 	<tbody>
-		<tr><td>Google OAuth tokens (refresh token, access token)</td><td>Issued by Google when you connect your Google account</td><td>macOS Keychain</td></tr>
+		<tr><td>YouTube and Drive refresh tokens</td><td>Issued by Google when you connect</td><td>macOS Keychain</td></tr>
 		<tr><td>ID and name of the connected YouTube channel</td><td>YouTube Data API (<code>youtube.readonly</code>)</td><td>The fishcut state folder on this computer</td></tr>
 		<tr><td>ID, visibility status, scheduled time, and upload progress of uploaded videos</td><td>YouTube Data API (<code>youtube.upload</code>, <code>youtube.readonly</code>)</td><td>Same folder</td></tr>
-		<tr><td>YouTube metrics (list of videos, views, likes, comment counts, average watch time, audience retention, subscriber count)</td><td>YouTube Data API and YouTube Analytics API (<code>youtube.readonly</code>, <code>yt-analytics.readonly</code>)</td><td>Same folder</td></tr>
-		<tr><td>Upload session URL, duplicate-upload fingerprint, actual channel verification time, and pending revocation time</td><td>Google responses and local upload processing</td><td>Same folder</td></tr>
-		<tr><td>Upload settings (title, description, tags, visibility, category, made for kids, synthetic content, scheduled time)</td><td>Entered by you</td><td>Same folder</td></tr>
-		<tr><td>OAuth client file</td><td>Added by you</td><td>Same folder</td></tr>
-		<tr><td>Policy-acceptance revision and time</td><td>Recorded when a person explicitly accepts in the editor</td><td>Same folder</td></tr>
+		<tr><td>Title, description, tags, category, schedule, thumbnail, captions, comment text and author display names</td><td>You and the YouTube API. Editing videos, adding captions and posting or moderating comments use optional <code>youtube.force-ssl</code> access</td><td>Processed locally. Approved changes go to YouTube</td></tr>
+		<tr><td>Video revenue reports</td><td>Optional <code>yt-analytics-monetary.readonly</code></td><td>Local state folder</td></tr>
+		<tr><td>Drive account name and email, file ID and share link</td><td>Optional Drive API (<code>drive.file</code>)</td><td>Account details and file ID on this computer, video copy in your Drive</td></tr>
+		<tr><td>YouTube channel and video metrics, traffic sources, audience breakdowns, impressions and thumbnail click-through rate</td><td>YouTube Data, Analytics and Reporting APIs (<code>youtube.readonly</code>, <code>yt-analytics.readonly</code>)</td><td>Local state folder</td></tr>
+		<tr><td>Your own Google app client ID and secret</td><td>Imported settings</td><td>ID in the state folder, secret in Keychain. You can also use environment variables</td></tr>
+		<tr><td>Public video links, sources, available titles and metrics, search history and notes</td><td>APIs, public feeds and your input</td><td>Local state folder</td></tr>
+		<tr><td>Authored copy, scheduling details and file hashes</td><td>Your input and local publishing</td><td>Local state folder</td></tr>
 		<tr><td>Project files (scripts, voice, images, render output)</td><td>Made by you and the AI agents you connect</td><td>A work folder you choose</td></tr>
 	</tbody>
 </table>
@@ -189,69 +197,71 @@
 <h2 id="use">5. How fishcut uses the information</h2>
 <ul>
 	<li>It shows the name of the channel or account you are about to upload to, so you can confirm that it is the right one.</li>
-	<li>It uploads the video for which you pressed the confirm button to the connected channel (YouTube, Instagram or TikTok), with the settings you chose.</li>
-	<li>After a scheduled upload, it checks the video's visibility status and scheduled time again and shows whether they match your request. For an unscheduled upload, it records the upload response as the result.</li>
+	<li>fishcut publishes approved videos with your settings or saves a schedule for this computer to send them later.</li>
+	<li>YouTube receives the private video and scheduled time. The recorded time does not confirm publication. You can look up the current status and review a change or cancellation.</li>
 	<li>It reads the metrics of the videos you posted and of the connected accounts and shows them on the Metrics screen, so you can see how your videos performed.</li>
-	<li>It lets the AI agents you call through the fishcut CLI and skills read the name of the connected channel and the upload records, so they can help you plan videos and prepare uploads (section 6).</li>
+	<li>fishcut finds public videos and audio on request and lets you review changes to video details, thumbnails, captions and comments. It shares copies for Instagram delivery when Drive is connected.</li>
+	<li>AI agents you invoke can use the CLI to read channel names and publishing records to help you plan and publish content (section 6).</li>
 </ul>
 <p>fishcut does not use this information for advertising, profiling, sale, or credit assessment.</p>
 
 <h2 id="share">6. Sharing and transfer</h2>
 <ul>
-	<li>fishcut does not send the information above to the operator's servers. Logins through the auth relay in section 3, requests to Google, Meta and TikTok, and transfers to AI agents and voice providers you connect are described below.</li>
+	<li>The operator’s relay handles sign-in requests as described in section 3. The services and providers you select receive the information needed for each feature.</li>
 	<li>YouTube channel checks, uploads and metric reads go directly from your computer to Google over HTTPS. There is no server in between.</li>
-	<li>Instagram and TikTok uploads and metric reads also go directly from your computer to Meta and TikTok. Only the login connection and the refreshing and revoking of TikTok tokens pass through the auth relay in section 3.</li>
-	<li>AI agents that you call through the fishcut CLI and skills (such as Claude Code or Codex) can read part of what is stored on your computer: video projects, channel settings (channel name, planning settings, upload defaults, default voice, publishing schedule, and the name of the connected channel), upload records (channel name, time, visibility or schedule, video address, the title sent, and pinned comment), and the metrics you have the agent read. You decide which agent to connect, and that agent provider's policies also apply. fishcut does not pass tokens to agents. Instagram comment text is not part of the metrics an agent reads, and the CLI on this computer returns it only when you ask for it directly.</li>
+	<li>Instagram and TikTok videos and metrics bypass the auth relay. Drive copies for Instagram and their sharing settings remain after delivery.</li>
+	<li>AI agents you invoke through the CLI and skills can read video projects, channel settings, publishing records, schedules and requested metrics. If you ask an agent to read comments or manage posts, its provider may receive that content. Comment text is requested separately from metrics. Your provider’s policies also apply.</li>
 	<li>If you choose a paid voice provider (such as Typecast or ElevenLabs) and approve it, the sentences to be voiced are sent to that provider with your API key. That provider's policies apply to this transfer. It contains no Google user data.</li>
 </ul>
 
 <h2 id="security">7. Where it is stored and how it is protected</h2>
 <ul>
-	<li>fishcut creates the state folder with permissions that let only the user who runs fishcut read and write it (0700 for the folder, 0600 for files).</li>
-	<li>Google, TikTok and Instagram tokens and app secrets are stored in the macOS Keychain and are not kept in files in the state folder. When fishcut writes to the Keychain, it passes the value on standard input so that it does not appear on the command line.</li>
+	<li>Check access permissions and backup settings for your local state and work folders.</li>
+	<li>fishcut keeps connection tokens and app secrets you register in macOS Keychain. You manage your own environment variables and original credential files separately.</li>
 	<li>Channel information, publishing records, metrics, content you wrote and project files are stored as files in the state folder and work folder, and fishcut does not encrypt them separately.</li>
 	<li>All communication with Google, Meta and TikTok is encrypted with HTTPS.</li>
 	<li>By default the local editor and daemon accept connections only at this computer's address (<code>127.0.0.1</code>), and only a window or browser opened with the token issued at startup can use them. If you turn on remote access yourself, that setting applies.</li>
 </ul>
 
 <h2 id="retention">8. Retention period</h2>
-<p>fishcut stores on this computer the information needed to check connected channels, upload videos you approve, and show the Metrics screen. The automatic processing below runs only while fishcut is running.</p>
+<p>fishcut stores on this computer the information needed to check connected channels, upload videos you approve, and show the Metrics screen. Local cleanup runs only while fishcut is running.</p>
 <table>
 	<thead>
 		<tr><th scope="col">Information</th><th scope="col">Retention period</th></tr>
 	</thead>
 	<tbody>
-		<tr><td>YouTube channel ID and name, OAuth refresh token</td><td>The connection is checked periodically and the actual successful verification time is recorded. Maintenance deletes information and tokens when 30 days have passed since that check. Failed checks or restarts do not extend the verification time.</td></tr>
-		<tr><td>YouTube upload results, video ID and URL, upload session URL, duplicate-upload fingerprint</td><td>Maintenance deletes these records together when 30 days have passed since creation. Rechecking the channel does not extend their retention. Related records are deleted locally within 7 days after you withdraw the connection in the editor.</td></tr>
-		<tr><td>YouTube metrics</td><td>Metrics read more than 30 days ago are deleted while fishcut is running. When you disconnect, they are deleted within 7 days.</td></tr>
-		<tr><td>Refresh token retained after a failed Google revocation request</td><td>The connection is disabled and the token is used only for retries. Maintenance deletes it when 7 days have passed since withdrawal began. Local deletion does not mean that Google revocation succeeded.</td></tr>
-		<tr><td>Instagram Page token, TikTok tokens, and the account IDs and names saved with them</td><td>Kept until you disconnect the channel or delete them from the Keychain. Disconnecting deletes the tokens right away. A TikTok refresh token stops working when the validity period TikTok sets (up to 365 days after issue) ends.</td></tr>
-		<tr><td>TikTok and Instagram publishing records, metrics and channel analysis</td><td>Kept until you delete them while the account is connected. When you disconnect, they are gathered separately on this computer and kept for 30 days only, and reconnecting the same account attaches them again. After 30 days they are deleted while fishcut is running. Instagram comment text is deleted immediately on disconnect.</td></tr>
-		<tr><td>User-written text, channel plans, upload drafts and selections, OAuth client file, project files</td><td>Kept until you change or delete them. Google revocation or API-record cleanup alone does not delete authored content or project files.</td></tr>
-		<tr><td>Policy-acceptance revision and time</td><td>Kept in the state folder and updated when you accept a different revision. Accepting the same revision again does not change its original acceptance time. Deleting the state folder removes it.</td></tr>
+		<tr><td>Connected channel name, ID and tokens</td><td>Removed on channel disconnection.</td></tr>
+		<tr><td>Publishing records, post IDs and links, duplicate checks, metrics and channel analysis</td><td>On disconnect, fishcut sets these aside by account ID for 7 days for YouTube or 30 days for Instagram and TikTok. Reconnecting the same account within that window restores them. Without an account ID there is no separate retention.</td></tr>
+		<tr><td>YouTube listings, metrics, retention curves, impressions, revenue and other analytics</td><td>Cleared 30 days after each item was last read, including while set aside. This 30-day cleanup excludes publishing records and connection tokens.</td></tr>
+		<tr><td>Instagram comment text</td><td>Synced comment text is cleared after 30 days and excluded from retained data on disconnect.</td></tr>
+		<tr><td>Public video discovery</td><td>Candidate fields marked as API data are cleared after 30 days. After the last Instagram connection ends, the next read clears Instagram API fields. Public links, notes and imported material can remain.</td></tr>
+		<tr><td>Separate API keys and settings, shared Drive copies</td><td>These remain after channel disconnection. See section 9 for removal steps.</td></tr>
+		<tr><td>Authored text, schedule history, projects and original configuration files</td><td>Managed separately from channel disconnection and analytics cleanup.</td></tr>
+		<tr><td>Pseudonymous relay usage data</td><td>Retained in Cloudflare Workers Analytics Engine for three months.</td></tr>
 	</tbody>
 </table>
-<p>Existing connections without a verification timestamp are not assigned a new retention period automatically. Automatic cleanup stops; a separate verification records the actual time only after Google confirms the same channel.</p>
-<p><strong>Operating conditions:</strong> Google checks and disk deletion cannot run while fishcut is stopped or the computer is powered off or asleep. Retention is checked first on restart. Without a network connection, Google checks and revocation requests cannot complete. Because of these limits, the current local way of running does not guarantee calendar-based deletion deadlines that include offline periods.</p>
+<p>fishcut cleans up expired channel data on local service startup and when loading publishing status or metrics. Files that cannot be read or deleted may remain.</p>
+<p><strong>Operating conditions</strong> Cleanup cannot run while your computer is off or asleep, so actual deletion may occur after the periods above. Revocation requests require network access.</p>
 
 <h2 id="delete">9. Deletion and revoking access</h2>
 <ul>
-	<li>Disconnecting YouTube or deleting a connected profile in channel management first disables the connection and immediately requests Google token revocation. Other local profiles using the same YouTube channel or token are also disabled. Any upload in progress must first have its completion status confirmed.</li>
-	<li>A failed Google revocation request is not shown as success. The screen shows revocation pending and offers a retry; automatic retries also run while the editor is open. Google revocation and local information deletion are kept separate.</li>
-	<li>Withdrawal deletes related API results, upload session URLs and duplicate-upload fingerprints locally within 7 days. User-written text, plans, drafts and project files are preserved.</li>
-	<li>You can also revoke access on the <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener">Google Account permissions</a> page. While running, the editor checks the connection periodically, and if Google explicitly reports the token as invalid, it deletes that connection and its related API records. It does not assume access was revoked just because of a network failure or a wrong setting.</li>
+	<li>Disconnecting YouTube requests revocation from Google and removes the token locally. It also cancels sends waiting on this computer for that channel.</li>
+	<li>fishcut removes the local token even if Google or TikTok cannot confirm revocation. In that case, check and revoke access in the service’s settings.</li>
+	<li>See section 8 for retention after disconnection. Authored text and videos remain.</li>
+	<li>You can revoke access under <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener">Google Account permissions</a>. Disconnecting Drive only clears the connection on this device. Stop link sharing or delete files directly in Google Drive.</li>
 	<li>Deleting the state folder is a local deletion; it does not send a revocation request to Google or remove the tokens in the Keychain. To remove Google's grant too, use the permissions page above.</li>
 	<li>Local deletion or revoking app access does not delete videos already uploaded to YouTube. YouTube manages its own videos and data.</li>
-	<li>Disconnecting a TikTok channel in channel management deletes its tokens from the Keychain, asks TikTok to revoke the token, and stops reading TikTok metrics. That channel's publishing records and metrics are kept separately on this computer for the 30 days in section 8, then deleted. To remove kept data right away, delete the fishcut state folder. To end access on TikTok itself, remove fishcut in <a href="https://www.tiktok.com/setting" target="_blank" rel="noopener">TikTok settings</a>, or in the TikTok app under Settings, Security, Manage app permissions.</li>
-	<li>Disconnecting an Instagram channel in channel management deletes its tokens from the Keychain and stops reading metrics. fishcut does not ask Meta to revoke the app's permission, so to end the app's access on the service itself, remove it in Facebook's <a href="https://www.facebook.com/settings?tab=business_tools" target="_blank" rel="noopener">Business Integrations</a> settings (access to the Page and the Instagram account ends).</li>
-	<li>Data deletion instructions for Facebook and Instagram: the operator does not hold a copy of the information that fishcut receives from Meta, so there is nothing to delete on the operator's side. To delete what fishcut holds, disconnect the channel or delete the fishcut state folder as described above, and remove the app in Business Integrations to end its access. Send questions to the address in section 15.</li>
+	<li>Disconnecting TikTok publishing requests revocation, removes its connection tokens from Keychain and stops syncing that channel. You can also revoke access in <a href="https://www.tiktok.com/setting" target="_blank" rel="noopener">TikTok settings</a> or in the app’s permissions settings.</li>
+	<li>Disconnecting Instagram removes the saved Page token and any optional user token and stops syncing. Remove the app under Facebook’s <a href="https://www.facebook.com/settings?tab=business_tools" target="_blank" rel="noopener">Business Integrations</a> to revoke access at Meta.</li>
+	<li>To remove Facebook and Instagram data, disconnect the account and remove the Business Integration. Local retained data expires as described in section 8. Delete separate copies yourself. See section 3 for relay counts and section 15 for contact details.</li>
+	<li>Remove TikTok Business and TikTok Discovery individually under API keys in Settings. In the CLI, use <code>fishcut keys remove TIKTOK_BUSINESS_API_KEY</code> and <code>fishcut keys remove TIKTOK_DISCOVERY_API_KEY</code>. If you set environment variables, also remove the tokens, channel ID, Business account ID and advertiser ID there and restart the app. Revoke the grants with their issuers.</li>
 	<li>Deleting local information does not delete reels already posted to Instagram, or drafts and posts on TikTok. Those are managed by the services.</li>
 	<li>Automatic processing is subject to section 8's operating conditions. fishcut does not guarantee secure erasure of OS backups, snapshots or state-folder copies you made separately.</li>
 </ul>
 
 <h2 id="device">10. Device storage and cookies</h2>
 <ul>
-	<li>The fishcut software creates a state folder (tokens, channels, upload history) and a work folder on your computer.</li>
+	<li>Publishing records and channel details are kept in the state folder. Projects are kept in a work folder.</li>
 	<li>The local editor sets a session cookie so that only the browser opened with the startup token can use the editor. It may keep convenience information, such as display settings, in browser storage. This cookie and this storage are used only for the editor's address on this computer.</li>
 	<li>This website does not use cookies or analytics tools. It loads fonts from outside font services (jsDelivr, Google Fonts) and is served through a hosting provider, so these providers may keep access logs (IP address, browser information).</li>
 	<li>When you press play on a YouTube video among the example shorts on the home page, that card loads the YouTube player (<code>youtube-nocookie.com</code>). Nothing is requested from YouTube before you press play. Once the player opens, YouTube may use cookies or browser storage, and the <a href="https://www.google.com/policies/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> applies to that information.</li>
@@ -270,13 +280,13 @@
 </ul>
 
 <h2 id="children">13. Children</h2>
-<p>fishcut is not a service made for children, and it does not knowingly collect information about children. Each time you upload, you set whether the video is made for kids.</p>
+<p>fishcut is not intended for children and does not knowingly collect information about children. Check the audience designation when publishing to YouTube.</p>
 
 <h2 id="changes">14. Changes to this policy</h2>
-<p>If this policy changes, the last updated date on this page is changed. The editor shows links to the fishcut Privacy Policy, fishcut Terms of Service, YouTube Terms of Service and Google's permission-revocation page. A person explicitly accepts all three policies and terms by selecting the initially unchecked checkbox and pressing a separate acceptance button. The accepted revision and time are recorded in local publishing state; an agent cannot accept on your behalf.</p>
-<p>The in-app acceptance step described here applies to connecting a YouTube channel. Instagram and TikTok connections do not require it; sections 3 and 9 of this page describe how they are handled.</p>
-<p>An existing Google connection is not treated as policy acceptance, and a connected channel can accept separately without reconnecting. The server checks the current accepted revision before Google connection and upload review or transmission. Draft editing and saving, disconnection and revocation retries are separate from policy acceptance, but storage-protection errors can still stop operations as described in section 7.</p>
-<p>When the app changes the revision it requires, acceptance is required again. Changing only this webpage's last-updated date does not automatically change the app's acceptance revision. New data uses or purposes must be introduced only after the necessary advance notices and consent process are in place.</p>
+<p>We update the date on this page when the policy changes. Check the app and requested permissions on Google’s consent screen.</p>
+<p>Connecting an account, granting optional permissions and approving a specific post are separate decisions.</p>
+<p>Sections 3 and 9 explain connections and revocation.</p>
+<p>Updating this page does not expand existing grants. Select additional features when reconnecting and authorize them with the service.</p>
 
 <h2 id="contact">15. Contact</h2>
 <p>Send questions or complaints about how personal information is handled to <a href="mailto:hello@aidenahn.com">hello@aidenahn.com</a>. Operator: 에이든 (Aiden), sole proprietor (Seungwon Ahn). Business details are on the <a href="https://www.aidenahn.com/business" target="_blank" rel="noopener">operator page</a>.</p>
@@ -309,7 +319,7 @@
     </div>
     <div class="wrap footer-legal">
       <p>CapCut is a trademark of its owner, and TikTok is a trademark of TikTok Pte. Ltd. YouTube is a trademark of Google LLC, and Instagram and Meta are trademarks of Meta Platforms, Inc. fishcut is not affiliated with or endorsed by CapCut, TikTok, YouTube, Google, Instagram or Meta. The names and logos of Claude (Anthropic), Codex (OpenAI), Cursor (Anysphere), Gemini (Google), and Pi (Earendil) belong to their owners, and fishcut is not affiliated with them either.</p>
-      <p>Updated 2026-11-27</p>
+      <p>Updated 2026-12-13</p>
     </div>
   </footer>
 </body>
