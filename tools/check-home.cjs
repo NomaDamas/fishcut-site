@@ -19,6 +19,11 @@ async function check(browser, base, lang, width, height) {
   const play = feature.getByRole("button", { name: lang === "ko" ? "완성 쇼츠 재생" : "Play short" });
   const making = page.locator('.hero a[href="#making"]');
   const media = feature.locator(".short-media");
+  const preview = media.locator("video");
+  const poster = await preview.getAttribute("poster");
+  assert.equal(await media.locator("img").getAttribute("src"), poster);
+  assert.equal(await preview.locator("source").getAttribute("src"), poster.replace(/\.jpg$/, ".mp4"));
+  assert.equal(await feature.locator('a[href^="https://www.instagram.com/reel/"]').count(), 1);
 
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Page overflow");
   assert(await page.locator(".short-media").evaluateAll((items) =>
@@ -47,7 +52,7 @@ async function check(browser, base, lang, width, height) {
   const player = media.locator("iframe");
   await player.waitFor();
   await player.contentFrame().locator("title").waitFor({ state: "attached" });
-  const original = new URL(await feature.locator("figcaption a").getAttribute("href"));
+  const original = new URL(await feature.locator('figcaption a[href*="youtube.com/shorts/"]').getAttribute("href"));
   assert.equal(embeds.length, 1);
   assert.equal(new URL(embeds[0]).pathname, original.pathname.replace("/shorts/", "/embed/"));
   assert((await player.boundingBox()).width >= 200);
@@ -55,7 +60,10 @@ async function check(browser, base, lang, width, height) {
     const box = frame.getBoundingClientRect();
     return document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2) === frame;
   }));
-  await feature.locator("[data-short-close]").click();
+  const close = feature.locator("[data-short-close]");
+  const closeBox = await close.boundingBox();
+  assert(closeBox && closeBox.y + closeBox.height <= height, "Close button outside first screen");
+  await close.click();
   assert(await play.evaluate((el) => el === document.activeElement));
   await play.click();
   await player.waitFor();

@@ -371,18 +371,6 @@ h2:has(.key) {
   background: rgba(255, 255, 255, 0.06);
 }
 
-.tag-ex {
-  display: inline-block;
-  padding: 1px 8px 2px;
-  border: 1px solid var(--line-2);
-  border-radius: var(--r-pill);
-  color: var(--ink-2);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.4;
-  vertical-align: 0.08em;
-}
-
 .yt-badge {
   display: inline-flex;
   align-items: center;
@@ -1018,7 +1006,7 @@ h2:has(.key) {
 }
 
 .how.is-enhanced .story .crop,
-.how.is-enhanced .story .chat {
+.how.is-enhanced .story .script-outline {
   opacity: 0.5;
   transition: opacity 0.35s;
 }
@@ -1030,7 +1018,7 @@ h2:has(.key) {
 }
 
 .how.is-enhanced .story.is-active .crop,
-.how.is-enhanced .story.is-active .chat {
+.how.is-enhanced .story.is-active .script-outline {
   opacity: 1;
 }
 
@@ -1147,80 +1135,29 @@ h2:has(.key) {
   outline-offset: -4px;
 }
 
-.chat {
-  padding: 14px 16px;
+.script-outline {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
   border-block: 1px solid var(--line);
   background: var(--bg);
-}
-
-.chat-req {
-  padding: 10px 12px;
-  border: 1px solid var(--line-2);
-  border-radius: var(--r);
-  font-size: 13.5px;
-  font-weight: 600;
+  font-size: 15px;
   line-height: 1.5;
 }
 
-.chat-req .mono {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  overflow-wrap: anywhere;
-}
-
-.chat-log {
+.script-outline div {
   display: grid;
-  gap: 4px;
-  margin-top: 10px;
-  font-size: 12.5px;
-  line-height: 1.45;
-}
-
-.chat-log div {
-  display: grid;
-  grid-template-columns: 7.2em minmax(0, 1fr);
+  grid-template-columns: 5em minmax(0, 1fr);
   gap: 8px;
 }
 
-.chat-log dt {
-  color: var(--ink-3);
+.script-outline dt {
+  color: var(--accent-text);
+  font-weight: 600;
 }
 
-.chat-log dt::before {
-  content: "";
-  display: inline-block;
-  width: 5px;
-  height: 5px;
-  margin-right: 6px;
-  border-radius: var(--r-pill);
-  background: var(--ink-3);
-  vertical-align: 0.15em;
-}
-
-.chat-log dd {
+.script-outline dd {
   color: var(--ink-2);
-}
-
-/* the one human step reads brighter and heavier, not in another color */
-.chat-log .by-human dt {
-  color: var(--ink);
-  font-weight: 700;
-}
-
-.chat-log .by-human dt::before {
-  background: var(--ink);
-}
-
-.chat-log .by-human dd {
-  color: var(--ink);
-  font-weight: 700;
-}
-
-.chat-log .mono {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  overflow-wrap: anywhere;
 }
 
 /* Human decisions: four hairline cells */
@@ -2762,7 +2699,7 @@ h2:has(.key) {
     grid-template-columns: minmax(0, 1fr) 288px;
     grid-template-rows: auto auto auto;
     gap: 12px;
-    padding-block: 12px 28px;
+    padding-block: 10px 28px;
   }
 
   .hero h1 {
