@@ -1,6 +1,6 @@
 <h1>How uploads work</h1>
-<p class="lede">This page explains how fishcut connects to YouTube, TikTok and Instagram and uploads videos, how it reads the metrics of videos you posted, what data it stores, and how to revoke access. It is gathered on one page for platform reviewers and for users connecting for the first time.</p>
-<p class="meta">Updated <time datetime="2026-11-27">2026-11-27</time></p>
+<p class="lede">This guide covers publishing, analytics, public video discovery and revocation in fishcut. Available features depend on the installed version, platform review and account permissions.</p>
+<p class="meta">Updated <time datetime="2026-12-13">2026-12-13</time></p>
 
 <nav class="toc" aria-label="Contents of this page">
 	<ol>
@@ -37,7 +37,7 @@
 			<rect x="285" y="105" width="200" height="104" rx="16" stroke-width="2" />
 			<text x="385" y="146" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700" font-size="15">fishcut editor</text>
 			<text x="385" y="170" text-anchor="middle" fill="currentColor" stroke="none" opacity=".7">This computer, 127.0.0.1</text>
-			<text x="385" y="190" text-anchor="middle" fill="currentColor" stroke="none" opacity=".7">Tokens and records only here</text>
+			<text x="385" y="190" text-anchor="middle" fill="currentColor" stroke="none" opacity=".7">Keychain and local files</text>
 		</g>
 		<g class="box">
 			<rect x="565" y="40" width="185" height="72" rx="14" />
@@ -100,7 +100,7 @@
 	</li>
 	<li>
 		<h3>Check the status after upload</h3>
-		<p>After a scheduled upload, the editor uses <code>youtube.readonly</code> to read the video's visibility status and scheduled time again and compares them with your request. For an unscheduled upload, it records the upload response as the result.</p>
+		<p>For scheduled publication, fishcut uploads privately and YouTube handles release. The record shows the scheduled time. Use post management with <code>youtube.readonly</code> to check the current state. Changing or canceling a schedule requires additional access. Cancellation leaves the video private.</p>
 	</li>
 </ol>
 
@@ -110,39 +110,42 @@
 		<tr><th scope="col">Permission</th><th scope="col">Used for</th><th scope="col">Not used for</th></tr>
 	</thead>
 	<tbody>
-		<tr><td><code>youtube.upload</code></td><td>Uploading the final video a person has checked to the connected channel, with the settings that person chose</td><td>Uploads that a person has not checked, changes to videos on other channels</td></tr>
-		<tr><td><code>youtube.readonly</code></td><td>Showing the name and ID of the channel to upload to, checking visibility status and scheduled time after a scheduled upload</td><td>Collecting watch history or subscriptions</td></tr>
-		<tr><td><code>yt-analytics.readonly</code></td><td>Showing the metrics of the connected channel itself (views, average watch time, audience retention, impressions) on the Metrics screen</td><td>Collecting data from other channels, advertising, sale</td></tr>
+		<tr><td><code>youtube.upload</code></td><td>Upload reviewed videos and set thumbnails on processed videos</td><td>Comment moderation</td></tr>
+		<tr><td><code>youtube.readonly</code></td><td>Read channel and video details, visibility and scheduled time</td><td>Collecting watch history or subscriptions</td></tr>
+		<tr><td><code>yt-analytics.readonly</code></td><td>Watch time, retention, impressions and thumbnail click-through rate</td><td>Revenue reports</td></tr>
+		<tr><td><code>yt-analytics-monetary.readonly</code></td><td>Optional video revenue reports</td><td>Editing videos</td></tr>
+		<tr><td><code>youtube.force-ssl</code></td><td>Optional title, description, tag, category and schedule changes, caption uploads, comment posting and moderation</td><td>Unrequested changes</td></tr>
+		<tr><td><code>drive.file</code></td><td>A separate Drive connection for saving and sharing Instagram delivery copies</td><td>Browsing all Drive files</td></tr>
 	</tbody>
 </table>
 <p>When fishcut uses information it receives from Google APIs, or transfers that information to another app, it follows the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
 <p lang="en">fishcut's use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.</p>
 
 <h2 id="data">4. Data fishcut stores</h2>
-<p>Google, TikTok and Instagram tokens and app secrets are stored in the macOS Keychain and are not kept in files in the state folder. The state folder and its files are created with permissions that let only the user who runs fishcut read and write them (0700, 0600). Channel information, upload records, metrics, authored content, projects and OAuth client files are stored as files in the state folder and work folder and are not separately encrypted.</p>
+<p>Connection tokens are kept in macOS Keychain. Publishing state and project files do not have an additional layer of application encryption.</p>
 <table>
 	<thead>
 		<tr><th scope="col">Data</th><th scope="col">Used for</th><th scope="col">Retention and deletion</th></tr>
 	</thead>
 	<tbody>
-		<tr><td>Google refresh token</td><td>Authenticating YouTube requests</td><td>Maintenance deletes it after 30 days without a successful connection check. After a failed revocation request, it is disabled for connection use and kept only for retries; maintenance deletes it after 7 days from withdrawal.</td></tr>
-		<tr><td>ID and name of the connected channel</td><td>Showing the channel to upload to</td><td>Checked periodically while running; maintenance deletes it after 30 days without successful verification. Withdrawal disables the connection.</td></tr>
-		<tr><td>Upload records, session URL and duplicate-upload fingerprint</td><td>Checking results and preventing duplicate uploads</td><td>Maintenance deletes these together after 30 days from creation. Requesting withdrawal in the editor deletes related records locally within 7 days.</td></tr>
+		<tr><td>Google refresh tokens</td><td>Authorize YouTube or Drive requests</td><td>Removed from Keychain when you disconnect the corresponding service</td></tr>
+		<tr><td>Channel ID and name</td><td>Identify the destination</td><td>Removed from the connection list on disconnect</td></tr>
+		<tr><td>YouTube publishing records, hashes and analytics</td><td>Check results and prevent duplicates</td><td>Retained by account for 7 days after disconnect. Analytics data also expires 30 days after the last read</td></tr>
 		<tr><td>Upload settings (title, description, tags, visibility, and more)</td><td>Reusing what you entered for the next upload</td><td>Kept until you change or delete them.</td></tr>
-		<tr><td>OAuth client file</td><td>Connecting to Google</td><td>Kept until you change or delete it.</td></tr>
+		<tr><td>Custom OAuth client ID and secret</td><td>Connecting to Google</td><td>Kept until you change or remove them</td></tr>
 		<tr><td>TikTok and Instagram tokens</td><td>Authenticating upload and metric-reading requests</td><td>Deleted from the Keychain right away when you disconnect.</td></tr>
-		<tr><td>TikTok and Instagram publishing records and metrics</td><td>The Metrics screen</td><td>Kept until you delete them while connected. When you disconnect, they are kept separately for 30 days only, then deleted.</td></tr>
-		<tr><td>Policy-acceptance revision and time</td><td>Checking human acceptance</td><td>Kept in local publishing state. Accepting a different revision updates the acceptance record.</td></tr>
+		<tr><td>TikTok and Instagram publishing records and metrics</td><td>Channel analytics</td><td>Retained by account for 30 days after disconnect. Instagram comment text is excluded</td></tr>
+		<tr><td>TikTok Business and Discovery tokens</td><td>Additional video insights and trending video search</td><td>Remain after disconnecting publishing. Remove each separately</td></tr>
 	</tbody>
 </table>
 <aside class="note">
-	<p>Google checks and disk deletion do not run while the editor is stopped or the computer is off or asleep. Calendar-day deletion across offline periods and deletion of backups are not guaranteed. This description is not Google compliance approval. See the <a href="{{home}}privacy/#retention">retention period in the Privacy Policy</a> for the detailed rules.</p>
+	<p>Cleanup can be delayed while the computer is asleep or the app is closed. Manage backups separately. See <a href="{{home}}privacy/#retention">Retention period in the Privacy Policy</a>.</p>
 </aside>
 
 <h2 id="revoke">5. Revoking access and deleting data</h2>
 <ol>
-	<li>Disconnecting in the publishing settings first disables the connection and asks Google to revoke the token. Failures are shown as pending and retried while the editor is running. Deleting local records is not the same as successful Google revocation.</li>
-	<li>You can also revoke access on the <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener">Google Account permissions</a> page. While running, the editor checks periodically and deletes the connection and related API records when Google explicitly reports an invalid token.</li>
+	<li>Disconnecting YouTube requests revocation from Google and removes the local token even if revocation cannot be confirmed. Disconnecting Drive removes only the local connection.</li>
+	<li>Use <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener">Google Account permissions</a> to revoke access. Delete copies or stop link sharing directly in Drive.</li>
 	<li>Deleting the state folder removes only the local data in that folder and does not send Google a revocation request. Keys in the OS credential store, separate project files, backups and videos already uploaded to YouTube are not affected.</li>
 </ol>
 
@@ -154,18 +157,20 @@
 <ol class="steps">
 	<li>
 		<h3>Connect an account</h3>
-		<p>When you press connect for TikTok or Instagram in the Publish panel, the service's consent screen opens in your default browser, and the account owner allows the permissions personally. fishcut does not press login or consent for you. The login result returns to a one-time address on this computer (<code>127.0.0.1</code>). The code exchange, and the refreshing and revoking of TikTok tokens, which need an app secret, are done by the auth relay (<code>auth.fishcut.aidenahn.com</code>) that the operator runs, and that server does not store tokens. Tokens are stored only in the macOS Keychain on this computer.</p>
+		<p>Choose TikTok or Instagram in the Publish panel. The account owner grants access in the default browser. For built-in apps the operator’s auth relay (<code>auth.fishcut.aidenahn.com</code>) exchanges codes and handles TikTok refresh and revocation. It does not store tokens. The result returns to your computer (<code>127.0.0.1</code>).</p>
 	</li>
 	<li>
 		<h3>Review and upload</h3>
-		<p>On the review screen you check the video, the target account and who can see it, and a person must approve before the video is sent. The video goes from this computer directly to the service. For TikTok, fishcut by default sends a draft to your inbox, and you set the caption and who can see it in the TikTok app before you post. Only if you turned on direct posting separately when you connected does it post to your profile with the visibility you chose.</p>
+		<p>TikTok defaults to an inbox draft that you publish in the app. Direct Post requires access and checks current account settings. Review the video, choose visibility and disclosures, and confirm music usage and any branded content terms. Timed sends require this computer to stay awake.</p>
+		<p>Instagram offers regular Reels or Trial Reels shown to non-followers first. You can select a cover, collaborators and audio. When you separately connect Drive, each Instagram delivery uses a copy shared with anyone who has the link, regardless of duration. The shared copy remains in Drive after posting.</p>
 	</li>
 	<li>
 		<h3>Read metrics</h3>
-		<p>The Metrics screen shows how the videos you posted performed. While fishcut is running it reads every 6 hours, and right away when you press the sync button. For TikTok it reads the profile metrics of the connected account itself (follower count, following count, total likes, video count) and video metrics (views, likes, comments, shares) through the TikTok API. When the account owner has authorized access through the TikTok API for Business (Accounts API), it also reads video insights such as average watch time, completion rate and traffic sources. It stores what it reads only on this computer and uses it only to show it to the account owner on the Metrics screen. It is not used for sale, sharing with third parties, combining across users, creator discovery, ranking or advertising.</p>
+		<p>Metrics reads posts and performance for connected accounts. Channel settings also show the bio, verification badge and profile link when provided by TikTok. With separately authorized TikTok Business credentials for the same account, fishcut reads watch time, completion rate and traffic sources for matching videos. With permission, Instagram supports insights, reading comments, and sending reviewed replies and moderation requests.</p>
+		<p>Discovery supports YouTube API key searches, Instagram public professional accounts and hashtags, TikTok public link lookup and trending video search. Opting into Instagram audio or hashtag search also saves a Facebook user token in Keychain. TikTok trending video search requires separate Discovery approval, an advertiser ID and a dedicated token.</p>
 	</li>
 	<li>
 		<h3>Disconnect and revoke access</h3>
-		<p>Disconnecting in the publishing settings deletes the tokens from the Keychain and stops reading metrics. For TikTok it also asks TikTok to revoke the token. That account's publishing records and metrics are kept separately on this computer for 30 days only, then deleted. To end access on TikTok itself, remove fishcut in <a href="https://www.tiktok.com/setting" target="_blank" rel="noopener">TikTok settings</a>, or in the TikTok app under Settings, Security, Manage app permissions. For Instagram, remove the app in Facebook's <a href="https://www.facebook.com/settings?tab=business_tools" target="_blank" rel="noopener">Business Integrations</a> settings.</p>
+		<p>Disconnecting deletes local connection tokens and stops syncing. fishcut also requests TikTok revocation. Revoke access in <a href="https://www.tiktok.com/setting" target="_blank" rel="noopener">TikTok settings</a> or Facebook’s <a href="https://www.facebook.com/settings?tab=business_tools" target="_blank" rel="noopener">Business Integrations</a>. Remove separate analytics and discovery tokens in Settings and revoke them with their issuers.</p>
 	</li>
 </ol>

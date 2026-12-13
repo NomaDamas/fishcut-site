@@ -420,8 +420,8 @@
           <div class="data-intro">
             <p class="calm-label">Publishing and metrics</p>
             <h2 id="publish-title">Publish, then <em class="key">see how it performed</em></h2>
-            <p>When creators connect their own YouTube, Instagram and TikTok accounts to fishcut, they can publish finished videos from it. Publishing sends only a video that a person has checked and approved on the review screen. The Metrics screen shows how each published video performed.</p>
-            <p class="yt-note">fishcut reads only the TikTok metrics of the connected account itself, and only after the account owner authorizes it on TikTok's consent screen. fishcut is not affiliated with or endorsed by TikTok, Instagram, Meta, YouTube or Google.</p>
+            <p>Connect your YouTube, Instagram or TikTok account to publish and check performance. Schedule a send for Instagram or TikTok, or upload privately to YouTube and choose a release time.</p>
+            <p class="yt-note">Availability depends on the installed version, platform review and account permissions. fishcut is not affiliated with or endorsed by TikTok, Instagram, Meta, YouTube or Google.</p>
           </div>
           <div class="table-box">
             <table class="scope-table">
@@ -430,9 +430,9 @@
                 <tr><th scope="col">Service</th><th scope="col">Metrics read</th></tr>
               </thead>
               <tbody>
-                <tr><th scope="row">TikTok</th><td>The profile metrics and video metrics (views, likes, comments, shares) of the connected account itself. When the account owner has authorized access through the TikTok API for Business (Accounts API), it also reads video insights such as average watch time, completion rate and traffic sources.</td></tr>
+                <tr><th scope="row">TikTok</th><td>Profile and video metrics for the connected account. Separately authorized Business analytics add watch time, completion rate and traffic sources for matching videos.</td></tr>
                 <tr><th scope="row">YouTube</th><td>The connected channel's list of videos with views, likes, comment counts, average watch time and audience retention.</td></tr>
-                <tr><th scope="row">Instagram</th><td>Likes, comment counts, views, reach and average watch time of the connected account's posts and reels.</td></tr>
+                <tr><th scope="row">Instagram</th><td>Likes, comments, views, reach, watch time and account insights. With permission, you can read, reply to and moderate comments.</td></tr>
               </tbody>
             </table>
           </div>
@@ -441,23 +441,23 @@
         <ul class="data-cards">
           <li class="data-card">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
-            <h3>Read only after you authorize</h3>
-            <p>TikTok metrics are read only after the account owner authorizes it. From TikTok, fishcut does not read accounts you have not connected or other people's accounts.</p>
+            <h3>Publishing to TikTok</h3>
+            <p>TikTok defaults to inbox drafts. Direct Post requires app and account permissions. Review visibility, commercial disclosures and music terms before sending.</p>
           </li>
           <li class="data-card">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="11.5" rx="2"/><path d="M2 19.5h20"/><rect x="9.5" y="9.5" width="5" height="3.8" rx=".8"/><path d="M10.6 9.5V8.3a1.4 1.4 0 0 1 2.8 0v1.2"/></svg>
             <h3>Stored only on this computer</h3>
-            <p>Tokens are stored in the macOS Keychain on this computer and metrics in a folder on this computer. There is no fishcut server that receives and stores metrics. The auth relay only exchanges login codes for tokens and refreshes and revokes TikTok tokens, and it does not store tokens.</p>
+            <p>Account tokens stay in macOS Keychain and metrics in a local folder. Opting into Instagram audio or hashtag search also saves a Facebook user token.</p>
           </li>
           <li class="data-card">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg>
-            <h3>No sale, no sharing</h3>
-            <p>The data is not sold or shared with third parties, not combined across users, and not used for creator discovery, ranking or advertising.</p>
+            <h3>Analytics and public discovery</h3>
+            <p>Account metrics are never sold or pooled across users. Find public Reels by hashtag or professional account, or search TikTok trends with separate advertiser authorization.</p>
           </li>
           <li class="data-card">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="10" height="6" rx="3" transform="rotate(-45 8 16)"/><rect x="11" y="5" width="10" height="6" rx="3" transform="rotate(-45 16 8)"/><path d="m14.4 14.4 1.6 1.6M8 8l1.6 1.6"/></svg>
             <h3>Revoke at any time</h3>
-            <p>Disconnecting in fishcut deletes the tokens and asks TikTok to revoke. You can also revoke in <a href="https://www.tiktok.com/setting" target="_blank" rel="noopener">TikTok settings</a>, or in the TikTok app under Settings, Security, Manage app permissions.</p>
+            <p>Disconnecting removes the publishing token and requests TikTok revocation. Check <a href="https://www.tiktok.com/setting" target="_blank" rel="noopener">TikTok settings</a>. Remove Business analytics and Discovery tokens separately.</p>
           </li>
         </ul>
         <p class="publish-more"><a href="{{home}}how-it-works/#tiktok">See how TikTok and Instagram connection and metrics work</a>, <a href="{{home}}privacy/#meta-tiktok">see the TikTok section of the Privacy Policy</a></p>
@@ -481,9 +481,12 @@
                 <tr><th scope="col">Permission</th><th scope="col">Used for</th></tr>
               </thead>
               <tbody>
-                <tr><th scope="row"><code>youtube.upload</code></th><td>Used only to upload the final video a person has checked to the connected channel, with the title, description, and visibility that person set.</td></tr>
-                <tr><th scope="row"><code>youtube.readonly</code></th><td>Used to show the name and ID of the channel you will upload to, and to check the visibility status and scheduled time again after an upload.</td></tr>
-                <tr><th scope="row"><code>yt-analytics.readonly</code></th><td>Used only to show the metrics of the connected channel itself (views, average watch time, audience retention, impressions) on the Metrics screen.</td></tr>
+                <tr><th scope="row"><code>youtube.upload</code></th><td>Upload videos and set thumbnails.</td></tr>
+                <tr><th scope="row"><code>youtube.readonly</code></th><td>Read channel and video details, visibility and schedules.</td></tr>
+                <tr><th scope="row"><code>yt-analytics.readonly</code></th><td>Read watch time, retention and reach reports.</td></tr>
+                <tr><th scope="row"><code>yt-analytics-monetary.readonly</code></th><td>Optional revenue reports.</td></tr>
+                <tr><th scope="row"><code>youtube.force-ssl</code></th><td>Optional video and schedule changes, caption uploads and comment management.</td></tr>
+                <tr><th scope="row"><code>drive.file</code></th><td>When Drive is connected, each Instagram delivery creates a copy viewable by anyone with the link.</td></tr>
               </tbody>
             </table>
           </div>
@@ -493,11 +496,11 @@
           <li class="data-card">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="11.5" rx="2"/><path d="M2 19.5h20"/><rect x="9.5" y="9.5" width="5" height="3.8" rx=".8"/><path d="M10.6 9.5V8.3a1.4 1.4 0 0 1 2.8 0v1.2"/></svg>
             <h3>Stored only on this computer</h3>
-            <p>Google tokens, the connected channel's name and ID, and upload history are stored only in the state folder on this computer. They are not sent to the operator's server. The operator does not receive this data.</p>
+            <p>Connection tokens stay in macOS Keychain. The channel name, ID and publishing records are stored in the local state folder.</p>
           </li>
           <li class="data-card">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.2l7.4 2.9L13.3 21z"/><path d="m10.4 13.1 4.4-4.4"/></svg>
-            <h3>Sent only to Google</h3>
+            <h3>Direct to YouTube</h3>
             <p>Upload and channel check requests go directly from this computer to Google and YouTube. There is no server in between.</p>
           </li>
           <li class="data-card">
@@ -508,7 +511,7 @@
           <li class="data-card">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="10" height="6" rx="3" transform="rotate(-45 8 16)"/><rect x="11" y="5" width="10" height="6" rx="3" transform="rotate(-45 16 8)"/><path d="m14.4 14.4 1.6 1.6M8 8l1.6 1.6"/></svg>
             <h3>Disconnect anytime</h3>
-            <p>When you disconnect in the editor, fishcut asks Google to revoke the token and deletes it from this computer. You can also revoke access in <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener">Google Account permissions</a>.</p>
+            <p>Disconnecting YouTube removes its token and requests revocation from Google. You can also revoke access under <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener">Google Account permissions</a>. Disconnecting Drive leaves shared copies in place.</p>
           </li>
         </ul>
 
@@ -535,7 +538,7 @@
         <div class="install-main">
           <div class="section-head">
             <h2 id="install-title">macOS app</h2>
-            <p class="section-desc">fishcut is a desktop app for macOS on Apple Silicon, and it is open source under the Apache-2.0 license. You can read about the project and follow news in its GitHub repository, and questions about installing and using it are welcome at <a href="mailto:{{email}}">{{email}}</a>.</p>
+            <p class="section-desc">fishcut is a macOS editor for Apple Silicon. See GitHub for the project overview and release news. Contact <a href="mailto:{{email}}">{{email}}</a> for installation and usage questions.</p>
           </div>
           <a class="btn btn-band" href="{{github}}" target="_blank" rel="noopener">View on GitHub</a>
         </div>
@@ -559,7 +562,7 @@
         <div class="faq-grid">
           <div class="faq-item">
             <h3>Where do my videos and tokens go?</h3>
-            <p>They stay on this computer. When you upload, the video file and settings go directly from this computer to YouTube, Instagram or TikTok. The operator does not receive videos, tokens or metrics. Only when you log in to TikTok or Instagram, and when a TikTok token is refreshed or revoked, does a request pass through the auth relay, which does not store tokens.</p>
+            <p>Videos and metrics bypass the auth relay. For built-in Instagram and TikTok connections, the relay processes tokens without storing them. With Drive connected, each Instagram delivery leaves a copy shared with anyone who has the link.</p>
           </div>
           <div class="faq-item">
             <h3>Will the agent upload on its own?</h3>
@@ -575,7 +578,7 @@
           </div>
           <div class="faq-item">
             <h3>How is TikTok data used?</h3>
-            <p>It is used only to show the profile metrics and video metrics of the connected account itself on the Metrics screen. It is read only after the account owner authorizes it, stored only on this computer, and never sold, shared or combined across users. You can revoke access in TikTok settings at any time.</p>
+            <p>fishcut displays the connected profile, posts and metrics. It can also look up the title and author of a public link you choose. Trending searches require a separately authorized advertiser Discovery token.</p>
           </div>
           <div class="faq-item">
             <h3>Who operates it?</h3>
