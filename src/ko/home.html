@@ -41,27 +41,29 @@
       <div class="wrap demo-layout">
         <div class="section-head">
           <h2 id="making-title">이 쇼츠의 <span class="key">타임라인</span></h2>
-          <p class="section-desc">Git과 Scion을 비교하는 장면에 설명을 넣고, 내레이션에 맞춰 길이를 조절합니다. 게시한 쇼츠의 사본으로 녹화한 34초 시연입니다.</p>
+          <p class="section-desc">공개한 쇼츠에서 4초를 가져와 ‘Git 대신 Scion’이라는 글자를 넣어 봤습니다. 글자가 처음 2초 동안만 보이도록 다듬는 20초 시연입니다.</p>
         </div>
         <div class="window" data-edit-demo>
           <div class="window-screen">
-            <img src="{{root}}assets/shots/demo-edit-poster.webp" width="1280" height="800" loading="lazy" alt="fishcut 에디터에서 쇼츠 '클로드 만든 회사가 Git을 안 쓰는 이유'의 사본을 연 화면. 왼쪽에 대본 문장 목록, 가운데에 Git과 Scion을 나란히 놓은 세로 미리보기, 오른쪽에 영상 정보와 렌더 전 확인 항목, 아래에 자막, 숫자, 강조, 로고, 장면, 효과음, BGM 레이어 타임라인이 있습니다.">
+            <img src="{{root}}assets/shots/demo-edit-poster.webp" width="1536" height="960" loading="lazy" alt="fishcut 편집기에서 Git 쇼츠를 연 모습. 왼쪽에 미디어, 가운데에 세로 미리보기, 오른쪽에 속성과 AI 작업실, 아래에 타임라인이 있습니다.">
             <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="{{root}}assets/shots/demo-edit.mp4" type="video/mp4"></video>
             <button class="window-play" type="button" data-edit-play hidden aria-label="편집 녹화 재생">
               <svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M4.5 2.8v10.4L13 8z"/><rect class="i-pause" x="3.5" y="3" width="3" height="10" rx="1"/><rect class="i-pause" x="9.5" y="3" width="3" height="10" rx="1"/></svg>
               <span>재생</span>
             </button>
           </div>
+          <a class="edit-original" href="{{root}}assets/shots/demo-edit.mp4" target="_blank" rel="noopener">편집 녹화 크게 보기</a>
         </div>
         <div class="demo-steps">
           <ol class="edit-steps" data-edit-steps>
-            <li data-t="3"><span class="es-t">0:03</span> 설명 상자를 넣고 글자 입력</li>
-            <li data-t="14.3"><span class="es-t">0:14</span> 미리보기에서 위치 옮기기</li>
-            <li data-t="18.3"><span class="es-t">0:18</span> 타임라인에서 문장 시작에 붙이고 끝 맞추기</li>
-            <li data-t="24"><span class="es-t">0:24</span> 되돌리기와 다시 하기</li>
-            <li data-t="28.7"><span class="es-t">0:29</span> 재생해서 확인</li>
+            <li data-t="2.4"><span class="es-t">0:02</span> 글자 넣고 내용 입력하기</li>
+            <li data-t="6.1"><span class="es-t">0:06</span> 글꼴 크기 바꾸기</li>
+            <li data-t="8.4"><span class="es-t">0:08</span> 글자를 화면 아래로 옮기기</li>
+            <li data-t="10.3"><span class="es-t">0:10</span> 표시 시간을 3초에서 2초로 줄이기</li>
+            <li data-t="12.8"><span class="es-t">0:13</span> 되돌리고 다시 실행하기</li>
+            <li data-t="15.2"><span class="es-t">0:15</span> 재생해서 확인하기</li>
           </ol>
-          <a class="btn btn-ghost" href="#how">첫 요청부터 게시까지 8단계 보기</a>
+          <a class="btn btn-ghost" href="#how">쇼츠 제작 8단계 보기</a>
         </div>
       </div>
     </section>
@@ -71,31 +73,31 @@
       <div class="how-layout">
         <div class="how-side">
           <div class="section-head">
-            <h2 id="how-title"><em class="key">한 문장에서</em> 업로드까지</h2>
-            <p class="section-desc">Git 쇼츠를 만들 때 쓴 대화와 편집 화면입니다. 첫 단계의 채널 프로필만 예시입니다.</p>
+            <h2 id="how-title"><em class="key">첫 요청부터</em> 게시까지</h2>
+            <p class="section-desc">Git 쇼츠를 예로 들어 제작 순서를 보여 드립니다. 3단계는 당시의 실제 대화이고, 나머지 화면은 공개 영상으로 만든 시연용 프로젝트에서 찍었습니다.</p>
           </div>
           <div class="reel-progress" role="group" aria-label="단계 바로 가기" data-reel-ui hidden>
             <div class="seg-group g1" style="--n: 3">
-              <span class="seg-label">묶음 1. 맡기기</span>
+              <span class="seg-label">주제와 구성</span>
               <div class="segs">
-                <button class="seg" type="button" aria-label="1단계 채널 기준 정하기"><i></i></button>
+                <button class="seg" type="button" aria-label="1단계 주제 정하기"><i></i></button>
                 <button class="seg" type="button" aria-label="2단계 템플릿 고르기"><i></i></button>
-                <button class="seg" type="button" aria-label="3단계 한 문장으로 요청하기"><i></i></button>
+                <button class="seg" type="button" aria-label="3단계 대본 방향 정하기"><i></i></button>
               </div>
             </div>
             <div class="seg-group g2" style="--n: 3">
-              <span class="seg-label">묶음 2. 초안 만들기 (에이전트)</span>
+              <span class="seg-label">편집</span>
               <div class="segs">
-                <button class="seg" type="button" aria-label="4단계 대본과 음성"><i></i></button>
-                <button class="seg" type="button" aria-label="5단계 자막 시각과 효과음"><i></i></button>
-                <button class="seg" type="button" aria-label="6단계 렌더와 자동 검수"><i></i></button>
+                <button class="seg" type="button" aria-label="4단계 대본 다듬기"><i></i></button>
+                <button class="seg" type="button" aria-label="5단계 글자 위치 정하기"><i></i></button>
+                <button class="seg" type="button" aria-label="6단계 표시 시간 맞추기"><i></i></button>
               </div>
             </div>
             <div class="seg-group g3" style="--n: 2">
-              <span class="seg-label">묶음 3. 다듬고 올리기 (사람)</span>
+              <span class="seg-label">내보내기와 게시</span>
               <div class="segs">
-                <button class="seg" type="button" aria-label="7단계 에디터에서 고치기"><i></i></button>
-                <button class="seg" type="button" aria-label="8단계 확인하고 YouTube에 올리기"><i></i></button>
+                <button class="seg" type="button" aria-label="7단계 내보내기 설정하기"><i></i></button>
+                <button class="seg" type="button" aria-label="8단계 게시 전 검토하기"><i></i></button>
               </div>
             </div>
           </div>
@@ -114,22 +116,20 @@
           <li class="story g1" id="step-1">
             <span class="story-num" aria-hidden="true">01</span>
             <figure class="story-media">
-              <div class="crop" style="--cx: 748; --cy: 95"><img src="{{root}}assets/shots/demo-channel.webp" width="2000" height="1250" loading="lazy" alt="채널 관리 창 일부. 채널 이름 '노마다마스 | AI 해커하우스', 콘텐츠 언어 한국어, 그리고 예시 값이 든 채널 목적, 오디언스 특징, 말투와 표현 칸이 있고, 아래에 새 영상의 음성 기본값이 있습니다."></div>
-              <figcaption>채널 관리. 채널 목적, 오디언스, 말투는 이 화면을 찍으려고 예시로 채운 값입니다. 저장한 기준은 이 채널의 새 영상에 기본값으로 들어가고, 기존 영상의 목소리는 바꾸지 않습니다.</figcaption>
+              <div class="crop"><img src="{{root}}assets/shots/demo-prompt.webp" width="815" height="240" loading="lazy" alt="새 영상 입력란에 Git과 Scion을 주제로 쇼츠 제작을 요청하는 예시"></div>
             </figure>
-            <p class="story-group">묶음 1. 맡기기</p>
-            <h3>채널 기준 정하기</h3>
-            <p class="story-text">채널마다 목적, 시청자, 말투, 목소리, 예약 공개 시간, 업로드 기본값을 저장합니다. 에이전트는 대본을 쓸 때 이 기준을 읽습니다.</p>
+            <p class="story-group">주제와 구성</p>
+            <h3>주제 정하기</h3>
+            <p class="story-text">홈에서 영상 주제와 길이, 꼭 넣을 내용을 적습니다. AI에게 맡기려면 먼저 사용할 모델을 연결합니다.</p>
           </li>
           <li class="story g1" id="step-2">
             <span class="story-num" aria-hidden="true">02</span>
             <figure class="story-media">
-              <div class="crop" style="--cx: 415; --cy: 225"><img src="{{root}}assets/shots/demo-templates.webp" width="2000" height="1250" loading="lazy" alt="템플릿 둘러보기 창 일부. 왼쪽에 선택한 dev-demo 카드와 explainer, fact-narration 카드가 있고, 오른쪽 설정 탭에 한국어 복제 음성 이름, 말 속도 8.5, 렌더 인자 --sheet가 보입니다."></div>
-              <figcaption>템플릿 둘러보기. 이 쇼츠는 dev-demo 템플릿으로 만들었고, 목소리와 말 속도 같은 기본값은 템플릿이 정합니다. 화면의 ./shorts는 공개 전 명령 이름입니다.</figcaption>
+              <div class="crop"><img src="{{root}}assets/shots/demo-templates.webp" width="600" height="432" loading="lazy" alt="개발 화면 시연, 도식 설명, 설명 쇼츠 템플릿"></div>
             </figure>
-            <p class="story-group">묶음 1. 맡기기</p>
+            <p class="story-group">주제와 구성</p>
             <h3>템플릿 고르기</h3>
-            <p class="story-text">템플릿은 잘 터진 쇼츠를 분석해 만든 대본 스타일(말투, 순서, 목소리)과 화면 틀(배치, 렌더 엔진)의 조합입니다. 팁 목록, 제품 설명, 지식 나레이션, 게시글 썰, 실물 시연 같은 스타일이 있습니다.</p>
+            <p class="story-text">화면 배치와 대본 스타일을 고릅니다. 개발 도구를 소개할 때는 실제 화면을 크게 보여 주는 구성이 어울립니다.</p>
           </li>
           <li class="story g1" id="step-3">
             <span class="story-num" aria-hidden="true">03</span>
@@ -149,62 +149,54 @@
               </div>
               <figcaption>실제 대화를 줄여 옮겼습니다(Codex, 2026-10-14). 굵은 줄은 사람이 정한 것입니다.</figcaption>
             </figure>
-            <p class="story-group">묶음 1. 맡기기</p>
-            <h3>한 문장으로 요청하기</h3>
-            <p class="story-text">쓰던 에이전트에 주제를 한 문장으로 말합니다. 템플릿을 정하지 않으면 에이전트가 원문을 읽고 추천하고, 사람이 고릅니다.</p>
+            <p class="story-group">주제와 구성</p>
+            <h3>대본 방향 정하기</h3>
+            <p class="story-text">원문을 바탕으로 에이전트가 추천한 구성을 살펴보고, 도입부와 마무리는 직접 고쳤습니다.</p>
           </li>
           <li class="story g2" id="step-4">
             <span class="story-num" aria-hidden="true">04</span>
             <figure class="story-media">
-              <div class="crop" style="--cx: 0; --cy: 95"><img src="{{root}}assets/shots/demo-script.webp" width="2000" height="1250" loading="lazy" alt="대본 탭 일부. 위에 목소리 카드(내 목소리 복제, 초당 8.5음절)가 있고, 아래에 문장 00부터 02까지 화면 자막과 읽을 문장이 있으며 문장 02의 편집 칸이 열려 있습니다."></div>
-              <figcaption>대본 탭. 문장마다 화면 자막과 읽을 문장을 따로 고칠 수 있습니다. 위 카드는 이 쇼츠에 쓴 로컬 복제 음성과 말 속도입니다.</figcaption>
+              <div class="crop"><img src="{{root}}assets/shots/demo-script.webp" width="384" height="432" loading="lazy" alt="만들기 패널에서 Git과 Scion을 소개하는 예시 대본을 네 줄로 나눈 모습"></div>
             </figure>
-            <p class="story-group">묶음 2. 초안 만들기 (에이전트)</p>
-            <h3>대본과 음성</h3>
-            <p class="story-text">에이전트가 템플릿의 퓨샷 원문을 참고해 대본을 쓰고 문장마다 음성을 만듭니다. 무료 로컬 음성, 내 목소리 복제, Typecast나 ElevenLabs 같은 유료 음성 중에서 고를 수 있습니다. 대본을 쓰면 제작 전에 사람이 승인하고, 비용이 드는 음성은 따로 승인해야 생성합니다.</p>
+            <p class="story-group">편집</p>
+            <h3>대본 다듬기</h3>
+            <p class="story-text">만들기 패널에서 문장을 한 줄씩 고칩니다. 대본을 저장하고 화면 자료, 나레이션, 자막을 차례로 준비합니다.</p>
           </li>
           <li class="story g2" id="step-5">
             <span class="story-num" aria-hidden="true">05</span>
             <figure class="story-media">
-              <div class="crop" style="--cx: 0; --cy: 650"><img src="{{root}}assets/shots/demo-timeline.webp" width="2000" height="1250" loading="lazy" alt="소리 탭과 레이어 타임라인 일부. 위에 효과음 목록과 넣기 버튼이 있고, 아래 타임라인에 자막, 숫자, 강조, 로고, 장면, 효과음, BGM 트랙이 있습니다. 자막 트랙에는 단어마다 칩이 놓여 있습니다."></div>
-              <figcaption>소리 탭과 레이어 타임라인. 자막은 단어마다 시각을 가진 칩으로 놓이고, 강조, 장면, 효과음, BGM이 같은 시간축에 붙습니다.</figcaption>
+              <div class="crop"><img src="{{root}}assets/shots/demo-text.webp" width="774" height="436" loading="lazy" alt="세로 미리보기 아래쪽에 선택한 글자와 오른쪽 글꼴 속성"></div>
             </figure>
-            <p class="story-group">묶음 2. 초안 만들기 (에이전트)</p>
-            <h3>자막 시각과 효과음</h3>
-            <p class="story-text">만든 음성을 다시 받아써서 단어마다 시각을 붙입니다. 장면, 자막, 강조, 효과음이 그 시각에 맞춰 움직입니다.</p>
+            <p class="story-group">편집</p>
+            <h3>글자 위치 정하기</h3>
+            <p class="story-text">그림과 자막을 가리지 않도록 ‘Git 대신 Scion’을 아래쪽 빈 공간에 놓습니다. 오른쪽 속성 패널에서 글꼴과 크기를 정합니다.</p>
           </li>
           <li class="story g2" id="step-6">
             <span class="story-num" aria-hidden="true">06</span>
             <figure class="story-media">
-              <div class="crop" style="--cx: 661; --cy: 220"><img src="{{root}}assets/shots/demo-export.webp" width="2000" height="1250" loading="lazy" alt="내보내기 직후 화면 일부. 미리보기에 'AI / 자동화'와 'Scion 서버'를 잇는 도식이 있고, 아래에 '최종 렌더 46%, 합치는 중' 작업 카드가 있습니다."></div>
-              <figcaption>내보내기. 최종 렌더가 도는 동안에도 계속 고칠 수 있습니다.</figcaption>
+              <div class="crop"><img src="{{root}}assets/shots/demo-timeline.webp" width="580" height="390" loading="lazy" alt="글자 트랙에 2초짜리 글자 조각, 메인 트랙에 4초짜리 쇼츠 구간"></div>
             </figure>
-            <p class="story-group">묶음 2. 초안 만들기 (에이전트)</p>
-            <h3>렌더와 자동 검수</h3>
-            <p class="story-text">9:16 MP4로 렌더하고 결과를 검사합니다. 크기, 코덱, 길이를 확인하고, 1초보다 짧게 스치는 빈 화면과 컷, 화면 속 이메일이나 계정 ID 같은 글자를 찾아 해당 시각을 알려 줍니다.</p>
+            <p class="story-group">편집</p>
+            <h3>표시 시간 맞추기</h3>
+            <p class="story-text">글자 조각의 오른쪽 끝을 당겨 처음 2초에만 보이게 합니다. 재생해서 다음 장면 전에 글자가 사라지는지 확인합니다.</p>
           </li>
           <li class="story g3" id="step-7">
             <span class="story-num" aria-hidden="true">07</span>
             <figure class="story-media">
-              <div class="ba">
-                <p class="ba-head" aria-hidden="true"><span>고치기 전</span><span>고친 뒤</span></p>
-                <img src="{{root}}assets/shots/demo-compare.webp" width="736" height="600" loading="lazy" alt="같은 장면의 고치기 전과 고친 뒤. 왼쪽은 그림 아래가 비어 있습니다. 오른쪽은 그림 아래에 'Scion은 초대형 저장소 전용' 설명 상자가 있고, 타임라인 숫자 레이어에 그 상자의 클립이 문장 11 시작부터 놓여 있습니다.">
-              </div>
-              <figcaption>위 녹화에서 고친 장면입니다. 설명 상자를 넣고 문장 11 시작부터 문장 12 시작까지 보이게 했습니다.</figcaption>
+              <div class="crop"><img src="{{root}}assets/shots/demo-export.webp" width="552" height="293" loading="lazy" alt="내보내기 창의 1080P, H.264, MP4, 30fps 설정"></div>
             </figure>
-            <p class="story-group">묶음 3. 다듬고 올리기 (사람)</p>
-            <h3>에디터에서 고치기</h3>
-            <p class="story-text">캔버스에서 글자, 위치, 크기를 고치고 레이어 타임라인에서 옮기고 자릅니다. 고친 내용은 데몬이 가진 초안에 바로 들어가고 되돌릴 수 있습니다. 에이전트도 CLI로 같은 초안을 같은 명령으로 고치고, 같은 실행 취소 기록에 쌓입니다.</p>
+            <p class="story-group">내보내기와 게시</p>
+            <h3>내보내기 설정하기</h3>
+            <p class="story-text">해상도와 프레임 속도를 확인하고 동영상 파일을 내보냅니다. 게시하기 전에 완성본을 한 번 더 재생합니다.</p>
           </li>
           <li class="story g3" id="step-8">
             <span class="story-num" aria-hidden="true">08</span>
             <figure class="story-media">
-              <div class="crop" style="--cx: 740; --cy: 300"><img src="{{root}}assets/shots/demo-upload.webp" width="2000" height="1250" loading="lazy" alt="YouTube 업로드 창 일부. 최종 영상 플레이어 옆에 제목 '클로드 만든 회사가 Git을 안 쓰는 이유', 설명, 태그, 고정 댓글 칸이 있고, 아래에 공개 상태, 카테고리, 아동용 콘텐츠, 합성 콘텐츠 칸이 있습니다."></div>
-              <figcaption>YouTube 업로드. 제목, 설명, 고정 댓글은 프로젝트의 업로드 문구에서 채웁니다. 화면의 공개 상태와 카테고리는 데모 설치의 기본값입니다.</figcaption>
+              <div class="crop"><img src="{{root}}assets/shots/demo-upload.webp" width="384" height="432" loading="lazy" alt="게시 패널에 YouTube, Instagram, TikTok 연결 단추와 예시 제목, 설명이 있습니다."></div>
             </figure>
-            <p class="story-group">묶음 3. 다듬고 올리기 (사람)</p>
-            <h3>확인하고 YouTube에 올리기</h3>
-            <p class="story-text">채널을 Google 계정으로 연결하고 제목, 설명, 태그, 공개 범위(공개, 일부 공개, 비공개), 아동용 여부, 합성 콘텐츠 여부, 예약 시각을 검토합니다. 앱에서 마지막 업로드 버튼은 사람이 누릅니다. Instagram과 TikTok 계정도 같은 검토를 거쳐 올립니다.</p>
+            <p class="story-group">내보내기와 게시</p>
+            <h3>게시 전 검토하기</h3>
+            <p class="story-text">게시할 계정을 연결한 뒤 제목과 설명, 공개 범위를 검토합니다. 시연 화면에서는 채널을 연결하지 않아 게시 버튼이 꺼져 있습니다.</p>
           </li>
           </ol>
         </div>
@@ -242,8 +234,8 @@
           </li>
         </ul>
         <figure class="app-shot">
-          <img src="{{root}}assets/shots/app-home.webp" width="1200" height="750" loading="lazy" alt="fishcut 앱의 홈 화면. 왼쪽 사이드바에 홈, 모든 영상, 레퍼런스 찾기, 지표 메뉴가 있고, 본문에 새 영상 만들기 단추, 이어서 만들기 프로젝트 두 개, 템플릿 목록이 있습니다.">
-          <figcaption>현재 fishcut 앱의 홈 화면. 사이드바의 지표 메뉴가 게시한 영상의 성과를 보는 화면입니다.</figcaption>
+          <img src="{{root}}assets/shots/app-home.webp" width="1536" height="960" loading="lazy" alt="fishcut 홈의 새 영상 입력란, 이어서 만들기의 쇼츠 네 편과 템플릿 목록">
+          <figcaption>홈에서 새 영상을 요청하거나, 이어서 만들기에서 편집하던 영상을 다시 엽니다.</figcaption>
         </figure>
       </div>
     </section>
@@ -256,22 +248,18 @@
         </div>
         <ol class="ok-grid">
           <li class="ok-card">
-            <div class="ok-visual" aria-hidden="true"><span class="mock-btn">대본 승인</span><svg class="cursor" viewBox="0 0 24 24"><path d="M5 3.5v15.2l4.1-3.9 2.7 6.1 2.9-1.3-2.7-6h5.7z"/></svg></div>
             <h3>대본 승인</h3>
             <p>음성과 렌더 같은 제작 작업은 사람이 지금 대본을 승인한 뒤 시작합니다.</p>
           </li>
           <li class="ok-card">
-            <div class="ok-visual" aria-hidden="true"><span class="mock-btn">비용 승인</span><svg class="cursor" viewBox="0 0 24 24"><path d="M5 3.5v15.2l4.1-3.9 2.7 6.1 2.9-1.3-2.7-6h5.7z"/></svg></div>
             <h3>비용 승인</h3>
             <p>유료 음성처럼 비용이 드는 호출은 사람이 따로 승인합니다.</p>
           </li>
           <li class="ok-card">
-            <div class="ok-visual" aria-hidden="true"><span class="mock-btn">저장</span><svg class="cursor" viewBox="0 0 24 24"><path d="M5 3.5v15.2l4.1-3.9 2.7 6.1 2.9-1.3-2.7-6h5.7z"/></svg></div>
             <h3>저장</h3>
-            <p>에이전트는 초안을 고치고 비교만 합니다. 정본 저장은 사람이 누릅니다.</p>
+            <p>편집한 내용은 자동으로 저장됩니다. 타임라인에서 바꾼 내용과 AI가 바꾼 내용을 같은 기록에서 되돌릴 수 있습니다.</p>
           </li>
           <li class="ok-card">
-            <div class="ok-visual" aria-hidden="true"><span class="mock-btn">확인했고, YouTube에 업로드</span><svg class="cursor" viewBox="0 0 24 24"><path d="M5 3.5v15.2l4.1-3.9 2.7 6.1 2.9-1.3-2.7-6h5.7z"/></svg></div>
             <h3>업로드</h3>
             <p>앱에서 YouTube 업로드의 마지막 버튼은 사람이 누릅니다.</p>
           </li>
@@ -407,7 +395,7 @@
       <div class="wrap behind-head">
         <div class="section-head">
           <h2 id="behind-title">쇼츠 뒤의 <em class="key">에디터 화면</em></h2>
-          <p class="section-desc">모든 화면은 실제로 올린 쇼츠의 프로젝트 사본을 따로 띄운 에디터에서 열어 찍었습니다. 채널 프로필 값은 예시로 채웠습니다. 이 화면들은 이전 버전의 에디터에서 찍었으므로 지금 앱과 다릅니다. 앱 머리의 Shorts Studio와 명령 ./shorts는 이전 이름입니다. 현재 앱 화면은 위쪽 앱 소개에 있습니다.</p>
+          <p class="section-desc">모든 영상에서 작업할 쇼츠를 고르고, 편집기에서 다듬은 뒤 게시할 내용을 준비합니다.</p>
         </div>
         <div class="carousel-btns" data-carousel-ui hidden>
           <button class="icon-btn" type="button" data-carousel-prev aria-label="이전 화면"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button>
@@ -416,16 +404,16 @@
       </div>
       <div class="behind-track" data-carousel-track tabindex="0" role="region" aria-label="에디터 화면 3장. 좌우 화살표 키로 넘길 수 있습니다.">
         <figure class="behind-card">
-          <div class="shot"><img src="{{root}}assets/shots/demo-channels.webp" width="960" height="600" loading="lazy" draggable="false" alt="채널 목록 화면 일부. '노마다마스 | AI 해커하우스' 채널 카드에 채널 목적 'AI 코딩 도구와 오픈소스 소식을 1분 안에 실제 화면으로 보여 줍니다.', 영상 1개, 오디언스 설명이 있습니다."></div>
-          <figcaption><strong>채널 목록.</strong> 영상과 제작 기준을 채널별로 관리합니다.</figcaption>
+          <div class="shot"><img src="{{root}}assets/shots/demo-videos.webp" width="1536" height="960" loading="lazy" draggable="false" alt="시연용 쇼츠 네 편의 표지와 오른쪽 AI 작업실"></div>
+          <figcaption><strong>모든 영상</strong> 표지를 보고 작업을 이어갈 영상을 고릅니다.</figcaption>
         </figure>
         <figure class="behind-card">
-          <div class="shot"><img src="{{root}}assets/shots/demo-editor-light.webp" width="2000" height="1250" loading="lazy" draggable="false" alt="라이트 화면의 에디터. 왼쪽 미디어 탭에 이 쇼츠에 쓴 고양이 짤과 캡처 소재가 있고, 가운데 미리보기에 Git을 Scion으로 교체한다는 도식, 오른쪽에 영상 정보와 단축키, 아래에 레이어 타임라인이 있습니다."></div>
-          <figcaption><strong>에디터 라이트 화면.</strong> 머리 오른쪽 버튼으로 다크와 라이트를 바꿉니다. 왼쪽 미디어 탭에는 Git 쇼츠에 쓴 소재가 모여 있습니다.</figcaption>
+          <div class="shot"><img src="{{root}}assets/shots/demo-editor-light.webp" width="1536" height="960" loading="lazy" draggable="false" alt="미디어, 세로 미리보기, 속성, AI 작업실과 타임라인을 밝은 테마로 연 편집기"></div>
+          <figcaption><strong>라이트 모드</strong> 미리보기와 타임라인을 보면서 AI 작업실에 편집을 요청할 수 있습니다.</figcaption>
         </figure>
         <figure class="behind-card">
-          <div class="shot"><img src="{{root}}assets/shots/demo-connect.webp" width="1040" height="650" loading="lazy" draggable="false" alt="채널 관리 창 아래쪽. 업로드 설정(공통 설명, 공통 태그, 공개 상태, 카테고리, 아동용, 합성 콘텐츠)과 변경 저장 버튼 아래 Google 연결 칸에 'Google로 연결'과 '연결 상태 새로고침' 버튼, OAuth 클라이언트를 먼저 넣으라는 안내가 있습니다."></div>
-          <figcaption><strong>채널 관리의 Google 연결.</strong> 각자 만든 Google Cloud OAuth 클라이언트를 넣은 뒤 "Google로 연결"을 누릅니다.</figcaption>
+          <div class="shot"><img src="{{root}}assets/shots/demo-publish.webp" width="1536" height="960" loading="lazy" draggable="false" alt="왼쪽 게시 패널에 예시 글을 입력한 편집기"></div>
+          <figcaption><strong>게시 패널</strong> 영상을 보면서 제목과 설명을 작성합니다. 실제 계정은 연결하지 않았습니다.</figcaption>
         </figure>
       </div>
     </section>

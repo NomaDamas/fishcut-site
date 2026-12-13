@@ -65,12 +65,23 @@ async function check(browser, base, lang, width, height) {
 
   const demo = page.locator("[data-edit-demo] video");
   assert(await demo.evaluate((video) => video.paused));
-  await page.getByRole("button", { name: /0:18/ }).press("Enter");
-  await page.waitForFunction(() => {
+  const chapter = page.locator(".edit-steps li").nth(3);
+  const target = Number(await chapter.getAttribute("data-t"));
+  await chapter.getByRole("button").press("Enter");
+  await page.waitForFunction((time) => {
     const v = document.querySelector("[data-edit-demo] video");
-    return !v.paused && v.currentTime > 18.3 && v.currentTime < 24;
-  });
-  await page.locator(".edit-steps [aria-current]").filter({ hasText: "0:18" }).waitFor();
+    return !v.paused && v.currentTime > time && v.currentTime < time + 2;
+  }, target);
+  assert(await demo.evaluate((v) => {
+    const bounds = v.getBoundingClientRect();
+    return bounds.top < innerHeight / 2 && bounds.bottom > 0;
+  }), "The selected chapter must be on screen");
+  assert(await page.locator(".edit-steps li").evaluateAll((items) => {
+    const duration = document.querySelector("[data-edit-demo] video").duration;
+    const times = items.map((item) => Number(item.dataset.t));
+    return times.every((time, i) => time >= 0 && time < duration && (!i || time > times[i - 1]));
+  }), "Chapter timestamps must be in order and fit the recording");
+  await page.locator(".edit-steps li[aria-current]").filter({ hasText: await chapter.textContent() }).waitFor();
   await page.locator("[data-edit-play]").click();
   assert(await demo.evaluate((video) => video.paused));
   await page.locator('#making a[href="#how"]').click();

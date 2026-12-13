@@ -1114,54 +1114,37 @@ h2:has(.key) {
   }
 }
 
-/* screens inside a story sit flush with the card edges */
+/* Capture each tool at its own size. Never cut a control off a narrow screen. */
 .crop {
-  --cw: 735;
-  --ch: 600;
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: var(--cw) / var(--ch);
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.25;
   border-block: 1px solid var(--line);
-  background: #0d0d10;
+  background: var(--bg);
 }
 
 .crop img {
-  position: absolute;
-  top: calc(var(--cy) / var(--ch) * -100%);
-  left: calc(var(--cx) / var(--cw) * -100%);
-  width: calc(2000 / var(--cw) * 100%);
-  max-width: none;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
 }
 
-/* before and after: one image of two halves, labelled above so nothing covers the screens */
-.ba {
-  border-block: 1px solid var(--line);
-  background: #0d0d10;
+.edit-original {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent-text);
+  font-size: 15px;
 }
 
-.ba-head {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border-bottom: 1px solid var(--line);
-  color: var(--ink-3);
-  font-size: 12.5px;
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.ba-head span {
-  padding: 6px 12px;
-}
-
-.ba-head span + span {
-  border-left: 1px solid var(--line);
+.edit-original:hover {
   color: var(--ink);
 }
 
-.ba img {
-  display: block;
-  width: 100%;
-  height: auto;
+.edit-original:focus-visible {
+  outline-offset: -4px;
 }
 
 .chat {
@@ -1251,45 +1234,6 @@ h2:has(.key) {
   display: flex;
   flex-direction: column;
   padding: 24px 24px 28px;
-}
-
-.ok-visual {
-  position: relative;
-  display: flex;
-  align-items: center;
-  height: 96px;
-  margin-bottom: 22px;
-  padding: 0 16px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--r);
-  background: var(--bg-1);
-}
-
-.mock-btn {
-  display: inline-flex;
-  align-items: center;
-  height: 36px;
-  padding: 0 16px;
-  border-radius: var(--r-pill);
-  background: #ececf0;
-  color: #111114;
-  font-size: 14px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.ok-visual .cursor {
-  position: relative;
-  left: -14px;
-  top: 16px;
-  flex: none;
-  width: 24px;
-  height: 24px;
-  fill: #fff;
-  stroke: #191919;
-  stroke-width: 1.4;
-  stroke-linejoin: round;
 }
 
 .ok-card p {
@@ -2189,12 +2133,18 @@ h2:has(.key) {
   margin-top: 6px;
 }
 
-/* scope names and commands stay whole; a table column grows to fit them */
+/* Keep scope names together. A CLI command in a step can span more than one line. */
 .doc code {
   padding: 0.08em 0.38em;
   background: rgba(255, 255, 255, 0.08);
   font-size: 0.86em;
   white-space: nowrap;
+}
+
+.doc .steps code.command,
+[data-page="how-it-works"] .doc table code {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 359px) {
