@@ -69,16 +69,16 @@
 <h2 id="flow">2. 연결부터 업로드까지</h2>
 <ol class="steps">
 	<li>
-		<h3>OAuth 클라이언트 넣기</h3>
-		<p>오픈소스 저장소에는 OAuth 클라이언트 자격 증명을 넣을 수 없습니다. 사용자는 자기 Google Cloud 프로젝트에서 YouTube Data API v3를 켜고 데스크톱 앱 OAuth 클라이언트를 만든 뒤, 받은 JSON 파일을 <code>fishcut youtube import &lt;파일&gt;</code>로 넣습니다. 에이전트에게 맡겨도 됩니다.</p>
+		<h3>게시 패널 열기</h3>
+		<p>편집기에서 게시를 선택합니다. 내장 Google 클라이언트가 있는 macOS 앱에서는 바로 YouTube 연결을 시작할 수 있습니다. 자체 클라이언트를 쓰는 경우 데스크톱 앱용 JSON 파일을 <code class="command">fishcut publish app import-google --file &lt;파일&gt;</code>&#x2060;로 등록합니다.</p>
 	</li>
 	<li>
-		<h3>Google로 연결</h3>
-		<p>먼저 채널 관리에서 fishcut 개인정보처리방침, fishcut 이용약관과 YouTube 서비스 약관을 확인하고, 기본으로 선택되지 않은 체크박스와 별도 동의 버튼으로 사람이 동의합니다. 동의한 버전과 시각은 이 컴퓨터의 게시 상태에 저장됩니다. 기존 Google 연결만으로 동의한 것으로 보지 않으며, 이미 연결돼 있다면 다시 연결할 필요는 없습니다. 에이전트는 이 동의를 대신할 수 없습니다.</p>
-		<p>그다음 "Google로 연결"을 누르면 시스템 기본 브라우저에서 Google 동의 화면이 열립니다. 앱 안의 내장 브라우저를 쓰지 않습니다. 동의 화면에서 앱 이름과 아래 3절의 권한을 확인하고 허용하면, 에디터가 이 컴퓨터의 임시 주소로 결과를 받습니다(PKCE, state 검사). 이 Google 권한 허용은 에디터의 방침 동의와 별개입니다.</p>
+		<h3>YouTube 연결</h3>
+		<p>연결하기 전에 fishcut 개인정보처리방침과 이용약관, YouTube 서비스 약관을 확인합니다. Google 계정의 접근 권한은 계정 소유자가 직접 허용합니다.</p>
+		<p>게시 패널에서 “YouTube 연결”을 누르면 기본 브라우저에서 Google 로그인이 열립니다. 계정을 선택하고 앱 이름과 아래 3절의 권한을 확인합니다. 허용하면 편집기가 이 컴퓨터의 임시 주소로 결과를 받습니다(PKCE, state 검사).</p>
 		<figure>
-			<img src="{{root}}assets/shots/channel-connect-dark.webp" width="2000" height="1250" alt="채널 관리 창. 예시 채널의 프로필 아래 Google 연결 칸에 'Google로 연결'과 '연결 상태 새로고침' 버튼이 있고, OAuth 클라이언트를 먼저 넣으라는 안내가 보입니다." loading="lazy" />
-			<figcaption>방침 동의 화면을 추가하기 전의 채널 관리 예시입니다. 현재 버전은 위에서 설명한 별도 동의도 요구합니다. OAuth 클라이언트를 넣기 전에는 "Google로 연결"이 꺼져 있습니다.</figcaption>
+			<img src="{{root}}assets/shots/channel-connect-dark.webp" width="384" height="190" alt="게시 패널의 채널 영역에 YouTube 연결, Instagram 연결, TikTok 연결 버튼이 있습니다." loading="lazy" />
+			<figcaption>연결한 채널이 없는 게시 패널입니다. YouTube 연결을 선택하면 브라우저에서 Google 계정을 고릅니다.</figcaption>
 		</figure>
 	</li>
 	<li>
@@ -87,16 +87,16 @@
 	</li>
 	<li>
 		<h3>업로드 설정 검토</h3>
-		<p>제목, 설명, 태그, 공개 범위(공개, 일부 공개, 비공개), 카테고리, 아동용 여부, 실제처럼 보이는 합성 콘텐츠 여부, 예약 시각을 정합니다. 채널 기본값이 미리 채워지지만 영상마다 바꿀 수 있고, 에디터가 입력값 뒤에 다른 글자를 덧붙이지 않습니다.</p>
-		<p>서버는 설정 검토와 실제 전송 전에 현재 방침 버전의 동의를 다시 확인합니다. 필요한 동의가 없으면 전송하지 않습니다. 초안 편집과 저장은 방침 동의와 구분되며, 연결 해제와 권한 취소 재시도도 별도 기능입니다. 다만 암호화 상태나 키를 읽을 수 없으면 인증 정보를 쓰는 작업은 중단합니다.</p>
+		<p>연결한 채널을 선택하고 게시 글의 제목과 설명을 작성합니다. 공개 범위, 아동용 여부, 합성 콘텐츠 여부와 예약 시각 등 게시 설정을 확인합니다.</p>
+		<p>“검토”를 누르고 올릴 파일과 채널, 최종 문구를 확인합니다. 검토에서 문제가 발견되면 해당 항목을 수정한 뒤 다시 검토합니다.</p>
 		<figure>
-			<img src="{{root}}assets/shots/upload-settings-dark.webp" width="2000" height="1250" alt="YouTube 업로드 창. 왼쪽에 예시 채널, 오른쪽에 영상 제목, 설명, 태그, 공개 상태, 카테고리, 아동용 콘텐츠, 합성 콘텐츠, 공개 예정 시각 입력 칸과 '업로드 설정 검토' 버튼이 있습니다." loading="lazy" />
-			<figcaption>YouTube 업로드 설정. 예약 시각을 비워 두면 고른 공개 상태로 바로 올라갑니다.</figcaption>
+			<img src="{{root}}assets/shots/upload-settings-dark.webp" width="384" height="160" alt="게시 글의 제목과 설명 아래 검토와 검토한 그대로 올리기 버튼이 있습니다." loading="lazy" />
+			<figcaption>제목과 설명을 입력한 예시입니다. 이 화면에서는 채널을 연결하지 않아 검토와 게시 버튼이 비활성화돼 있습니다.</figcaption>
 		</figure>
 	</li>
 	<li>
 		<h3>사람이 확인하고 업로드</h3>
-		<p>검토 화면에서 최종 영상, 채널, 설정을 다시 보여 줍니다. 일반 업로드와 예약 업로드 모두 최종 버튼 옆에 YouTube 서비스 약관과 커뮤니티 가이드 준수, 저작권과 개인정보 보호에 관한 고지를 표시합니다. 사람이 "확인했고, YouTube에 업로드"를 눌러야 <code>youtube.upload</code>로 전송을 시작합니다. 에이전트는 이 버튼을 누를 수 없습니다.</p>
+		<p>YouTube 서비스 약관, 커뮤니티 가이드, 저작권과 개인정보 보호에 관한 고지를 확인합니다. 앱에서는 검토를 마친 뒤 “검토한 그대로 올리기”를 누르면 <code>youtube.upload</code> 권한으로 검토한 내용을 전송합니다.</p>
 	</li>
 	<li>
 		<h3>업로드 뒤 상태 확인</h3>
@@ -141,7 +141,7 @@
 
 <h2 id="revoke">5. 권한 취소와 삭제</h2>
 <ol>
-	<li>채널 관리에서 연결을 해제하면 먼저 연결 사용을 막고 Google에 토큰 취소를 요청합니다. 실패하면 취소 대기로 표시하고, 편집기 실행 중 다시 시도합니다. 로컬 기록 삭제와 Google 취소 성공은 구분합니다.</li>
+	<li>설정의 게시 항목에서 연결을 해제하면 먼저 연결 사용을 막고 Google에 토큰 취소를 요청합니다. 실패하면 취소 대기로 표시하고, 편집기 실행 중 다시 시도합니다. 로컬 기록 삭제와 Google 취소 성공은 구분합니다.</li>
 	<li><a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener">Google 계정 권한 관리</a>에서도 권한을 취소할 수 있습니다. 편집기는 실행 중 주기적으로 확인하며 Google이 토큰 무효를 명시적으로 응답하면 해당 연결과 관련 API 기록을 삭제합니다.</li>
 	<li>상태 폴더 삭제는 그 폴더의 로컬 데이터만 지우며 Google에 권한 취소 요청을 보내지 않습니다. OS 자격 증명 저장소의 키, 별도 프로젝트 파일, 백업, 이미 YouTube에 올라간 영상에는 영향이 없습니다.</li>
 </ol>
@@ -154,7 +154,7 @@
 <ol class="steps">
 	<li>
 		<h3>계정 연결</h3>
-		<p>채널 관리에서 TikTok이나 Instagram 연결을 누르면 시스템 기본 브라우저에서 그 서비스의 동의 화면이 열리고, 계정 소유자가 직접 권한을 허용합니다. fishcut은 로그인과 동의를 대신 누르지 않습니다. 로그인 결과는 이 컴퓨터의 일회용 주소(<code>127.0.0.1</code>)로 돌아옵니다. 앱 비밀이 필요한 코드 교환과 TikTok 토큰의 갱신, 폐기는 운영자가 운영하는 인증 중계 서버(<code>auth.fishcut.aidenahn.com</code>)가 하며, 이 서버는 토큰을 저장하지 않습니다. 토큰은 이 컴퓨터의 macOS Keychain에만 저장됩니다.</p>
+		<p>게시 패널에서 TikTok 연결이나 Instagram 연결을 누르면 시스템 기본 브라우저에서 그 서비스의 동의 화면이 열리고, 계정 소유자가 직접 권한을 허용합니다. fishcut은 로그인과 동의를 대신 누르지 않습니다. 로그인 결과는 이 컴퓨터의 일회용 주소(<code>127.0.0.1</code>)로 돌아옵니다. 앱 비밀이 필요한 코드 교환과 TikTok 토큰의 갱신, 폐기는 운영자가 운영하는 인증 중계 서버(<code>auth.fishcut.aidenahn.com</code>)가 하며, 이 서버는 토큰을 저장하지 않습니다. 토큰은 이 컴퓨터의 macOS Keychain에만 저장됩니다.</p>
 	</li>
 	<li>
 		<h3>검토와 업로드</h3>
@@ -166,6 +166,6 @@
 	</li>
 	<li>
 		<h3>연결 해제와 권한 취소</h3>
-		<p>채널 관리에서 연결을 해제하면 토큰을 Keychain에서 지우고 지표 읽기를 멈춥니다. TikTok은 토큰 폐기도 요청합니다. 그 계정의 게시 기록과 지표는 30일 동안만 이 컴퓨터에 따로 보관한 뒤 지웁니다. TikTok에서 직접 끝내려면 <a href="https://www.tiktok.com/setting" target="_blank" rel="noopener">TikTok 설정</a>이나 TikTok 앱의 설정, 보안, 앱 권한 관리에서 fishcut을 제거합니다. Instagram은 Facebook의 <a href="https://www.facebook.com/settings?tab=business_tools" target="_blank" rel="noopener">비즈니스 통합</a> 설정에서 앱을 제거합니다.</p>
+		<p>설정의 게시 항목에서 연결을 해제하면 토큰을 Keychain에서 지우고 지표 읽기를 멈춥니다. TikTok은 토큰 폐기도 요청합니다. 그 계정의 게시 기록과 지표는 30일 동안만 이 컴퓨터에 따로 보관한 뒤 지웁니다. TikTok에서 직접 끝내려면 <a href="https://www.tiktok.com/setting" target="_blank" rel="noopener">TikTok 설정</a>이나 TikTok 앱의 설정, 보안, 앱 권한 관리에서 fishcut을 제거합니다. Instagram은 Facebook의 <a href="https://www.facebook.com/settings?tab=business_tools" target="_blank" rel="noopener">비즈니스 통합</a> 설정에서 앱을 제거합니다.</p>
 	</li>
 </ol>

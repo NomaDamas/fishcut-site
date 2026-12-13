@@ -69,16 +69,16 @@
 <h2 id="flow">2. From connecting to uploading</h2>
 <ol class="steps">
 	<li>
-		<h3>Add an OAuth client</h3>
-		<p>OAuth client credentials cannot be included in an open source repository. In your own Google Cloud project, turn on YouTube Data API v3 and create an OAuth client for a desktop app, then add the downloaded JSON file by running <code>fishcut youtube import &lt;file&gt;</code>. You can also leave this to your agent.</p>
+		<h3>Open the Publish panel</h3>
+		<p>Select Publish in the editor. The macOS app with a built-in Google client can connect directly. If you use your own desktop OAuth client, import its JSON file with <code class="command">fishcut publish app import-google --file &lt;file&gt;</code>.</p>
 	</li>
 	<li>
-		<h3>Connect with Google</h3>
-		<p>First, a person reviews the fishcut Privacy Policy, fishcut Terms of Service and YouTube Terms of Service in channel management, selects the initially unchecked checkbox, and presses the separate acceptance button. The accepted revision and time are stored in this computer's publishing state. An existing Google connection does not imply acceptance, and an already connected channel does not need to reconnect. An agent cannot accept on your behalf.</p>
-		<p>Then press "Google로 연결" (Connect with Google), and the Google consent screen opens in your system's default browser. fishcut does not use a browser built into the app. When you check the app name and the permissions listed in section 3 on the consent screen and allow them, the editor receives the result at a temporary address on this computer (PKCE, state check). This Google authorization is separate from accepting the editor's policy.</p>
+		<h3>Connect YouTube</h3>
+		<p>Read the fishcut Privacy Policy, fishcut Terms of Service and YouTube Terms of Service before connecting. The account owner grants access to the Google account.</p>
+		<p>Select “YouTube 연결” (Connect YouTube) in the Publish panel. Google sign-in opens in your default browser. Choose an account and check the app name and the permissions in section 3. If you allow access, the editor receives the result at a temporary local address using PKCE and a state check.</p>
 		<figure>
-			<img src="{{root}}assets/shots/channel-connect-dark.webp" width="2000" height="1250" alt="The channel management window. Below the example channel's profile, the Google connection section has 'Connect with Google' and 'Refresh connection status' buttons and a note to add an OAuth client first." loading="lazy" />
-			<figcaption>This channel-management example predates the policy-acceptance screen. The current version also requires the separate acceptance described above. Until you add an OAuth client, "Google로 연결" (Connect with Google) is turned off.</figcaption>
+			<img src="{{root}}assets/shots/channel-connect-dark.webp" width="384" height="190" alt="The channel section of the Publish panel has buttons to connect YouTube, Instagram and TikTok." loading="lazy" />
+			<figcaption>The Publish panel before connecting any accounts. Choose Connect YouTube, then select your Google account in the browser.</figcaption>
 		</figure>
 	</li>
 	<li>
@@ -87,16 +87,16 @@
 	</li>
 	<li>
 		<h3>Review the upload settings</h3>
-		<p>Set the title, description, tags, visibility (public, unlisted, private), category, made for kids, realistic synthetic content, and scheduled time. Your channel defaults are filled in first, but you can change them for each video, and the editor does not add any other text after what you enter.</p>
-		<p>The server checks acceptance of its current policy revision again before preparing a review and sending an upload. It does not send without the required acceptance. Editing and saving drafts are separate from policy acceptance, as are disconnecting and retrying revocation. Operations that use credentials still stop if protected data or its key cannot be read.</p>
+		<p>Choose a connected channel and enter the title and description. Check the visibility, audience, synthetic content disclosure and scheduling options for the upload.</p>
+		<p>Select “검토” (Review). Check the video file, channel and final post text. If the review identifies a problem, correct it and run the review again.</p>
 		<figure>
-			<img src="{{root}}assets/shots/upload-settings-dark.webp" width="2000" height="1250" alt="The YouTube upload window. The example channel is on the left. On the right are fields for video title, description, tags, visibility, category, made for kids, synthetic content, and scheduled publish time, with a 'Review upload settings' button." loading="lazy" />
-			<figcaption>YouTube upload settings. If you leave the scheduled time empty, the video is uploaded right away with the visibility you chose.</figcaption>
+			<img src="{{root}}assets/shots/upload-settings-dark.webp" width="384" height="160" alt="Title and description fields above the Review and Publish as reviewed buttons." loading="lazy" />
+			<figcaption>Sample post text. Review and publishing are disabled because this demo has no connected channel.</figcaption>
 		</figure>
 	</li>
 	<li>
 		<h3>A person checks and uploads</h3>
-		<p>The review screen shows the final video, the channel, and the settings again. For both ordinary and scheduled uploads, the final button is accompanied by the notice about complying with the YouTube Terms of Service and Community Guidelines and respecting copyright and privacy rights. The upload with <code>youtube.upload</code> starts only when a person presses "확인했고, YouTube에 업로드" (Checked, upload to YouTube). The agent cannot press this button.</p>
+		<p>Check the notices about the YouTube Terms of Service, Community Guidelines, copyright and privacy. In the app, select “검토한 그대로 올리기” (Publish as reviewed) to submit the reviewed upload using <code>youtube.upload</code>.</p>
 	</li>
 	<li>
 		<h3>Check the status after upload</h3>
@@ -141,7 +141,7 @@
 
 <h2 id="revoke">5. Revoking access and deleting data</h2>
 <ol>
-	<li>Disconnecting in channel management first disables the connection and asks Google to revoke the token. Failures are shown as pending and retried while the editor is running. Deleting local records is not the same as successful Google revocation.</li>
+	<li>Disconnecting in the publishing settings first disables the connection and asks Google to revoke the token. Failures are shown as pending and retried while the editor is running. Deleting local records is not the same as successful Google revocation.</li>
 	<li>You can also revoke access on the <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener">Google Account permissions</a> page. While running, the editor checks periodically and deletes the connection and related API records when Google explicitly reports an invalid token.</li>
 	<li>Deleting the state folder removes only the local data in that folder and does not send Google a revocation request. Keys in the OS credential store, separate project files, backups and videos already uploaded to YouTube are not affected.</li>
 </ol>
@@ -154,7 +154,7 @@
 <ol class="steps">
 	<li>
 		<h3>Connect an account</h3>
-		<p>When you press connect for TikTok or Instagram in channel management, the service's consent screen opens in your default browser, and the account owner allows the permissions personally. fishcut does not press login or consent for you. The login result returns to a one-time address on this computer (<code>127.0.0.1</code>). The code exchange, and the refreshing and revoking of TikTok tokens, which need an app secret, are done by the auth relay (<code>auth.fishcut.aidenahn.com</code>) that the operator runs, and that server does not store tokens. Tokens are stored only in the macOS Keychain on this computer.</p>
+		<p>When you press connect for TikTok or Instagram in the Publish panel, the service's consent screen opens in your default browser, and the account owner allows the permissions personally. fishcut does not press login or consent for you. The login result returns to a one-time address on this computer (<code>127.0.0.1</code>). The code exchange, and the refreshing and revoking of TikTok tokens, which need an app secret, are done by the auth relay (<code>auth.fishcut.aidenahn.com</code>) that the operator runs, and that server does not store tokens. Tokens are stored only in the macOS Keychain on this computer.</p>
 	</li>
 	<li>
 		<h3>Review and upload</h3>
@@ -166,6 +166,6 @@
 	</li>
 	<li>
 		<h3>Disconnect and revoke access</h3>
-		<p>Disconnecting in channel management deletes the tokens from the Keychain and stops reading metrics. For TikTok it also asks TikTok to revoke the token. That account's publishing records and metrics are kept separately on this computer for 30 days only, then deleted. To end access on TikTok itself, remove fishcut in <a href="https://www.tiktok.com/setting" target="_blank" rel="noopener">TikTok settings</a>, or in the TikTok app under Settings, Security, Manage app permissions. For Instagram, remove the app in Facebook's <a href="https://www.facebook.com/settings?tab=business_tools" target="_blank" rel="noopener">Business Integrations</a> settings.</p>
+		<p>Disconnecting in the publishing settings deletes the tokens from the Keychain and stops reading metrics. For TikTok it also asks TikTok to revoke the token. That account's publishing records and metrics are kept separately on this computer for 30 days only, then deleted. To end access on TikTok itself, remove fishcut in <a href="https://www.tiktok.com/setting" target="_blank" rel="noopener">TikTok settings</a>, or in the TikTok app under Settings, Security, Manage app permissions. For Instagram, remove the app in Facebook's <a href="https://www.facebook.com/settings?tab=business_tools" target="_blank" rel="noopener">Business Integrations</a> settings.</p>
 	</li>
 </ol>

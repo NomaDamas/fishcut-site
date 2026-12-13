@@ -6,10 +6,9 @@
   // Text this script writes into the page. The page's lang attribute picks the set.
   const TEXT = {
     ko: {
+      menu: "메뉴",
       play: "재생",
       pause: "멈춤",
-      phonePlay: "완성 쇼츠 재생",
-      phonePause: "완성 쇼츠 멈춤",
       editPlay: "편집 녹화 재생",
       editPause: "편집 녹화 멈춤",
       autoPlay: "자동 넘김 재생",
@@ -19,23 +18,20 @@
       copyFailed: "직접 선택해 복사하세요",
       ytPlayer: (title) => `YouTube 플레이어: ${title}`,
       videoPlayer: (title) => `영상: ${title}`,
-      agentWord: (name) => `${name}가`,
     },
     en: {
+      menu: "Menu",
       play: "Play",
       pause: "Pause",
-      phonePlay: "Play the finished short",
-      phonePause: "Pause the finished short",
       editPlay: "Play the editing recording",
       editPause: "Pause the editing recording",
-      autoPlay: "Resume auto-advance",
-      autoPause: "Pause auto-advance",
+      autoPlay: "Resume autoplay",
+      autoPause: "Pause autoplay",
       step: (n, total, title) => `Step ${n} of ${total}: ${title}`,
       copied: "Copied",
       copyFailed: "Select the text and copy it",
       ytPlayer: (title) => `YouTube player: ${title}`,
       videoPlayer: (title) => `Video: ${title}`,
-      agentWord: (name) => name,
     },
   };
   const t = TEXT[document.documentElement.lang] || TEXT.ko;
@@ -59,172 +55,6 @@
       });
     }
   };
-
-  // Hero wall: play only the tiles that are on screen, pause everything when
-  // the hero leaves the viewport, the tab hides, or motion is turned off.
-  function initWall() {
-    const stage = document.querySelector("[data-wall]");
-    if (!stage) return;
-    const hero = stage.closest(".hero") || stage;
-    const toggle = stage.querySelector(".motion-input");
-    const videos = Array.from(stage.querySelectorAll(".tile video"));
-    let onScreen = true;
-    let timer = 0;
-
-    const canMove = () => !reduced() && !(toggle && toggle.checked) && !document.hidden;
-    const check = () => {
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      for (const video of videos) {
-        const r = video.getBoundingClientRect();
-        const visible = r.right > 0 && r.left < vw && r.bottom > 0 && r.top < vh;
-        if (onScreen && canMove() && visible) play(video);
-        else if (!video.paused) video.pause();
-      }
-    };
-    const schedule = () => {
-      window.clearInterval(timer);
-      timer = 0;
-      check();
-      if (onScreen && canMove()) timer = window.setInterval(check, 900);
-    };
-
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver((entries) => {
-        onScreen = entries[entries.length - 1].isIntersecting;
-        hero.classList.toggle("is-offscreen", !onScreen);
-        schedule();
-      }).observe(stage);
-    } else {
-      schedule();
-    }
-    if (toggle) toggle.addEventListener("change", schedule);
-    document.addEventListener("visibilitychange", schedule);
-    onMQChange(reduceMQ, schedule);
-  }
-
-  // Hero headline: type one agent name after another. Without this script, or with
-  // reduced motion, the first name stays. The headline's text for screen readers
-  // is a hidden sentence, so none of this is read aloud.
-  function initAgentWord() {
-    const el = document.querySelector("[data-agent-word]");
-    if (!el) return;
-    const AGENTS = [
-      { key: "claude", name: "Claude" },
-      { key: "openai", name: "Codex" },
-      { key: "cursor", name: "Cursor" },
-      { key: "gemini", name: "Gemini" },
-      { key: "pi", name: "Pi" },
-    ];
-    const logo = el.querySelector(".agent-logo");
-    const box = el.querySelector(".agent-type");
-    const out = el.querySelector("[data-agent-name]");
-    const hero = el.closest(".hero");
-    const toggle = document.querySelector(".motion-input");
-    const items = new Map(
-      Array.from(document.querySelectorAll(".agent-logos [data-agent]")).map((li) => [li.dataset.agent, li]),
-    );
-    const words = AGENTS.map((a) => t.agentWord(a.name));
-
-    const mark = (key) => {
-      items.forEach((li, k) => {
-        li.classList.toggle("is-current", k === key);
-      });
-    };
-    mark(AGENTS[0].key);
-    if (reduced()) return;
-
-    let index = 0;
-    let shown = words[0].length;
-    let erasing = false;
-
-    // Reserve the widest name so the rest of the line stays put while typing.
-    const reserve = () => {
-      const text = out.textContent;
-      box.style.minWidth = "";
-      const width = Math.max(
-        ...words.map((word) => {
-          out.textContent = word;
-          return box.getBoundingClientRect().width;
-        }),
-      );
-      out.textContent = text;
-      box.style.minWidth = `${Math.ceil(width)}px`;
-    };
-    reserve();
-    window.addEventListener("resize", reserve);
-    if (document.fonts) document.fonts.ready.then(reserve);
-
-    const canMove = () =>
-      !reduced() &&
-      !(toggle && toggle.checked) &&
-      !document.hidden &&
-      !(hero && hero.classList.contains("is-offscreen"));
-
-    const tick = () => {
-      if (!canMove()) {
-        // Paused: never leave a half-typed name on screen.
-        if (!erasing && shown < words[index].length) {
-          shown = words[index].length;
-          out.textContent = words[index];
-        }
-        window.setTimeout(tick, 500);
-        return;
-      }
-      const word = words[index];
-      if (erasing) {
-        shown -= 1;
-        out.textContent = word.slice(0, shown);
-        if (shown > 0) {
-          window.setTimeout(tick, 42);
-          return;
-        }
-        erasing = false;
-        index = (index + 1) % AGENTS.length;
-        logo.src = logo.src.replace(/[^/]+\.svg/, `${AGENTS[index].key}.svg`);
-        mark(AGENTS[index].key);
-        window.setTimeout(tick, 160);
-        return;
-      }
-      if (shown < word.length) {
-        shown += 1;
-        out.textContent = word.slice(0, shown);
-        window.setTimeout(tick, 78);
-        return;
-      }
-      erasing = true;
-      window.setTimeout(tick, 1900);
-    };
-    window.setTimeout(tick, 1900);
-  }
-
-  // Composer: type the example sentence once. Screen readers get the full
-  // sentence from a hidden copy; the ghost copy keeps the box from resizing.
-  function initTyping() {
-    const el = document.querySelector("[data-typing]");
-    if (!el || reduced()) return;
-    const nodes = [];
-    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-    while (walker.nextNode()) nodes.push(walker.currentNode);
-    const full = nodes.map((n) => n.nodeValue);
-    nodes.forEach((n) => {
-      n.nodeValue = "";
-    });
-    let ni = 0;
-    let ci = 0;
-    const step = () => {
-      while (ni < nodes.length && ci >= full[ni].length) {
-        ni += 1;
-        ci = 0;
-      }
-      if (ni >= nodes.length) return;
-      ci += 1;
-      nodes[ni].nodeValue = full[ni].slice(0, ci);
-      const ch = full[ni][ci - 1];
-      window.setTimeout(step, ch === " " ? 55 : ch === "." ? 220 : 26 + Math.random() * 30);
-    };
-    window.setTimeout(step, 450);
-  }
 
   // Editing recording in the demo window: plays muted while the window is on
   // screen, unless motion is reduced or the visitor paused it. The step list
@@ -271,11 +101,43 @@
     });
     video.addEventListener("playing", () => {
       win.classList.add("is-started");
-      if (list) list.classList.add("is-live");
       render();
     });
     video.addEventListener("pause", render);
     video.addEventListener("timeupdate", mark);
+    video.addEventListener("seeked", mark);
+    // A plain static server without byte ranges may only allow playback from zero.
+    // In that case keep the timestamps as a readable list.
+    const disableSeeking = () => {
+      for (const step of steps) {
+        const button = step.querySelector("button");
+        if (button) button.replaceWith(...button.childNodes);
+      }
+    };
+    video.addEventListener("canplay", () => {
+      if (!video.seekable.length || !video.seekable.end(0)) disableSeeking();
+    }, { once: true });
+    video.addEventListener("error", () => {
+      btn.hidden = true;
+      disableSeeking();
+    }, true);
+    for (const step of steps) {
+      const jump = document.createElement("button");
+      jump.type = "button";
+      jump.append(...step.childNodes);
+      step.append(jump);
+      jump.addEventListener("click", () => {
+        // On short screens the chapter list can be a full viewport below the video.
+        const bounds = win.getBoundingClientRect();
+        if (bounds.top < 0 || bounds.bottom > window.innerHeight) {
+          win.scrollIntoView({ block: "center", behavior: "instant" });
+          btn.focus({ preventScroll: true });
+        }
+        userPaused = false;
+        video.currentTime = Number(step.dataset.t);
+        play(video);
+      });
+    }
 
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(
@@ -293,30 +155,7 @@
     });
   }
 
-  // Phone in the demo: plays only when the visitor presses the button.
-  function initPhone() {
-    const fig = document.querySelector("[data-phone]");
-    if (!fig) return;
-    const video = fig.querySelector(".phone video");
-    const btn = fig.querySelector("[data-phone-play]");
-    if (!video || !btn) return;
-    const label = btn.querySelector("span");
-    btn.hidden = false;
-    const render = () => {
-      const on = !video.paused;
-      fig.classList.toggle("is-playing", on);
-      label.textContent = on ? t.pause : t.play;
-      btn.setAttribute("aria-label", on ? t.phonePause : t.phonePlay);
-    };
-    btn.addEventListener("click", () => {
-      if (video.paused) play(video);
-      else video.pause();
-    });
-    video.addEventListener("playing", render);
-    video.addEventListener("pause", render);
-  }
-
-  // Real shorts: hover or keyboard focus previews the silent loop. "Play here"
+  // In the gallery, hover or keyboard focus previews the silent loop. "Play here"
   // puts the player in place of the poster, one card at a time. A YouTube card
   // loads the privacy-enhanced player only after the click, so the page sends
   // nothing to YouTube before it. Nothing is drawn over a player.
@@ -326,6 +165,8 @@
       const player = card.querySelector("[data-player]");
       if (!player) return;
       player.remove();
+      const dismiss = card.querySelector("[data-short-close]");
+      if (dismiss) dismiss.hidden = true;
       card.classList.remove("is-embed");
       card.querySelector("[data-short-play]").hidden = false;
     };
@@ -334,6 +175,7 @@
       const loop = media.querySelector("video");
       const btn = card.querySelector("[data-short-play]");
       const title = card.querySelector(".short-title").textContent;
+      const dismiss = card.querySelector("[data-short-close]");
       const start = () => {
         if (!reduced() && !card.classList.contains("is-embed")) play(loop);
       };
@@ -342,12 +184,41 @@
         card.classList.remove("is-playing");
       };
       loop.addEventListener("playing", () => card.classList.add("is-playing"));
-      if (hoverMQ.matches) {
-        card.addEventListener("mouseenter", start);
-        card.addEventListener("mouseleave", stop);
+      if (dismiss) {
+        // The featured cover plays a short, silent preview once. Only a
+        // deliberate play request below can load the full YouTube video.
+        loop.addEventListener("ended", stop);
+        onMQChange(reduceMQ, () => {
+          if (reduced()) stop();
+        });
+        dismiss.addEventListener("click", () => {
+          close(card);
+          btn.focus();
+        });
+        if ("IntersectionObserver" in window) {
+          let previewed = false;
+          new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting) {
+              stop();
+              if (!document.fullscreenElement) close(card);
+            } else if (!previewed) {
+              previewed = true;
+              start();
+            }
+          }).observe(card);
+        }
+        // Stop audio as soon as a visitor chooses the making-of or another short.
+        document.addEventListener("click", (event) => {
+          if (event.target.closest('a[href^="#"]')) close(card);
+        });
+      } else {
+        if (hoverMQ.matches) {
+          card.addEventListener("mouseenter", start);
+          card.addEventListener("mouseleave", stop);
+        }
+        card.addEventListener("focusin", start);
+        card.addEventListener("focusout", stop);
       }
-      card.addEventListener("focusin", start);
-      card.addEventListener("focusout", stop);
 
       btn.hidden = false;
       btn.addEventListener("click", () => {
@@ -375,6 +246,7 @@
         media.append(player);
         card.classList.add("is-embed");
         btn.hidden = true;
+        if (dismiss) dismiss.hidden = false;
         player.focus();
       });
     }
@@ -723,13 +595,42 @@
     }
   }
 
+  // Keep all header links available without JS. On small screens the home
+  // page can disclose them without squeezing the player below the fold.
+  function initHomeMenu() {
+    const nav = document.querySelector('[data-page="home"] .site-nav');
+    if (!nav) return;
+    const links = nav.querySelector(".nav-pages");
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "nav-toggle";
+    toggle.textContent = t.menu;
+    links.id = "home-menu";
+    toggle.setAttribute("aria-controls", links.id);
+    const expand = (open) => toggle.setAttribute("aria-expanded", String(open));
+    const open = () => toggle.getAttribute("aria-expanded") === "true";
+    expand(false);
+    links.before(toggle);
+    toggle.addEventListener("click", () => expand(!open()));
+    links.addEventListener("click", () => expand(false));
+    nav.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && open()) {
+        expand(false);
+        toggle.focus();
+      }
+    });
+    nav.addEventListener("focusout", (event) => {
+      if (!nav.contains(event.relatedTarget)) expand(false);
+    });
+    document.addEventListener("click", (event) => {
+      if (!nav.contains(event.target)) expand(false);
+    });
+  }
+
   markCurrent();
+  initHomeMenu();
   initScrollFade();
-  initWall();
-  initAgentWord();
-  initTyping();
   initEditDemo();
-  initPhone();
   initShorts();
   initReel();
   initCarousel();
