@@ -52,9 +52,8 @@ def fill(template: str, values: dict[str, str]) -> str:
     return re.sub(r"\{\{([a-z_.]+)\}\}", lambda m: values.get(m.group(1), m.group(0)), template)
 
 
-def assemble(cfg: dict, code: str, main: str, values: dict[str, str], top_band: bool, switch: str, where: str) -> str:
+def assemble(cfg: dict, code: str, main: str, values: dict[str, str], switch: str, where: str) -> str:
     shell = read("shell.html")
-    shell = shell.replace("{{top_band}}\n", '  <p class="top-band">{{s.top_band}}</p>\n' if top_band else "")
     shell = shell.replace("{{switch}}\n", switch + "\n" if switch else "")
     lang = cfg["langs"][code]
     values = {
@@ -129,7 +128,7 @@ def page(cfg: dict, code: str, name: str, live: list[str]) -> str:
         "home_link": "#top" if name == "home" else "../",
         "page": name,
     }
-    return assemble(cfg, code, main, values, name == "home", switch, where)
+    return assemble(cfg, code, main, values, switch, where)
 
 
 def not_found(cfg: dict) -> str:
@@ -143,7 +142,7 @@ def not_found(cfg: dict) -> str:
         "home_link": "/",
         "page": "404",
     }
-    return assemble(cfg, "ko", read("404.html"), values, False, "", "src/404.html")
+    return assemble(cfg, "ko", read("404.html"), values, "", "src/404.html")
 
 
 def sitemap(cfg: dict, live: list[str]) -> str:

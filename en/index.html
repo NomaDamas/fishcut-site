@@ -40,7 +40,6 @@
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main">Skip to main content</a>
-  <p class="top-band">CapCut-compatible open source video editor that runs on your computer</p>
   <header class="site-header" id="top">
     <div class="wrap header-inner">
       <a class="wordmark" href="#top" aria-label="fishcut home">
@@ -64,182 +63,71 @@
   </header>
 
   <main id="main">
-    <!-- Hero: shorts wall with the one-sentence composer in the middle -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero-head">
-        <h1 id="hero-title">
-          <span class="l1"><span class="sr-only">An AI agent</span><span class="agent-word key nowrap" aria-hidden="true" data-agent-word><img class="agent-logo" src="../assets/agents/claude.svg" width="24" height="24" alt=""><span class="agent-type"><span data-agent-name>Claude</span><span class="caret"></span></span></span> <span class="nowrap">drafts shorts.</span></span>
-          <span class="l2"><em class="key nowrap">You finish them.</em></span>
-        </h1>
-        <p class="hero-en" lang="en">CapCut-compatible open source video editor</p>
-        <p class="hero-body">fishcut is an Apache-2.0 open source macOS desktop editor that opens CapCut (international) drafts and renders them the same way. AI coding agents edit through the same CLI commands and undo history that a person uses in the app. Once you have checked a finished video, you publish it to your connected YouTube, Instagram and TikTok accounts, and see how it performed on the Metrics screen.</p>
-        <div class="agent-strip">
-          <p class="agent-strip-label">Start from the agent you already use.</p>
-          <ul class="agent-logos">
-            <li data-agent="claude"><img src="../assets/agents/claude.svg" width="18" height="18" alt="">Claude Code</li>
-            <li data-agent="openai"><img src="../assets/agents/openai.svg" width="18" height="18" alt="">Codex</li>
-            <li data-agent="cursor"><img src="../assets/agents/cursor.svg" width="18" height="18" alt="">Cursor</li>
-            <li data-agent="gemini"><img src="../assets/agents/gemini.svg" width="18" height="18" alt="">Gemini</li>
-            <li data-agent="pi"><img src="../assets/agents/pi.svg" width="18" height="18" alt="">Pi</li>
-          </ul>
-        </div>
+    <!-- The featured short and the gallery share one click-to-load player. -->
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-heading">
+        <p class="hero-label">Open source video editor for Mac</p>
+        <h1 id="hero-title">One prompt. <span class="key">One short.</span></h1>
       </div>
-
-      <div class="stage" data-wall>
-        <div class="wall-row row-a" aria-hidden="true">
-          <div class="track">
-            <div class="tile"><video muted loop playsinline preload="none" poster="../assets/shorts/anthropic-scion.jpg" tabindex="-1"><source src="../assets/shorts/anthropic-scion.mp4" type="video/mp4"></video></div>
-            <div class="tile"><img src="../assets/shorts/browser-journey-ko.jpg" width="720" height="1280" alt="Shorts poster: What happens when you type naver.com into a browser?"></div>
-            <div class="tile tile-s"><span class="ts-k">Agent</span><span class="ts-big">Draft</span><span class="ts-s">Script, voice, captions, render</span></div>
-            <div class="tile"><img src="../assets/shorts/code-video-model.jpg" width="720" height="1280" alt="Shorts poster: 3D videos are now made with code"></div>
-            <div class="tile"><video muted loop playsinline preload="none" poster="../assets/shorts/rea-reverse-engineer-ko.jpg" tabindex="-1"><source src="../assets/shorts/rea-reverse-engineer-ko.mp4" type="video/mp4"></video></div>
-            <div class="tile"><img src="../assets/shorts/autorag-agent-intro.jpg" width="720" height="1280" alt="Shorts poster: A free open source program that cuts work time by 10x"></div>
-            <div class="tile tile-s"><span class="ts-k">Human</span><span class="ts-big">OK</span><span class="ts-s">Upload only videos you checked</span></div>
-            <div class="tile"><img src="../assets/shorts/ollama-local-models.jpg" width="720" height="1280" alt="Shorts poster: 4 local AI models you can run free on a Mac"></div>
-            <!-- second copy for a seamless loop -->
-            <div class="tile"><video muted loop playsinline preload="none" poster="../assets/shorts/anthropic-scion.jpg" tabindex="-1"><source src="../assets/shorts/anthropic-scion.mp4" type="video/mp4"></video></div>
-            <div class="tile"><img src="../assets/shorts/browser-journey-ko.jpg" width="720" height="1280" alt="Shorts poster: What happens when you type naver.com into a browser?"></div>
-            <div class="tile tile-s"><span class="ts-k">Agent</span><span class="ts-big">Draft</span><span class="ts-s">Script, voice, captions, render</span></div>
-            <div class="tile"><img src="../assets/shorts/code-video-model.jpg" width="720" height="1280" alt="Shorts poster: 3D videos are now made with code"></div>
-            <div class="tile"><video muted loop playsinline preload="none" poster="../assets/shorts/rea-reverse-engineer-ko.jpg" tabindex="-1"><source src="../assets/shorts/rea-reverse-engineer-ko.mp4" type="video/mp4"></video></div>
-            <div class="tile"><img src="../assets/shorts/autorag-agent-intro.jpg" width="720" height="1280" alt="Shorts poster: A free open source program that cuts work time by 10x"></div>
-            <div class="tile tile-s"><span class="ts-k">Human</span><span class="ts-big">OK</span><span class="ts-s">Upload only videos you checked</span></div>
-            <div class="tile"><img src="../assets/shorts/ollama-local-models.jpg" width="720" height="1280" alt="Shorts poster: 4 local AI models you can run free on a Mac"></div>
+      <figure class="feature" data-short data-yt="pX1Z54iLcak">
+        <div class="covers">
+          <div class="short-media">
+            <img src="../assets/shorts/anthropic-scion.jpg" width="720" height="1280" fetchpriority="high" alt="">
+            <video muted playsinline preload="none" poster="../assets/shorts/anthropic-scion.jpg" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/anthropic-scion.mp4" type="video/mp4"></video>
+            <button class="feature-play" type="button" data-short-play hidden aria-describedby="featured-title"><span class="btn btn-primary"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg>Play short</span></button>
           </div>
+          <a class="cover-side cover-left" href="#short-browser"><img src="../assets/shorts/browser-journey-ko.jpg" width="720" height="1280" alt="See the browser journey short"></a>
+          <a class="cover-side cover-right" href="#short-rea"><img src="../assets/shorts/rea-reverse-engineer-en.jpg" width="720" height="1280" alt="See the Reverse Engineer Anything short"></a>
         </div>
-
-        <figure class="composer" aria-labelledby="composer-label">
-          <div class="composer-head">
-            <p class="composer-label" id="composer-label"><span class="prompt-ico" aria-hidden="true">&gt;_</span> One-sentence request <span class="tag-ex">Example</span></p>
-            <p class="agent-chips"><span class="chip">Claude Code</span><span class="chip">Codex</span><span class="chip">Cursor</span><span class="chip">Gemini</span><span class="chip">Pi</span></p>
-          </div>
-          <p class="composer-text">
-            <span class="ghost" aria-hidden="true">Use the <span class="tpl">dev-demo</span> template to make a short on <span class="nowrap">"Why Anthropic swapped</span> <span class="nowrap">Git for Scion."</span> Channel: <span class="nowrap">NomaDamas.<span class="caret"></span></span></span>
-            <span class="typed" aria-hidden="true" data-typing>Use the <span class="tpl">dev-demo</span> template to make a short on <span class="nowrap">"Why Anthropic swapped</span> <span class="nowrap">Git for Scion."</span> Channel: <span class="nowrap">NomaDamas.<span class="caret"></span></span></span>
-            <span class="sr-only">Use the dev-demo template to make a short on "Why Anthropic swapped Git for Scion." Channel: NomaDamas.</span>
-          </p>
-          <div class="composer-foot">
-            <a class="btn btn-ghost" href="#how">See how it works</a>
-            <a class="btn btn-primary" href="https://github.com/NomaDamas/fishcut" target="_blank" rel="noopener">View on GitHub</a>
-          </div>
-        </figure>
-
-        <div class="wall-row row-b" aria-hidden="true">
-          <div class="track">
-            <div class="tile"><video muted loop playsinline preload="none" poster="../assets/shorts/code-video-model.jpg" tabindex="-1"><source src="../assets/shorts/code-video-model.mp4" type="video/mp4"></video></div>
-            <div class="tile"><img src="../assets/shorts/rea-reverse-engineer-en.jpg" width="720" height="1280" alt="Shorts poster: Reverse Engineer Anything"></div>
-            <div class="tile tile-s"><span class="ts-k">One sentence</span><span class="ts-big">Ask</span><span class="ts-s">In the agent you use</span></div>
-            <div class="tile"><img src="../assets/shorts/faceless-paint-channel.jpg" width="720" height="1280" alt="Shorts poster: 8 million views with MS Paint doodles, and how to copy it with Claude Code"></div>
-            <div class="tile"><video muted loop playsinline preload="none" poster="../assets/shorts/browser-journey-ko.jpg" tabindex="-1"><source src="../assets/shorts/browser-journey-ko.mp4" type="video/mp4"></video></div>
-            <div class="tile"><img src="../assets/shorts/image-blaster-3d.jpg" width="720" height="1280" alt="Shorts poster: One photo becomes a 3D space you can walk through"></div>
-            <div class="tile tile-s"><span class="ts-k">1080x1920 MP4</span><span class="ts-big">9:16</span><span class="ts-s">Render and automatic checks</span></div>
-            <div class="tile"><img src="../assets/shorts/anthropic-scion.jpg" width="720" height="1280" alt="Shorts poster: Why the company that made Claude doesn't use Git"></div>
-            <!-- second copy for a seamless loop -->
-            <div class="tile"><video muted loop playsinline preload="none" poster="../assets/shorts/code-video-model.jpg" tabindex="-1"><source src="../assets/shorts/code-video-model.mp4" type="video/mp4"></video></div>
-            <div class="tile"><img src="../assets/shorts/rea-reverse-engineer-en.jpg" width="720" height="1280" alt="Shorts poster: Reverse Engineer Anything"></div>
-            <div class="tile tile-s"><span class="ts-k">One sentence</span><span class="ts-big">Ask</span><span class="ts-s">In the agent you use</span></div>
-            <div class="tile"><img src="../assets/shorts/faceless-paint-channel.jpg" width="720" height="1280" alt="Shorts poster: 8 million views with MS Paint doodles, and how to copy it with Claude Code"></div>
-            <div class="tile"><video muted loop playsinline preload="none" poster="../assets/shorts/browser-journey-ko.jpg" tabindex="-1"><source src="../assets/shorts/browser-journey-ko.mp4" type="video/mp4"></video></div>
-            <div class="tile"><img src="../assets/shorts/image-blaster-3d.jpg" width="720" height="1280" alt="Shorts poster: One photo becomes a 3D space you can walk through"></div>
-            <div class="tile tile-s"><span class="ts-k">1080x1920 MP4</span><span class="ts-big">9:16</span><span class="ts-s">Render and automatic checks</span></div>
-            <div class="tile"><img src="../assets/shorts/anthropic-scion.jpg" width="720" height="1280" alt="Shorts poster: Why the company that made Claude doesn't use Git"></div>
-          </div>
-        </div>
-
-        <label class="motion-toggle">
-          <input class="motion-input" type="checkbox">
-          <span class="mt-ico" aria-hidden="true"><svg viewBox="0 0 16 16"><rect class="i-pause" x="3.5" y="3" width="3" height="10" rx="1"/><rect class="i-pause" x="9.5" y="3" width="3" height="10" rx="1"/><path class="i-play" d="M4.5 2.8v10.4L13 8z"/></svg></span>
-          <span>Pause motion</span>
-        </label>
+        <figcaption>
+          <span class="short-title sr-only" id="featured-title">Why the company that made Claude doesn't use Git</span>
+          <a href="https://www.youtube.com/shorts/pX1Z54iLcak" target="_blank" rel="noopener">Watch on YouTube (Korean)</a>
+          <button type="button" data-short-close hidden>Close player</button>
+        </figcaption>
+      </figure>
+      <p class="hero-body">Give fishcut a topic. AI drafts a script, adds narration and captions, and leaves you a timeline you can edit, cut by cut.</p>
+      <div class="hero-links">
+        <a class="btn btn-ghost" href="#making">How we made it</a>
+        <a class="more-shorts" href="#examples">More shorts</a>
       </div>
-
-      <ul class="hero-facts">
-        <li><span>A macOS Apple Silicon desktop app, with your data stored on your computer</span></li>
-        <li>You approve saves, paid voices, and uploads</li>
-        <li>Apache-2.0 open source</li>
-      </ul>
-    </section>
-
-    <!-- Demo: a real editing session recorded in the editor, and the finished short, same bottom edge -->
-    <section class="demo" aria-label="A real editing recording and the finished short">
-      <div class="wrap">
-        <figure class="demo-figure" data-phone>
-          <div class="demo-visual">
-            <div class="window" data-edit-demo>
-              <div class="window-bar" aria-hidden="true">
-                <span class="dots"><i></i><i></i><i></i></span>
-                <span class="url">127.0.0.1:4318</span>
-              </div>
-              <div class="window-screen">
-                <img src="../assets/shots/demo-edit-poster.webp" width="1280" height="800" loading="lazy" alt="The fishcut editor with a copy of the short 'Why the company that made Claude doesn't use Git' open. The script's sentence list is on the left, a vertical preview showing Git and Scion side by side is in the center, video details and a pre-render check are on the right, and a layer timeline with caption, number, highlight, logo, scene, sound effect, and BGM tracks is at the bottom.">
-                <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shots/demo-edit.mp4" type="video/mp4"></video>
-                <button class="window-play" type="button" data-edit-play hidden aria-label="Play the editing recording">
-                  <svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M4.5 2.8v10.4L13 8z"/><rect class="i-pause" x="3.5" y="3" width="3" height="10" rx="1"/><rect class="i-pause" x="9.5" y="3" width="3" height="10" rx="1"/></svg>
-                  <span>Play</span>
-                </button>
-              </div>
-            </div>
-            <div class="phone">
-              <div class="phone-screen">
-                <img src="../assets/shorts/anthropic-scion.jpg" width="720" height="1280" loading="lazy" alt="A frame from the finished short: under its Korean title, a picture labelled 'in-house large code repository' shows a Git icon and a stack of documents, with a Korean caption about Git, the code management tool.">
-                <video muted loop playsinline preload="none" poster="../assets/shorts/anthropic-scion.jpg" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/anthropic-scion.mp4" type="video/mp4"></video>
-              </div>
-              <button class="phone-play" type="button" data-phone-play hidden aria-label="Play the finished short">
-                <svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M4.5 2.8v10.4L13 8z"/><rect class="i-pause" x="3.5" y="3" width="3" height="10" rx="1"/><rect class="i-pause" x="9.5" y="3" width="3" height="10" rx="1"/></svg>
-                <span>Play</span>
-              </button>
-            </div>
-          </div>
-          <figcaption class="demo-caps">
-            <div class="cap-editor">
-              <p><strong>Real editing recording.</strong> We opened a copy of the finished short's project in the editor and edited it for 34 seconds. The edit was undone after recording, so the uploaded video has no such text box. The editor and the short are in Korean.</p>
-              <ol class="edit-steps" data-edit-steps>
-                <li data-t="0"><span class="es-t">0:03</span> Add a text box and type</li>
-                <li data-t="14.3"><span class="es-t">0:14</span> Drag it into place in the preview</li>
-                <li data-t="18.3"><span class="es-t">0:18</span> Snap it to a sentence on the timeline and trim the end</li>
-                <li data-t="24"><span class="es-t">0:24</span> Undo and redo</li>
-                <li data-t="28.7"><span class="es-t">0:29</span> Play it back</li>
-              </ol>
-            </div>
-            <p class="cap-phone"><strong>Finished short.</strong> Why the company that made Claude doesn't use Git. Made with the <span class="nowrap">dev-demo</span> template and uploaded to the NomaDamas channel on October 14, 2026. It had over 17,000 views as of October 22.</p>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- Product: what fishcut is today -->
-    <section class="section data" id="product" aria-labelledby="product-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="product-title">Open a CapCut draft and <em class="key">edit it with the same commands</em></h2>
-          <p class="section-desc">fishcut is an open source editor that opens, renders and saves the plain-text drafts of CapCut (international). The screen and the CLI share one daemon, so a person and an AI agent edit the same video document.</p>
-        </div>
-        <ul class="data-cards">
-          <li class="data-card">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="11.5" rx="2"/><path d="M2 19.5h20"/><path d="M10 8.5v4l3.5-2z"/></svg>
-            <h3>CapCut draft compatibility</h3>
-            <p>The goal is to open CapCut (international) drafts and render them the same way, and the supported range keeps growing. Unknown fields are preserved and saved back, and resources that are not supported are reported with the reason. Encrypted drafts are not opened.</p>
-          </li>
-          <li class="data-card">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="2"/><rect x="13" y="13" width="8" height="7" rx="2"/><path d="M11 7.5h3.5a2 2 0 0 1 2 2V13M13 16.5H9.5a2 2 0 0 1-2-2V11"/></svg>
-            <h3>One edit for screen and CLI</h3>
-            <p>Edits a person makes on the canvas and timeline and edits an agent such as Claude Code, Codex, Cursor, Gemini or Pi makes through the CLI use the same commands and the same undo history.</p>
-          </li>
-          <li class="data-card">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M9.5 8h5M9.5 12h5M9.5 16h3"/></svg>
-            <h3>Templates and shorts</h3>
-            <p>Start a 9:16 short from a screen frame and a script style template, then continue in the same project with reference analysis, voice, captions, sound effects, render and review.</p>
-          </li>
-          <li class="data-card">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="11.5" rx="2"/><path d="M2 19.5h20"/><rect x="9.5" y="9.5" width="5" height="3.8" rx=".8"/><path d="M10.6 9.5V8.3a1.4 1.4 0 0 1 2.8 0v1.2"/></svg>
-            <h3>Runs on your computer</h3>
-            <p>Projects and tokens are stored on this computer. External services such as voices are ones you choose and connect, and editing and rendering work without them.</p>
-          </li>
+      <div class="agent-strip">
+        <p>Works with</p>
+        <ul class="agent-logos">
+          <li><img src="../assets/agents/claude.svg" width="18" height="18" alt="">Claude Code</li>
+          <li><img src="../assets/agents/openai.svg" width="18" height="18" alt="">Codex</li>
+          <li><img src="../assets/agents/cursor.svg" width="18" height="18" alt="">Cursor</li>
+          <li><img src="../assets/agents/gemini.svg" width="18" height="18" alt="">Gemini</li>
+          <li><img src="../assets/agents/pi.svg" width="18" height="18" alt="">Pi</li>
         </ul>
-        <figure class="app-shot">
-          <img src="../assets/shots/app-home.webp" width="1200" height="750" loading="lazy" alt="The home screen of the fishcut app. The left sidebar has Home, All videos, Find references and Metrics, and the main area has a New video button, two projects under Continue, and a list of templates.">
-          <figcaption>The home screen of the current fishcut app. The Metrics item in the sidebar is the screen for the performance of published videos.</figcaption>
-        </figure>
+      </div>
+    </section>
+
+    <section class="section demo" id="making" aria-labelledby="making-title" tabindex="-1">
+      <div class="wrap demo-layout">
+        <div class="section-head">
+          <h2 id="making-title">Inside the <span class="key">edit</span></h2>
+          <p class="section-desc">Watch how we time a text box to the narration in the Git and Scion scene. This 34-second demo uses a copy of the published short. The editor is in Korean.</p>
+        </div>
+        <div class="window" data-edit-demo>
+          <div class="window-screen">
+            <img src="../assets/shots/demo-edit-poster.webp" width="1280" height="800" loading="lazy" alt="The fishcut editor with a copy of the short 'Why the company that made Claude doesn't use Git' open. The script's sentence list is on the left, a vertical preview showing Git and Scion side by side is in the center, video details and a pre-render check are on the right, and a layer timeline with caption, number, highlight, logo, scene, sound effect, and BGM tracks is at the bottom.">
+            <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shots/demo-edit.mp4" type="video/mp4"></video>
+            <button class="window-play" type="button" data-edit-play hidden aria-label="Play the editing recording">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M4.5 2.8v10.4L13 8z"/><rect class="i-pause" x="3.5" y="3" width="3" height="10" rx="1"/><rect class="i-pause" x="9.5" y="3" width="3" height="10" rx="1"/></svg>
+              <span>Play</span>
+            </button>
+          </div>
+        </div>
+        <div class="demo-steps">
+          <ol class="edit-steps" data-edit-steps>
+            <li data-t="3"><span class="es-t">0:03</span> Add a text box and type</li>
+            <li data-t="14.3"><span class="es-t">0:14</span> Drag it into place in the preview</li>
+            <li data-t="18.3"><span class="es-t">0:18</span> Snap it to a sentence on the timeline and trim the end</li>
+            <li data-t="24"><span class="es-t">0:24</span> Undo and redo</li>
+            <li data-t="28.7"><span class="es-t">0:29</span> Play it back</li>
+          </ol>
+          <a class="btn btn-ghost" href="#how">See all 8 steps from prompt to post</a>
+        </div>
       </div>
     </section>
 
@@ -249,7 +137,7 @@
         <div class="how-side">
           <div class="section-head">
             <h2 id="how-title"><em class="key">From one sentence</em> to upload</h2>
-            <p class="section-desc">The agent makes the draft, and you fix and check it. The 8 steps fall into three groups. The screens and conversation come from the real project and production chat behind the short above; only the channel profile values in step 1 are examples.</p>
+            <p class="section-desc">Follow the original conversation and project screens for the Git short. Only the channel profile in step 1 uses sample data.</p>
           </div>
           <div class="reel-progress" role="group" aria-label="Jump to a step" data-reel-ui hidden>
             <div class="seg-group g1" style="--n: 3">
@@ -381,12 +269,48 @@
             </figure>
             <p class="story-group">Group 3. Refine and upload (human)</p>
             <h3>Check and upload to YouTube</h3>
-            <p class="story-text">Connect the channel with your Google account, then review the title, description, tags, visibility (public, unlisted, private), made for kids, synthetic content, and scheduled time. A person presses the final upload button. The agent only prepares things up to the upload settings review. Instagram and TikTok accounts are published through the same review.</p>
+            <p class="story-text">Connect the channel with your Google account, then review the title, description, tags, visibility (public, unlisted, private), made for kids, synthetic content, and scheduled time. In the app, a person presses the final upload button. Instagram and TikTok accounts are published through the same review.</p>
           </li>
           </ol>
         </div>
       </div>
       <p class="sr-only" aria-live="polite" data-reel-status></p>
+    </section>
+
+    <!-- Product: what fishcut is today -->
+    <section class="section data" id="product" aria-labelledby="product-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="product-title">Open a CapCut draft and <em class="key">edit it with the same commands</em></h2>
+          <p class="section-desc">fishcut is an open source editor that opens, renders and saves the plain-text drafts of CapCut (international). The screen and the CLI share one daemon, so a person and an AI agent edit the same video document.</p>
+        </div>
+        <ul class="data-cards">
+          <li class="data-card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="11.5" rx="2"/><path d="M2 19.5h20"/><path d="M10 8.5v4l3.5-2z"/></svg>
+            <h3>CapCut draft compatibility</h3>
+            <p>The goal is to open CapCut (international) drafts and render them the same way, and the supported range keeps growing. Unknown fields are preserved and saved back, and resources that are not supported are reported with the reason. Encrypted drafts are not opened.</p>
+          </li>
+          <li class="data-card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="2"/><rect x="13" y="13" width="8" height="7" rx="2"/><path d="M11 7.5h3.5a2 2 0 0 1 2 2V13M13 16.5H9.5a2 2 0 0 1-2-2V11"/></svg>
+            <h3>One edit for screen and CLI</h3>
+            <p>Edits a person makes on the canvas and timeline and edits an agent such as Claude Code, Codex, Cursor, Gemini or Pi makes through the CLI use the same commands and the same undo history.</p>
+          </li>
+          <li class="data-card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M9.5 8h5M9.5 12h5M9.5 16h3"/></svg>
+            <h3>Templates and shorts</h3>
+            <p>Start a 9:16 short from a screen frame and a script style template, then continue in the same project with reference analysis, voice, captions, sound effects, render and review.</p>
+          </li>
+          <li class="data-card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="11.5" rx="2"/><path d="M2 19.5h20"/><rect x="9.5" y="9.5" width="5" height="3.8" rx=".8"/><path d="M10.6 9.5V8.3a1.4 1.4 0 0 1 2.8 0v1.2"/></svg>
+            <h3>Runs on your computer</h3>
+            <p>Projects and tokens are stored on this computer. External services such as voices are ones you choose and connect, and editing and rendering work without them.</p>
+          </li>
+        </ul>
+        <figure class="app-shot">
+          <img src="../assets/shots/app-home.webp" width="1200" height="750" loading="lazy" alt="The home screen of the fishcut app. The left sidebar has Home, All videos, Find references and Metrics, and the main area has a New video button, two projects under Continue, and a list of templates.">
+          <figcaption>The home screen of the current fishcut app. The Metrics item in the sidebar is the screen for the performance of published videos.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <!-- Human approval points -->
@@ -414,7 +338,7 @@
           <li class="ok-card">
             <div class="ok-visual" aria-hidden="true"><span class="mock-btn">Checked, upload to YouTube</span><svg class="cursor" viewBox="0 0 24 24"><path d="M5 3.5v15.2l4.1-3.9 2.7 6.1 2.9-1.3-2.7-6h5.7z"/></svg></div>
             <h3>Upload</h3>
-            <p>A person presses the final button of a YouTube upload.</p>
+            <p>In the app, a person presses the final upload button for YouTube.</p>
           </li>
         </ol>
       </div>
@@ -440,7 +364,7 @@
               <p class="short-meta"><span class="short-tpl">dev-demo</span><a href="https://www.youtube.com/shorts/pX1Z54iLcak" target="_blank" rel="noopener">Watch on <span class="yt-badge">YouTube</span> Shorts<span class="sr-only"> (opens in a new window)</span></a></p>
             </div>
           </li>
-          <li class="short-card" data-short data-src="../assets/shorts/browser-journey-ko-full.mp4">
+          <li class="short-card" id="short-browser" tabindex="-1" data-short data-src="../assets/shorts/browser-journey-ko-full.mp4">
             <div class="short-inner">
               <span class="short-num" aria-hidden="true">02</span>
               <div class="short-media">
@@ -476,7 +400,7 @@
               <p class="short-meta"><span class="short-tpl">dev-demo</span><a href="https://www.youtube.com/shorts/jN4AW5hAx-E" target="_blank" rel="noopener">Watch on <span class="yt-badge">YouTube</span> Shorts<span class="sr-only"> (opens in a new window)</span></a></p>
             </div>
           </li>
-          <li class="short-card" data-short data-src="../assets/shorts/rea-reverse-engineer-en-full.mp4">
+          <li class="short-card" id="short-rea" tabindex="-1" data-short data-src="../assets/shorts/rea-reverse-engineer-en-full.mp4">
             <div class="short-inner">
               <span class="short-num" aria-hidden="true">05</span>
               <div class="short-media">
@@ -660,8 +584,8 @@
           </li>
           <li class="data-card">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="14" height="7" rx="3.5"/><path d="M12 9.5v11l3-2.8 1.8 4 1.9-.9-1.8-3.9h3.9z"/></svg>
-            <h3>No upload until a person presses</h3>
-            <p>A person reviews visibility, made for kids, synthetic content, and scheduled time, then presses the final button.</p>
+            <h3>Review before publishing</h3>
+            <p>In the app, you review visibility, audience, synthetic content and the scheduled time before pressing the upload button.</p>
           </li>
           <li class="data-card">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="10" height="6" rx="3" transform="rotate(-45 8 16)"/><rect x="11" y="5" width="10" height="6" rx="3" transform="rotate(-45 16 8)"/><path d="m14.4 14.4 1.6 1.6M8 8l1.6 1.6"/></svg>
@@ -700,10 +624,9 @@
         <div class="yt-steps">
           <h3>To use YouTube upload</h3>
           <ol>
-            <li><span>Create your own project in Google Cloud and turn on YouTube Data API v3.</span></li>
-            <li><span>Create an OAuth client for a desktop app and download its JSON file.</span></li>
-            <li><span>Ask your agent to add that file, or run <span class="unit keep"><code>fishcut youtube import <span class="keep">&lt;file&gt;</span></code>&#x2060;.</span></span></li>
-            <li><span>In the editor's channel management, press "Google로 연결" (Connect with Google).</span></li>
+            <li><span>Choose YouTube in the publishing panel to connect a channel.</span></li>
+            <li><span>Select your Google account in the browser and review the requested permissions.</span></li>
+            <li><span>Check the channel, video and visibility before publishing.</span></li>
           </ol>
         </div>
       </div>
@@ -722,7 +645,7 @@
           </div>
           <div class="faq-item">
             <h3>Will the agent upload on its own?</h3>
-            <p>No. The agent prepares everything up to the upload settings review, and a person presses the final upload button.</p>
+            <p>In the app, a person presses the final upload button. An agent using the CLI can publish only with an approval hash that matches the reviewed video and settings.</p>
           </div>
           <div class="faq-item">
             <h3>Is it free?</h3>

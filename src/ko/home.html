@@ -1,179 +1,68 @@
-    <!-- Hero: shorts wall with the one-sentence composer in the middle -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero-head">
-        <h1 id="hero-title">
-          <span class="l1"><span class="sr-only">AI 에이전트가</span><span class="agent-word key nowrap" aria-hidden="true" data-agent-word><img class="agent-logo" src="{{root}}assets/agents/claude.svg" width="24" height="24" alt=""><span class="agent-type"><span data-agent-name>Claude가</span><span class="caret"></span></span></span> <span class="nowrap">만들고</span></span>
-          <span class="l2"><em class="key nowrap">사람이 다듬는</em> <span class="nowrap">영상 편집기</span></span>
-        </h1>
-        <p class="hero-en" lang="en">CapCut-compatible open source video editor</p>
-        <p class="hero-body">fishcut은 국제판 CapCut의 초안을 열어 같은 모습으로 렌더하는 Apache-2.0 오픈소스 macOS 데스크톱 편집기입니다. 사람이 앱에서 쓰는 것과 같은 CLI 명령과 실행 취소 기록으로 AI 코딩 에이전트도 편집합니다. 완성한 영상은 직접 확인한 뒤 연결한 YouTube, Instagram, TikTok 계정에 올리고, 지표 화면에서 올린 영상의 성과를 봅니다.</p>
-        <div class="agent-strip">
-          <p class="agent-strip-label">쓰던 에이전트에서 시작합니다.</p>
-          <ul class="agent-logos">
-            <li data-agent="claude"><img src="{{root}}assets/agents/claude.svg" width="18" height="18" alt="">Claude Code</li>
-            <li data-agent="openai"><img src="{{root}}assets/agents/openai.svg" width="18" height="18" alt="">Codex</li>
-            <li data-agent="cursor"><img src="{{root}}assets/agents/cursor.svg" width="18" height="18" alt="">Cursor</li>
-            <li data-agent="gemini"><img src="{{root}}assets/agents/gemini.svg" width="18" height="18" alt="">Gemini</li>
-            <li data-agent="pi"><img src="{{root}}assets/agents/pi.svg" width="18" height="18" alt="">Pi</li>
-          </ul>
-        </div>
+    <!-- The featured short and the gallery share one click-to-load player. -->
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-heading">
+        <p class="hero-label">{{s.hero_label}}</p>
+        <h1 id="hero-title">한 문장에서 <span class="key">쇼츠 한 편까지</span></h1>
       </div>
-
-      <div class="stage" data-wall>
-        <div class="wall-row row-a" aria-hidden="true">
-          <div class="track">
-            <div class="tile"><video muted loop playsinline preload="none" poster="{{root}}assets/shorts/anthropic-scion.jpg" tabindex="-1"><source src="{{root}}assets/shorts/anthropic-scion.mp4" type="video/mp4"></video></div>
-            <div class="tile"><img src="{{root}}assets/shorts/browser-journey-ko.jpg" width="720" height="1280" alt="쇼츠 포스터: 만약 브라우저에 naver.com을 치면 어떤 일이 일어날까?"></div>
-            <div class="tile tile-s"><span class="ts-k">에이전트</span><span class="ts-big">초안</span><span class="ts-s">대본, 음성, 자막, 렌더</span></div>
-            <div class="tile"><img src="{{root}}assets/shorts/code-video-model.jpg" width="720" height="1280" alt="쇼츠 포스터: 3D 영상도 코드로 만드는 시대"></div>
-            <div class="tile"><video muted loop playsinline preload="none" poster="{{root}}assets/shorts/rea-reverse-engineer-ko.jpg" tabindex="-1"><source src="{{root}}assets/shorts/rea-reverse-engineer-ko.mp4" type="video/mp4"></video></div>
-            <div class="tile"><img src="{{root}}assets/shorts/autorag-agent-intro.jpg" width="720" height="1280" alt="쇼츠 포스터: 업무 시간 10배로 줄여주는 공짜 오픈소스 프로그램"></div>
-            <div class="tile tile-s"><span class="ts-k">사람</span><span class="ts-big">확인</span><span class="ts-s">직접 확인한 영상만 업로드</span></div>
-            <div class="tile"><img src="{{root}}assets/shorts/ollama-local-models.jpg" width="720" height="1280" alt="쇼츠 포스터: 맥에서 공짜로 돌리는 로컬 AI 4가지"></div>
-            <!-- second copy for a seamless loop -->
-            <div class="tile"><video muted loop playsinline preload="none" poster="{{root}}assets/shorts/anthropic-scion.jpg" tabindex="-1"><source src="{{root}}assets/shorts/anthropic-scion.mp4" type="video/mp4"></video></div>
-            <div class="tile"><img src="{{root}}assets/shorts/browser-journey-ko.jpg" width="720" height="1280" alt="쇼츠 포스터: 만약 브라우저에 naver.com을 치면 어떤 일이 일어날까?"></div>
-            <div class="tile tile-s"><span class="ts-k">에이전트</span><span class="ts-big">초안</span><span class="ts-s">대본, 음성, 자막, 렌더</span></div>
-            <div class="tile"><img src="{{root}}assets/shorts/code-video-model.jpg" width="720" height="1280" alt="쇼츠 포스터: 3D 영상도 코드로 만드는 시대"></div>
-            <div class="tile"><video muted loop playsinline preload="none" poster="{{root}}assets/shorts/rea-reverse-engineer-ko.jpg" tabindex="-1"><source src="{{root}}assets/shorts/rea-reverse-engineer-ko.mp4" type="video/mp4"></video></div>
-            <div class="tile"><img src="{{root}}assets/shorts/autorag-agent-intro.jpg" width="720" height="1280" alt="쇼츠 포스터: 업무 시간 10배로 줄여주는 공짜 오픈소스 프로그램"></div>
-            <div class="tile tile-s"><span class="ts-k">사람</span><span class="ts-big">확인</span><span class="ts-s">직접 확인한 영상만 업로드</span></div>
-            <div class="tile"><img src="{{root}}assets/shorts/ollama-local-models.jpg" width="720" height="1280" alt="쇼츠 포스터: 맥에서 공짜로 돌리는 로컬 AI 4가지"></div>
+      <figure class="feature" data-short data-yt="pX1Z54iLcak">
+        <div class="covers">
+          <div class="short-media">
+            <img src="{{root}}assets/shorts/anthropic-scion.jpg" width="720" height="1280" fetchpriority="high" alt="">
+            <video muted playsinline preload="none" poster="{{root}}assets/shorts/anthropic-scion.jpg" aria-hidden="true" tabindex="-1"><source src="{{root}}assets/shorts/anthropic-scion.mp4" type="video/mp4"></video>
+            <button class="feature-play" type="button" data-short-play hidden aria-describedby="featured-title"><span class="btn btn-primary"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg>완성 쇼츠 재생</span></button>
           </div>
+          <a class="cover-side cover-left" href="#short-browser"><img src="{{root}}assets/shorts/browser-journey-ko.jpg" width="720" height="1280" alt="브라우저에 주소를 입력하면 생기는 일 쇼츠 보기"></a>
+          <a class="cover-side cover-right" href="#short-rea"><img src="{{root}}assets/shorts/rea-reverse-engineer-en.jpg" width="720" height="1280" alt="Reverse Engineer Anything 영어 쇼츠 보기"></a>
         </div>
-
-        <figure class="composer" aria-labelledby="composer-label">
-          <div class="composer-head">
-            <p class="composer-label" id="composer-label"><span class="prompt-ico" aria-hidden="true">&gt;_</span> 한 문장 요청 <span class="tag-ex">예시</span></p>
-            <p class="agent-chips"><span class="chip">Claude Code</span><span class="chip">Codex</span><span class="chip">Cursor</span><span class="chip">Gemini</span><span class="chip">Pi</span></p>
-          </div>
-          <p class="composer-text">
-            <span class="ghost" aria-hidden="true"><span class="tpl">dev-demo</span> 템플릿으로 <span class="nowrap">"Anthropic이 Git 대신</span> <span class="nowrap">Scion을 쓰는 이유"</span> 쇼츠 한 편 만들어 줘. 채널은 <span class="nowrap">노마다마스.<span class="caret"></span></span></span>
-            <span class="typed" aria-hidden="true" data-typing><span class="tpl">dev-demo</span> 템플릿으로 <span class="nowrap">"Anthropic이 Git 대신</span> <span class="nowrap">Scion을 쓰는 이유"</span> 쇼츠 한 편 만들어 줘. 채널은 <span class="nowrap">노마다마스.<span class="caret"></span></span></span>
-            <span class="sr-only">dev-demo 템플릿으로 "Anthropic이 Git 대신 Scion을 쓰는 이유" 쇼츠 한 편 만들어 줘. 채널은 노마다마스.</span>
-          </p>
-          <div class="composer-foot">
-            <a class="btn btn-ghost" href="#how">동작 방식 보기</a>
-            <a class="btn btn-primary" href="{{github}}" target="_blank" rel="noopener">GitHub에서 보기</a>
-          </div>
-        </figure>
-
-        <div class="wall-row row-b" aria-hidden="true">
-          <div class="track">
-            <div class="tile"><video muted loop playsinline preload="none" poster="{{root}}assets/shorts/code-video-model.jpg" tabindex="-1"><source src="{{root}}assets/shorts/code-video-model.mp4" type="video/mp4"></video></div>
-            <div class="tile"><img src="{{root}}assets/shorts/rea-reverse-engineer-en.jpg" width="720" height="1280" alt="쇼츠 포스터: Reverse Engineer Anything (영어)"></div>
-            <div class="tile tile-s"><span class="ts-k">한 문장</span><span class="ts-big">요청</span><span class="ts-s">쓰던 에이전트에서</span></div>
-            <div class="tile"><img src="{{root}}assets/shorts/faceless-paint-channel.jpg" width="720" height="1280" alt="쇼츠 포스터: 그림판 낙서로 조회수 800만, 클로드 코드로 따라 만드는 법"></div>
-            <div class="tile"><video muted loop playsinline preload="none" poster="{{root}}assets/shorts/browser-journey-ko.jpg" tabindex="-1"><source src="{{root}}assets/shorts/browser-journey-ko.mp4" type="video/mp4"></video></div>
-            <div class="tile"><img src="{{root}}assets/shorts/image-blaster-3d.jpg" width="720" height="1280" alt="쇼츠 포스터: 사진 한 장이 걸어 다니는 3D 공간이 됨"></div>
-            <div class="tile tile-s"><span class="ts-k">1080x1920 MP4</span><span class="ts-big">9:16</span><span class="ts-s">렌더와 자동 검수</span></div>
-            <div class="tile"><img src="{{root}}assets/shorts/anthropic-scion.jpg" width="720" height="1280" alt="쇼츠 포스터: 클로드 만든 회사가 Git을 안 쓰는 이유"></div>
-            <!-- second copy for a seamless loop -->
-            <div class="tile"><video muted loop playsinline preload="none" poster="{{root}}assets/shorts/code-video-model.jpg" tabindex="-1"><source src="{{root}}assets/shorts/code-video-model.mp4" type="video/mp4"></video></div>
-            <div class="tile"><img src="{{root}}assets/shorts/rea-reverse-engineer-en.jpg" width="720" height="1280" alt="쇼츠 포스터: Reverse Engineer Anything (영어)"></div>
-            <div class="tile tile-s"><span class="ts-k">한 문장</span><span class="ts-big">요청</span><span class="ts-s">쓰던 에이전트에서</span></div>
-            <div class="tile"><img src="{{root}}assets/shorts/faceless-paint-channel.jpg" width="720" height="1280" alt="쇼츠 포스터: 그림판 낙서로 조회수 800만, 클로드 코드로 따라 만드는 법"></div>
-            <div class="tile"><video muted loop playsinline preload="none" poster="{{root}}assets/shorts/browser-journey-ko.jpg" tabindex="-1"><source src="{{root}}assets/shorts/browser-journey-ko.mp4" type="video/mp4"></video></div>
-            <div class="tile"><img src="{{root}}assets/shorts/image-blaster-3d.jpg" width="720" height="1280" alt="쇼츠 포스터: 사진 한 장이 걸어 다니는 3D 공간이 됨"></div>
-            <div class="tile tile-s"><span class="ts-k">1080x1920 MP4</span><span class="ts-big">9:16</span><span class="ts-s">렌더와 자동 검수</span></div>
-            <div class="tile"><img src="{{root}}assets/shorts/anthropic-scion.jpg" width="720" height="1280" alt="쇼츠 포스터: 클로드 만든 회사가 Git을 안 쓰는 이유"></div>
-          </div>
-        </div>
-
-        <label class="motion-toggle">
-          <input class="motion-input" type="checkbox">
-          <span class="mt-ico" aria-hidden="true"><svg viewBox="0 0 16 16"><rect class="i-pause" x="3.5" y="3" width="3" height="10" rx="1"/><rect class="i-pause" x="9.5" y="3" width="3" height="10" rx="1"/><path class="i-play" d="M4.5 2.8v10.4L13 8z"/></svg></span>
-          <span>움직임 멈춤</span>
-        </label>
+        <figcaption>
+          <span class="short-title sr-only" id="featured-title">클로드 만든 회사가 Git을 안 쓰는 이유</span>
+          <a href="https://www.youtube.com/shorts/pX1Z54iLcak" target="_blank" rel="noopener">YouTube에서 보기</a>
+          <button type="button" data-short-close hidden>재생 닫기</button>
+        </figcaption>
+      </figure>
+      <p class="hero-body">fishcut에 주제를 건네면 AI가 대본과 음성, 자막을 넣어 초안을 만듭니다. 타임라인에서 원하는 장면을 직접 다듬으세요.</p>
+      <div class="hero-links">
+        <a class="btn btn-ghost" href="#making">제작 과정 보기</a>
+        <a class="more-shorts" href="#examples">다른 쇼츠 보기</a>
       </div>
-
-      <ul class="hero-facts">
-        <li><span>macOS Apple Silicon 데스크톱 앱, 데이터는 내 컴퓨터에 저장</span></li>
-        <li>저장, 유료 음성, 업로드는 사람이 승인</li>
-        <li>Apache-2.0 오픈소스</li>
-      </ul>
-    </section>
-
-    <!-- Demo: a real editing session recorded in the editor, and the finished short, same bottom edge -->
-    <section class="demo" aria-label="실제 편집 녹화와 완성 쇼츠">
-      <div class="wrap">
-        <figure class="demo-figure" data-phone>
-          <div class="demo-visual">
-            <div class="window" data-edit-demo>
-              <div class="window-bar" aria-hidden="true">
-                <span class="dots"><i></i><i></i><i></i></span>
-                <span class="url">127.0.0.1:4318</span>
-              </div>
-              <div class="window-screen">
-                <img src="{{root}}assets/shots/demo-edit-poster.webp" width="1280" height="800" loading="lazy" alt="fishcut 에디터에서 쇼츠 '클로드 만든 회사가 Git을 안 쓰는 이유'의 사본을 연 화면. 왼쪽에 대본 문장 목록, 가운데에 Git과 Scion을 나란히 놓은 세로 미리보기, 오른쪽에 영상 정보와 렌더 전 확인 항목, 아래에 자막, 숫자, 강조, 로고, 장면, 효과음, BGM 레이어 타임라인이 있습니다.">
-                <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="{{root}}assets/shots/demo-edit.mp4" type="video/mp4"></video>
-                <button class="window-play" type="button" data-edit-play hidden aria-label="편집 녹화 재생">
-                  <svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M4.5 2.8v10.4L13 8z"/><rect class="i-pause" x="3.5" y="3" width="3" height="10" rx="1"/><rect class="i-pause" x="9.5" y="3" width="3" height="10" rx="1"/></svg>
-                  <span>재생</span>
-                </button>
-              </div>
-            </div>
-            <div class="phone">
-              <div class="phone-screen">
-                <img src="{{root}}assets/shorts/anthropic-scion.jpg" width="720" height="1280" loading="lazy" alt="완성 쇼츠의 한 장면. '클로드 만든 회사가 Git을 안 쓰는 이유' 제목 아래 '사내 대형 코드 저장소' 그림에 Git 아이콘과 문서 더미가 있고, '쓰는 코드 관리 도구 Git을' 자막이 보입니다.">
-                <video muted loop playsinline preload="none" poster="{{root}}assets/shorts/anthropic-scion.jpg" aria-hidden="true" tabindex="-1"><source src="{{root}}assets/shorts/anthropic-scion.mp4" type="video/mp4"></video>
-              </div>
-              <button class="phone-play" type="button" data-phone-play hidden aria-label="완성 쇼츠 재생">
-                <svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M4.5 2.8v10.4L13 8z"/><rect class="i-pause" x="3.5" y="3" width="3" height="10" rx="1"/><rect class="i-pause" x="9.5" y="3" width="3" height="10" rx="1"/></svg>
-                <span>재생</span>
-              </button>
-            </div>
-          </div>
-          <figcaption class="demo-caps">
-            <div class="cap-editor">
-              <p><strong>실제 편집 녹화.</strong> 완성 쇼츠의 프로젝트 사본을 에디터에서 열어 34초 동안 고쳤습니다. 녹화 뒤 되돌려서 올린 영상에는 이 설명 상자가 없습니다.</p>
-              <ol class="edit-steps" data-edit-steps>
-                <li data-t="0"><span class="es-t">0:03</span> 설명 상자를 넣고 글자 입력</li>
-                <li data-t="14.3"><span class="es-t">0:14</span> 미리보기에서 위치 옮기기</li>
-                <li data-t="18.3"><span class="es-t">0:18</span> 타임라인에서 문장 시작에 붙이고 끝 맞추기</li>
-                <li data-t="24"><span class="es-t">0:24</span> 되돌리기와 다시 하기</li>
-                <li data-t="28.7"><span class="es-t">0:29</span> 재생해서 확인</li>
-              </ol>
-            </div>
-            <p class="cap-phone"><strong>완성 쇼츠.</strong> 클로드 만든 회사가 Git을 안 쓰는 이유. <span class="nowrap">dev-demo</span> 템플릿으로 만들어 2026년 10월 14일 NomaDamas 채널에 올렸고, 10월 22일 기준 조회수는 1.7만 회입니다.</p>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- Product: what fishcut is today -->
-    <section class="section data" id="product" aria-labelledby="product-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="product-title">CapCut 초안을 열고, <em class="key">같은 명령으로</em> 편집합니다</h2>
-          <p class="section-desc">fishcut은 국제판 CapCut의 평문 초안을 열어 렌더하고 다시 저장하는 오픈소스 편집기입니다. 화면과 CLI가 데몬 하나를 함께 쓰므로 사람과 AI 에이전트가 같은 영상 문서를 고칩니다.</p>
-        </div>
-        <ul class="data-cards">
-          <li class="data-card">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="11.5" rx="2"/><path d="M2 19.5h20"/><path d="M10 8.5v4l3.5-2z"/></svg>
-            <h3>CapCut 초안 호환</h3>
-            <p>국제판 CapCut의 초안을 열어 같은 모습으로 렌더하는 것이 목표이고, 지원 범위는 계속 넓히고 있습니다. 알 수 없는 필드는 그대로 보존해 다시 저장하고, 지원하지 않는 자원은 이유를 남깁니다. 암호화된 초안은 열지 않습니다.</p>
-          </li>
-          <li class="data-card">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="2"/><rect x="13" y="13" width="8" height="7" rx="2"/><path d="M11 7.5h3.5a2 2 0 0 1 2 2V13M13 16.5H9.5a2 2 0 0 1-2-2V11"/></svg>
-            <h3>화면과 CLI가 같은 편집</h3>
-            <p>사람이 캔버스와 타임라인에서 하는 편집과 Claude Code, Codex, Cursor, Gemini, Pi 같은 에이전트가 CLI로 하는 편집은 같은 명령과 같은 실행 취소 기록을 씁니다.</p>
-          </li>
-          <li class="data-card">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M9.5 8h5M9.5 12h5M9.5 16h3"/></svg>
-            <h3>템플릿과 쇼츠 제작</h3>
-            <p>화면 틀과 대본 스타일 템플릿으로 9:16 쇼츠를 시작하고, 레퍼런스 영상 분석, 음성, 자막, 효과음, 렌더와 검수를 같은 프로젝트에서 이어 갑니다.</p>
-          </li>
-          <li class="data-card">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="11.5" rx="2"/><path d="M2 19.5h20"/><rect x="9.5" y="9.5" width="5" height="3.8" rx=".8"/><path d="M10.6 9.5V8.3a1.4 1.4 0 0 1 2.8 0v1.2"/></svg>
-            <h3>내 컴퓨터에서 실행</h3>
-            <p>프로젝트와 토큰은 이 컴퓨터에 저장합니다. 음성과 같은 외부 서비스는 사용자가 골라 연결하고, 연결하지 않아도 편집과 렌더는 됩니다.</p>
-          </li>
+      <div class="agent-strip">
+        <p>함께 쓸 수 있는 AI 에이전트</p>
+        <ul class="agent-logos">
+          <li><img src="{{root}}assets/agents/claude.svg" width="18" height="18" alt="">Claude Code</li>
+          <li><img src="{{root}}assets/agents/openai.svg" width="18" height="18" alt="">Codex</li>
+          <li><img src="{{root}}assets/agents/cursor.svg" width="18" height="18" alt="">Cursor</li>
+          <li><img src="{{root}}assets/agents/gemini.svg" width="18" height="18" alt="">Gemini</li>
+          <li><img src="{{root}}assets/agents/pi.svg" width="18" height="18" alt="">Pi</li>
         </ul>
-        <figure class="app-shot">
-          <img src="{{root}}assets/shots/app-home.webp" width="1200" height="750" loading="lazy" alt="fishcut 앱의 홈 화면. 왼쪽 사이드바에 홈, 모든 영상, 레퍼런스 찾기, 지표 메뉴가 있고, 본문에 새 영상 만들기 단추, 이어서 만들기 프로젝트 두 개, 템플릿 목록이 있습니다.">
-          <figcaption>현재 fishcut 앱의 홈 화면. 사이드바의 지표 메뉴가 게시한 영상의 성과를 보는 화면입니다.</figcaption>
-        </figure>
+      </div>
+    </section>
+
+    <section class="section demo" id="making" aria-labelledby="making-title" tabindex="-1">
+      <div class="wrap demo-layout">
+        <div class="section-head">
+          <h2 id="making-title">이 쇼츠의 <span class="key">타임라인</span></h2>
+          <p class="section-desc">Git과 Scion을 비교하는 장면에 설명을 넣고, 내레이션에 맞춰 길이를 조절합니다. 게시한 쇼츠의 사본으로 녹화한 34초 시연입니다.</p>
+        </div>
+        <div class="window" data-edit-demo>
+          <div class="window-screen">
+            <img src="{{root}}assets/shots/demo-edit-poster.webp" width="1280" height="800" loading="lazy" alt="fishcut 에디터에서 쇼츠 '클로드 만든 회사가 Git을 안 쓰는 이유'의 사본을 연 화면. 왼쪽에 대본 문장 목록, 가운데에 Git과 Scion을 나란히 놓은 세로 미리보기, 오른쪽에 영상 정보와 렌더 전 확인 항목, 아래에 자막, 숫자, 강조, 로고, 장면, 효과음, BGM 레이어 타임라인이 있습니다.">
+            <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="{{root}}assets/shots/demo-edit.mp4" type="video/mp4"></video>
+            <button class="window-play" type="button" data-edit-play hidden aria-label="편집 녹화 재생">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M4.5 2.8v10.4L13 8z"/><rect class="i-pause" x="3.5" y="3" width="3" height="10" rx="1"/><rect class="i-pause" x="9.5" y="3" width="3" height="10" rx="1"/></svg>
+              <span>재생</span>
+            </button>
+          </div>
+        </div>
+        <div class="demo-steps">
+          <ol class="edit-steps" data-edit-steps>
+            <li data-t="3"><span class="es-t">0:03</span> 설명 상자를 넣고 글자 입력</li>
+            <li data-t="14.3"><span class="es-t">0:14</span> 미리보기에서 위치 옮기기</li>
+            <li data-t="18.3"><span class="es-t">0:18</span> 타임라인에서 문장 시작에 붙이고 끝 맞추기</li>
+            <li data-t="24"><span class="es-t">0:24</span> 되돌리기와 다시 하기</li>
+            <li data-t="28.7"><span class="es-t">0:29</span> 재생해서 확인</li>
+          </ol>
+          <a class="btn btn-ghost" href="#how">첫 요청부터 게시까지 8단계 보기</a>
+        </div>
       </div>
     </section>
 
@@ -183,7 +72,7 @@
         <div class="how-side">
           <div class="section-head">
             <h2 id="how-title"><em class="key">한 문장에서</em> 업로드까지</h2>
-            <p class="section-desc">에이전트가 초안을 만들고, 사람은 고치고 확인합니다. 8단계를 세 묶음으로 나눴습니다. 화면과 대화는 위 쇼츠의 실제 프로젝트와 제작 대화이고, 1단계의 채널 프로필 값만 예시로 채웠습니다.</p>
+            <p class="section-desc">Git 쇼츠를 만들 때 쓴 대화와 편집 화면입니다. 첫 단계의 채널 프로필만 예시입니다.</p>
           </div>
           <div class="reel-progress" role="group" aria-label="단계 바로 가기" data-reel-ui hidden>
             <div class="seg-group g1" style="--n: 3">
@@ -315,12 +204,48 @@
             </figure>
             <p class="story-group">묶음 3. 다듬고 올리기 (사람)</p>
             <h3>확인하고 YouTube에 올리기</h3>
-            <p class="story-text">채널을 Google 계정으로 연결하고 제목, 설명, 태그, 공개 범위(공개, 일부 공개, 비공개), 아동용 여부, 합성 콘텐츠 여부, 예약 시각을 검토합니다. 마지막 업로드 버튼은 사람이 누릅니다. 에이전트는 업로드 설정 검토까지만 준비합니다. Instagram과 TikTok 계정도 같은 검토를 거쳐 올립니다.</p>
+            <p class="story-text">채널을 Google 계정으로 연결하고 제목, 설명, 태그, 공개 범위(공개, 일부 공개, 비공개), 아동용 여부, 합성 콘텐츠 여부, 예약 시각을 검토합니다. 앱에서 마지막 업로드 버튼은 사람이 누릅니다. Instagram과 TikTok 계정도 같은 검토를 거쳐 올립니다.</p>
           </li>
           </ol>
         </div>
       </div>
       <p class="sr-only" aria-live="polite" data-reel-status></p>
+    </section>
+
+    <!-- Product: what fishcut is today -->
+    <section class="section data" id="product" aria-labelledby="product-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="product-title">CapCut 초안을 열고, <em class="key">같은 명령으로</em> 편집합니다</h2>
+          <p class="section-desc">fishcut은 국제판 CapCut의 평문 초안을 열어 렌더하고 다시 저장하는 오픈소스 편집기입니다. 화면과 CLI가 데몬 하나를 함께 쓰므로 사람과 AI 에이전트가 같은 영상 문서를 고칩니다.</p>
+        </div>
+        <ul class="data-cards">
+          <li class="data-card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="11.5" rx="2"/><path d="M2 19.5h20"/><path d="M10 8.5v4l3.5-2z"/></svg>
+            <h3>CapCut 초안 호환</h3>
+            <p>국제판 CapCut의 초안을 열어 같은 모습으로 렌더하는 것이 목표이고, 지원 범위는 계속 넓히고 있습니다. 알 수 없는 필드는 그대로 보존해 다시 저장하고, 지원하지 않는 자원은 이유를 남깁니다. 암호화된 초안은 열지 않습니다.</p>
+          </li>
+          <li class="data-card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="2"/><rect x="13" y="13" width="8" height="7" rx="2"/><path d="M11 7.5h3.5a2 2 0 0 1 2 2V13M13 16.5H9.5a2 2 0 0 1-2-2V11"/></svg>
+            <h3>화면과 CLI가 같은 편집</h3>
+            <p>사람이 캔버스와 타임라인에서 하는 편집과 Claude Code, Codex, Cursor, Gemini, Pi 같은 에이전트가 CLI로 하는 편집은 같은 명령과 같은 실행 취소 기록을 씁니다.</p>
+          </li>
+          <li class="data-card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M9.5 8h5M9.5 12h5M9.5 16h3"/></svg>
+            <h3>템플릿과 쇼츠 제작</h3>
+            <p>화면 틀과 대본 스타일 템플릿으로 9:16 쇼츠를 시작하고, 레퍼런스 영상 분석, 음성, 자막, 효과음, 렌더와 검수를 같은 프로젝트에서 이어 갑니다.</p>
+          </li>
+          <li class="data-card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="11.5" rx="2"/><path d="M2 19.5h20"/><rect x="9.5" y="9.5" width="5" height="3.8" rx=".8"/><path d="M10.6 9.5V8.3a1.4 1.4 0 0 1 2.8 0v1.2"/></svg>
+            <h3>내 컴퓨터에서 실행</h3>
+            <p>프로젝트와 토큰은 이 컴퓨터에 저장합니다. 음성과 같은 외부 서비스는 사용자가 골라 연결하고, 연결하지 않아도 편집과 렌더는 됩니다.</p>
+          </li>
+        </ul>
+        <figure class="app-shot">
+          <img src="{{root}}assets/shots/app-home.webp" width="1200" height="750" loading="lazy" alt="fishcut 앱의 홈 화면. 왼쪽 사이드바에 홈, 모든 영상, 레퍼런스 찾기, 지표 메뉴가 있고, 본문에 새 영상 만들기 단추, 이어서 만들기 프로젝트 두 개, 템플릿 목록이 있습니다.">
+          <figcaption>현재 fishcut 앱의 홈 화면. 사이드바의 지표 메뉴가 게시한 영상의 성과를 보는 화면입니다.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <!-- Human approval points -->
@@ -348,7 +273,7 @@
           <li class="ok-card">
             <div class="ok-visual" aria-hidden="true"><span class="mock-btn">확인했고, YouTube에 업로드</span><svg class="cursor" viewBox="0 0 24 24"><path d="M5 3.5v15.2l4.1-3.9 2.7 6.1 2.9-1.3-2.7-6h5.7z"/></svg></div>
             <h3>업로드</h3>
-            <p>YouTube 업로드의 마지막 버튼은 사람이 누릅니다.</p>
+            <p>앱에서 YouTube 업로드의 마지막 버튼은 사람이 누릅니다.</p>
           </li>
         </ol>
       </div>
@@ -374,7 +299,7 @@
               <p class="short-meta"><span class="short-tpl">dev-demo</span><a href="https://www.youtube.com/shorts/pX1Z54iLcak" target="_blank" rel="noopener"><span class="yt-badge">YouTube</span> Shorts에서 보기<span class="sr-only"> (새 창)</span></a></p>
             </div>
           </li>
-          <li class="short-card" data-short data-src="{{root}}assets/shorts/browser-journey-ko-full.mp4">
+          <li class="short-card" id="short-browser" tabindex="-1" data-short data-src="{{root}}assets/shorts/browser-journey-ko-full.mp4">
             <div class="short-inner">
               <span class="short-num" aria-hidden="true">02</span>
               <div class="short-media">
@@ -410,7 +335,7 @@
               <p class="short-meta"><span class="short-tpl">dev-demo</span><a href="https://www.youtube.com/shorts/jN4AW5hAx-E" target="_blank" rel="noopener"><span class="yt-badge">YouTube</span> Shorts에서 보기<span class="sr-only"> (새 창)</span></a></p>
             </div>
           </li>
-          <li class="short-card" data-short data-src="{{root}}assets/shorts/rea-reverse-engineer-en-full.mp4">
+          <li class="short-card" id="short-rea" tabindex="-1" data-short data-src="{{root}}assets/shorts/rea-reverse-engineer-en-full.mp4">
             <div class="short-inner">
               <span class="short-num" aria-hidden="true">05</span>
               <div class="short-media">
@@ -496,7 +421,7 @@
         </figure>
         <figure class="behind-card">
           <div class="shot"><img src="{{root}}assets/shots/demo-editor-light.webp" width="2000" height="1250" loading="lazy" draggable="false" alt="라이트 화면의 에디터. 왼쪽 미디어 탭에 이 쇼츠에 쓴 고양이 짤과 캡처 소재가 있고, 가운데 미리보기에 Git을 Scion으로 교체한다는 도식, 오른쪽에 영상 정보와 단축키, 아래에 레이어 타임라인이 있습니다."></div>
-          <figcaption><strong>에디터 라이트 화면.</strong> 머리 오른쪽 버튼으로 다크와 라이트를 바꿉니다. 왼쪽 미디어 탭에는 이 쇼츠에 쓴 소재가 모여 있습니다.</figcaption>
+          <figcaption><strong>에디터 라이트 화면.</strong> 머리 오른쪽 버튼으로 다크와 라이트를 바꿉니다. 왼쪽 미디어 탭에는 Git 쇼츠에 쓴 소재가 모여 있습니다.</figcaption>
         </figure>
         <figure class="behind-card">
           <div class="shot"><img src="{{root}}assets/shots/demo-connect.webp" width="1040" height="650" loading="lazy" draggable="false" alt="채널 관리 창 아래쪽. 업로드 설정(공통 설명, 공통 태그, 공개 상태, 카테고리, 아동용, 합성 콘텐츠)과 변경 저장 버튼 아래 Google 연결 칸에 'Google로 연결'과 '연결 상태 새로고침' 버튼, OAuth 클라이언트를 먼저 넣으라는 안내가 있습니다."></div>
@@ -594,8 +519,8 @@
           </li>
           <li class="data-card">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="14" height="7" rx="3.5"/><path d="M12 9.5v11l3-2.8 1.8 4 1.9-.9-1.8-3.9h3.9z"/></svg>
-            <h3>사람이 눌러야 업로드</h3>
-            <p>공개 범위, 아동용, 합성 콘텐츠, 예약 시각을 검토하고 마지막 버튼을 사람이 누릅니다.</p>
+            <h3>게시 전 검토</h3>
+            <p>앱에서는 공개 범위, 아동용, 합성 콘텐츠, 예약 시각을 검토하고 마지막 버튼을 사람이 누릅니다.</p>
           </li>
           <li class="data-card">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="10" height="6" rx="3" transform="rotate(-45 8 16)"/><rect x="11" y="5" width="10" height="6" rx="3" transform="rotate(-45 16 8)"/><path d="m14.4 14.4 1.6 1.6M8 8l1.6 1.6"/></svg>
@@ -634,10 +559,9 @@
         <div class="yt-steps">
           <h3>YouTube 업로드를 쓰려면</h3>
           <ol>
-            <li><span>Google Cloud에서 내 프로젝트를 만들고 YouTube Data API v3를 켭니다.</span></li>
-            <li><span>데스크톱 앱 OAuth 클라이언트를 만들고 JSON 파일을 받습니다.</span></li>
-            <li><span>에이전트에게 그 파일을 넣어 달라고 하거나 <span class="unit keep"><code>fishcut youtube import <span class="keep">&lt;파일&gt;</span></code>&#x2060;을 실행합니다.</span></span></li>
-            <li><span>에디터의 채널 관리에서 "Google로 연결"을 누릅니다.</span></li>
+            <li><span>앱의 게시 패널에서 YouTube 채널 연결을 선택합니다.</span></li>
+            <li><span>브라우저에서 Google 계정을 선택하고 요청한 권한을 확인합니다.</span></li>
+            <li><span>연결된 채널과 올릴 영상, 공개 범위를 확인한 뒤 게시합니다.</span></li>
           </ol>
         </div>
       </div>
@@ -656,7 +580,7 @@
           </div>
           <div class="faq-item">
             <h3>에이전트가 마음대로 올리지는 않나요?</h3>
-            <p>올리지 않습니다. 에이전트는 업로드 설정 검토까지 준비하고, 마지막 업로드 버튼은 사람이 누릅니다.</p>
+            <p>앱에서는 마지막 업로드 버튼을 사람이 누릅니다. CLI로 에이전트에게 게시를 맡기면 검토한 영상과 게시 설정에 맞는 승인값이 있어야 전송할 수 있습니다.</p>
           </div>
           <div class="faq-item">
             <h3>무료인가요?</h3>
