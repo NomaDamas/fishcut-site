@@ -46,7 +46,7 @@
 <ul>
 	<li>TikTok Content Posting API는 기본적으로 받은편지함에 초안을 보냅니다(<code>video.upload</code>). TikTok 앱에서 문구와 공개 범위를 정하고 게시합니다. 직접 게시(<code>video.publish</code>)는 앱과 계정에 필요한 권한이 있어야 합니다. 대상 계정의 영상 길이 제한과 공개 범위, 댓글, 듀엣, 스티치 허용 여부를 조회합니다. 사용자는 영상과 공개 범위, 홍보 표시를 확인하고 음악 사용과 해당되는 브랜드 콘텐츠 정책에 동의한 뒤 게시합니다.</li>
 	<li>Display API로 연결한 계정의 팔로워 수, 팔로잉 수, 전체 좋아요 수, 영상 수와 공개 영상별 조회수, 좋아요, 댓글 수, 공유 수를 읽어 지표 화면에 표시합니다.</li>
-	<li>TikTok API for Business의 Accounts API로 영상 분석을 추가하려면 해당 계정의 허가와 별도 액세스 토큰이 필요합니다. 연결한 채널 ID와 Business 계정 ID를 지정하면 양쪽 목록에 같은 영상 ID가 있는 경우에만 평균 시청 시간, 완주율, 도달, 저장, 유입 경로와 시청자 분포 등을 합칩니다.</li>
+	<li>TikTok API for Business의 Accounts API로 영상 분석을 추가하려면 해당 계정의 허가와 별도 액세스 토큰이 필요합니다. 연결을 지원하는 버전에서는 선택한 게시 채널의 사용자 이름 또는 영상 ID로 계정을 확인합니다. 수동 설정에서는 채널 ID와 Business 계정 ID를 지정합니다. 어느 경우든 양쪽 목록에 같은 영상 ID가 있는 경우에만 평균 시청 시간, 완주율, 도달, 저장, 유입 경로와 시청자 분포 등을 합칩니다.</li>
 </ul>
 <p>TikTok에 요청하는 권한은 다음과 같습니다.</p>
 <ul>
@@ -79,7 +79,7 @@
 		<tr><td>TikTok 계정 지표(팔로워 수, 팔로잉 수, 전체 좋아요 수, 영상 수)와 영상 지표(제목, 설명, 올린 시각, 조회수, 좋아요, 댓글, 공유, 인사이트)</td><td>TikTok API. Business API는 계정 소유자가 승인한 경우에만</td><td>이 컴퓨터의 상태 폴더</td></tr>
 		<tr><td>Facebook 페이지의 ID와 이름, 연결된 Instagram 계정의 ID와 사용자 이름</td><td>사용자가 Facebook으로 로그인한 뒤 Meta Graph API</td><td>이 컴퓨터의 상태 폴더</td></tr>
 		<tr><td>Facebook 페이지 토큰과 선택한 경우 사용자 토큰</td><td>Meta 로그인</td><td>macOS 키체인</td></tr>
-		<tr><td>TikTok Business 분석 토큰과 Discovery 광고주 토큰, 각 기능의 ID</td><td>사용자가 별도 등록</td><td>토큰은 macOS 키체인 또는 사용자 환경, ID는 사용자 환경</td></tr>
+		<tr><td>TikTok Business 분석 토큰과 Discovery 광고주 토큰, 각 기능의 ID</td><td>계정 소유자 또는 광고주가 별도 허용</td><td>앱에서 연결하면 macOS 키체인에 보관합니다. 수동 등록 시에는 토큰은 키체인이나 사용자 환경에, ID는 사용자 환경에 둡니다.</td></tr>
 		<tr><td>Instagram 게시물 목록, 지표, 선택한 경우의 댓글 글</td><td>Meta Graph API</td><td>이 컴퓨터의 상태 폴더</td></tr>
 		<tr><td>Meta 앱과 TikTok 앱 자격 정보(내 앱 클라이언트를 쓰는 경우)</td><td>사용자가 넣거나 사용자가 설정한 환경변수</td><td>앱 비밀은 macOS Keychain, 그 밖의 값은 상태 폴더 또는 사용자의 환경</td></tr>
 		<tr><td>업로드 설정(캡션과 사용자가 입력한 항목)과 업로드 결과(상태와 게시물 주소)</td><td>사용자가 입력, Meta와 TikTok의 응답</td><td>이 컴퓨터의 상태 폴더</td></tr>
@@ -89,6 +89,7 @@
 	<li>fishcut은 연결한 계정의 지표를 fishcut이 실행 중일 때 6시간마다 읽고, 지표 화면의 동기화 버튼을 누르면 바로 읽습니다. 사용자가 TikTok이나 Instagram 연결을 해제하면 읽기를 멈춥니다.</li>
 	<li>Google Drive 경로를 포함한 영상 전송, 게시물 관리와 지표 조회는 이 컴퓨터와 해당 서비스 사이에서 HTTPS로 이루어집니다. 영상과 지표는 인증 중계 서버를 거치지 않습니다.</li>
 	<li>내장 Instagram과 TikTok 앱으로 연결하면 운영자의 인증 중계 서버(<code>auth.fishcut.aidenahn.com</code>)가 동의 화면으로 보내고 로그인 코드를 토큰으로 바꿉니다. Instagram은 해당 로그인에 쓰인 컴퓨터에서만 열 수 있게 결과를 암호화합니다. TikTok은 갱신 토큰을 계정과 기기에 묶어 암호화한 뒤 돌려주며 중계 서버가 갱신과 폐기를 처리합니다. 직접 등록한 앱으로 연결하면 중계 서버를 거치지 않습니다.</li>
+	<li>TikTok Business 연결을 지원하는 버전에서는 계정 분석과 광고주 검색에 각각 동의합니다. 중계 서버는 인증 코드를 교환하고 연결을 시작한 기기에서만 열 수 있도록 결과를 암호화합니다. 승인받은 광고주 목록에서 사용자가 직접 선택한 ID를 검색에 사용합니다. 광고를 생성하거나 예산을 변경하지 않습니다.</li>
 	<li>중계 프로그램은 로그인 코드, 토큰, 계정 ID 원문, IP 주소와 요청 본문을 저장하지 않습니다. 남용 방지를 위해 주소와 계정별 요청을 제한합니다. Cloudflare Workers Analytics Engine에 경로, 서비스, 결과 코드와 확인 가능한 경우 가명 처리한 계정 및 기기 ID를 3개월 보관합니다. 인프라 제공자의 처리는 <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare 개인정보처리방침</a>을 참조하세요.</li>
 	<li>운영자는 연결한 계정의 지표를 판매하거나 사용자 간에 합치지 않으며, 광고, 프로필 작성, 신용 평가나 AI 모델 학습에 사용하지 않습니다. 공개 영상 검색은 별도 요청으로 실행합니다.</li>
 	<li>사용자가 AI 에이전트에게 지표를 읽게 하면 그 에이전트 제공자의 서비스가 읽은 내용을 받을 수 있습니다. 어떤 에이전트를 쓸지, 지표를 읽게 할지는 사용자가 정합니다(6절). fishcut은 토큰을 에이전트에 넘기지 않습니다.</li>
@@ -178,12 +179,14 @@
 	<li>TikTok 게시 연결을 해제하면 토큰 폐기를 요청하고 키체인의 연결 토큰을 지우며 동기화를 멈춥니다. <a href="https://www.tiktok.com/setting" target="_blank" rel="noopener">TikTok 설정</a>이나 앱 권한 관리에서도 취소할 수 있습니다.</li>
 	<li>Instagram 연결 해제는 저장한 페이지 토큰과 선택한 경우 사용자 토큰을 지우고 동기화를 멈춥니다. Meta의 접근 권한은 Facebook의 <a href="https://www.facebook.com/settings?tab=business_tools" target="_blank" rel="noopener">비즈니스 통합</a>에서 앱을 제거해야 취소됩니다.</li>
 	<li>Facebook과 Instagram 데이터 삭제는 연결 해제와 비즈니스 통합 해제로 시작합니다. 로컬 보존분은 8절의 기한에 따라 정리됩니다. 별도 사본은 직접 지우세요. 가명 사용량 기록은 3절을, 문의는 15절을 참조하세요.</li>
-	<li>설정의 API 키에서 TikTok Business와 TikTok Discovery를 각각 제거하세요. CLI에서는 <code>fishcut keys remove TIKTOK_BUSINESS_API_KEY</code>와 <code>fishcut keys remove TIKTOK_DISCOVERY_API_KEY</code>를 사용합니다. 환경변수를 사용했다면 토큰과 채널 ID, Business 계정 ID, 광고주 ID도 그 환경에서 지운 뒤 프로그램을 다시 시작하세요. 서비스 측의 권한은 발급처에서 취소하세요.</li>
+	<li>앱에서 연결한 경우 설정의 게시 화면에서 TikTok Business 권한을 각각 해제합니다. 계정 영상 분석 연결은 일반 TikTok 채널을 해제하기 전에 먼저 해제하세요. 기기에서만 지우기를 선택하면 TikTok에 부여한 권한은 남으므로 해당 서비스에서도 취소하세요.</li>
+	<li>직접 등록한 키가 있다면 설정의 API 키에서 TikTok Business와 TikTok Discovery를 각각 제거하세요. CLI에서는 <code>fishcut keys remove TIKTOK_BUSINESS_API_KEY</code>와 <code>fishcut keys remove TIKTOK_DISCOVERY_API_KEY</code>를 사용합니다. 환경변수를 사용했다면 토큰과 채널 ID, Business 계정 ID, 광고주 ID도 그 환경에서 지운 뒤 프로그램을 다시 시작하세요. 서비스 측의 권한은 발급처에서 취소하세요.</li>
 	<li>이 컴퓨터의 정보를 지워도 Instagram에 이미 올린 릴스와 TikTok의 초안, 게시물은 삭제되지 않습니다. 그 데이터는 각 서비스에서 관리합니다.</li>
 	<li>자동 처리에는 8절의 실행 조건이 적용됩니다. 운영체제 백업과 스냅샷, 사용자가 따로 복제한 상태 폴더까지 찾아 안전 삭제한다고 보장하지 않습니다.</li>
 </ul>
 
 <h2 id="device">10. 기기 저장과 쿠키</h2>
+<p>TikTok Business에 연결할 때 인증 중계 서버는 요청을 시작한 브라우저를 확인하는 보안 쿠키를 최대 5분 동안 사용합니다. 인증 응답을 처리하면 이 쿠키를 지웁니다.</p>
 <ul>
 	<li>게시 기록과 채널 정보는 상태 폴더에, 프로젝트는 작업 폴더에 저장합니다.</li>
 	<li>로컬 에디터는 시작 토큰으로 연 브라우저만 에디터를 쓰도록 세션 쿠키를 둡니다. 화면 설정 같은 편의 정보를 브라우저 저장소에 둘 수 있습니다. 이 쿠키와 저장소는 이 컴퓨터의 에디터 주소에만 쓰입니다.</li>

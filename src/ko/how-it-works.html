@@ -135,7 +135,7 @@
 		<tr><td>직접 등록한 OAuth 클라이언트 ID와 비밀</td><td>Google 연결</td><td>직접 지우거나 변경할 때까지 보관</td></tr>
 		<tr><td>TikTok과 Instagram 토큰</td><td>업로드와 지표 읽기 요청 인증</td><td>연결을 해제하면 Keychain에서 바로 지웁니다.</td></tr>
 		<tr><td>TikTok과 Instagram의 게시 기록과 지표</td><td>채널 분석</td><td>해제 후 계정별로 30일간 보존. Instagram 댓글 본문은 해제 시 보존하지 않음</td></tr>
-		<tr><td>TikTok Business 및 Discovery 토큰</td><td>추가 영상 분석과 인기 영상 검색</td><td>게시 연결을 해제해도 남으며 각각 직접 제거</td></tr>
+		<tr><td>TikTok Business 및 Discovery 토큰</td><td>추가 영상 분석과 인기 영상 검색</td><td>계정 분석은 게시 채널보다 먼저 해제합니다. 광고주 검색과 수동으로 등록한 키는 별도로 제거합니다.</td></tr>
 	</tbody>
 </table>
 <aside class="note">
@@ -168,6 +168,7 @@
 		<h3>지표 읽기</h3>
 		<p>지표 화면은 연결한 계정의 게시물과 성과를 읽습니다. TikTok이 제공한 경우 채널 설정에서 소개글, 인증 배지와 프로필 링크도 볼 수 있습니다. 별도로 허용한 TikTok Business 토큰을 연결 채널과 같은 계정으로 설정하면 일치하는 영상의 시청 시간, 완주율과 유입 경로를 추가로 읽습니다. Instagram은 허용한 경우 인사이트와 댓글을 읽고, 검토한 답글이나 댓글 관리 요청을 보냅니다.</p>
 		<p>공개 영상 탐색에는 YouTube 검색 키, Instagram 공개 프로 계정 조회와 해시태그 검색, TikTok 공개 링크 정보 조회와 인기 영상 검색이 있습니다. Instagram 음원 또는 해시태그 검색을 선택하면 Facebook 사용자 토큰도 키체인에 보관합니다. TikTok 인기 영상 검색은 별도 Discovery 승인과 광고주 ID 및 전용 토큰이 필요합니다.</p>
+		<p>설정의 게시 화면에 TikTok Business가 있으면 계정 영상 분석에서 게시 채널을 선택한 뒤 같은 계정으로 동의하세요. 인기 영상은 Discovery에 따로 동의하고 승인 목록에서 광고주를 선택한 뒤 검색합니다. 연결 해제는 TikTok에도 권한 폐기를 요청합니다. 기기에서만 지우면 서비스의 권한은 남습니다.</p>
 	</li>
 	<li>
 		<h3>연결 해제와 권한 취소</h3>

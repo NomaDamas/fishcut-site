@@ -135,7 +135,7 @@
 		<tr><td>Custom OAuth client ID and secret</td><td>Connecting to Google</td><td>Kept until you change or remove them</td></tr>
 		<tr><td>TikTok and Instagram tokens</td><td>Authenticating upload and metric-reading requests</td><td>Deleted from the Keychain right away when you disconnect.</td></tr>
 		<tr><td>TikTok and Instagram publishing records and metrics</td><td>Channel analytics</td><td>Retained by account for 30 days after disconnect. Instagram comment text is excluded</td></tr>
-		<tr><td>TikTok Business and Discovery tokens</td><td>Additional video insights and trending video search</td><td>Remain after disconnecting publishing. Remove each separately</td></tr>
+		<tr><td>TikTok Business and Discovery tokens</td><td>Additional video insights and trending video search</td><td>Disconnect account insights before its publishing channel. Remove advertiser access and manual keys separately.</td></tr>
 	</tbody>
 </table>
 <aside class="note">
@@ -168,6 +168,7 @@
 		<h3>Read metrics</h3>
 		<p>Metrics reads posts and performance for connected accounts. Channel settings also show the bio, verification badge and profile link when provided by TikTok. With separately authorized TikTok Business credentials for the same account, fishcut reads watch time, completion rate and traffic sources for matching videos. With permission, Instagram supports insights, reading comments, and sending reviewed replies and moderation requests.</p>
 		<p>Discovery supports YouTube API key searches, Instagram public professional accounts and hashtags, TikTok public link lookup and trending video search. Opting into Instagram audio or hashtag search also saves a Facebook user token in Keychain. TikTok trending video search requires separate Discovery approval, an advertiser ID and a dedicated token.</p>
+		<p>If TikTok Business appears under Publishing in Settings, choose your publishing channel for account video insights and authorize the same account. For trend searches, authorize Discovery separately and choose an advertiser from the approved list. Disconnect requests revocation from TikTok. Local removal alone leaves the remote grant active.</p>
 	</li>
 	<li>
 		<h3>Disconnect and revoke access</h3>
