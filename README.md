@@ -4,6 +4,8 @@ fishcut 랜딩 페이지입니다. fishcut은 국제판 CapCut의 초안을 열�
 
 https://fishcut.nomadamas.org
 
+https://fishcut.aidenahn.com 에서도 아래 경로를 그대로 사용할 수 있습니다. 검색엔진에 알리는 대표 주소는 `fishcut.nomadamas.org`입니다.
+
 ## 주소
 
 | 페이지 | 한국어 | 영어 |
@@ -58,7 +60,9 @@ https://fishcut.nomadamas.org
 
 - GitHub Pages는 `main` 브랜치 루트를 배포하고, 사용자 지정 도메인 `fishcut.nomadamas.org`에 HTTPS를 강제합니다. 도메인은 `CNAME` 파일에 적혀 있습니다. `.nojekyll`은 Jekyll 처리를 끄는 빈 파일입니다.
 - DNS는 Cloudflare에서 `fishcut` CNAME을 `nomadamas.github.io`로 두고 프록시는 끕니다. link.nomadamas.org와 같은 방식입니다.
-- 동의 화면에 이 주소를 넣으려면, Google Search Console에서 `nomadamas.org`를 Domain 속성(DNS)으로 확인한 계정이 GCP 프로젝트의 소유자나 편집자여야 합니다.
+- `fishcut.aidenahn.com`은 Cloudflare Worker `fishcut-landing`의 사용자 지정 도메인입니다. 이 주소에서 GitHub Pages의 같은 경로를 읽으므로 사이트 내용은 한 번만 게시합니다. 방문자의 쿠키, 인증 헤더와 쿼리 문자열은 원본으로 보내지 않습니다. 기존 인증 서버는 별도 호스트를 사용합니다.
+- 도메인 연결 코드를 바꿀 때는 `node --test tools/landing-domain.test.mjs`로 검사합니다. 변경을 배포할 때는 해당 도메인의 Cloudflare 계정에서 `bunx wrangler@4.156.0 deploy --config tools/wrangler.json`을 실행합니다. 연결을 해제하려면 이 Worker의 사용자 지정 도메인 중 `fishcut.aidenahn.com`만 제거합니다.
+- 동의 화면에 `fishcut.nomadamas.org`를 넣으려면, Google Search Console에서 `nomadamas.org`를 Domain 속성(DNS)으로 확인한 계정이 GCP 프로젝트의 소유자나 편집자여야 합니다.
 
 ## 로컬에서 보기
 

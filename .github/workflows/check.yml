@@ -19,3 +19,5 @@ jobs:
         run: python3 -I tools/build.py --check
       - name: 정책 항목
         run: python3 -I tools/check.py
+      - name: 추가 도메인과 영상 구간 요청
+        run: node --test tools/landing-domain.test.mjs
