@@ -2,9 +2,13 @@
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
 
-async function check(browser, base, lang, width, height) {
-  const url = new URL(lang === "en" ? "en/" : "./", base).href;
-  const page = await browser.newPage({ viewport: { width, height }, reducedMotion: "reduce" });
+const TEXT = {
+  ko: { menu: "메뉴", play: "녹화 재생", pause: "녹화 멈춤" },
+  en: { menu: "Menu", play: "Play the recording", pause: "Pause the recording" },
+};
+
+async function open(browser, base, lang, options) {
+  const page = await browser.newPage(options);
   page.setDefaultTimeout(8000);
   const errors = [];
   const embeds = [];
@@ -13,96 +17,166 @@ async function check(browser, base, lang, width, height) {
     embeds.push(route.request().url());
     return route.fulfill({ contentType: "text/html", body: "<title>Player fixture</title>" });
   });
-  await page.goto(url);
+  await page.goto(new URL(lang === "en" ? "en/" : "./", base).href);
   await page.evaluate(() => document.fonts.ready);
-  const feature = page.locator(".feature");
-  const play = feature.getByRole("button", { name: lang === "ko" ? "완성 쇼츠 재생" : "Play short" });
-  const making = page.locator('.hero a[href="#making"]');
-  const media = feature.locator(".short-media");
-  const preview = media.locator("video");
-  const poster = await preview.getAttribute("poster");
-  assert.equal(await media.locator("img").getAttribute("src"), poster);
-  assert.equal(await preview.locator("source").getAttribute("src"), poster.replace(/\.jpg$/, ".mp4"));
-  assert.equal(await feature.locator('a[href^="https://www.instagram.com/reel/"]').count(), 1);
+  return { page, errors, embeds };
+}
 
+const isFocused = (locator) => locator.evaluate((el) => el === document.activeElement);
+
+async function checkFirstScreen(page, lang, width, height) {
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Page overflow");
+  for (const target of [page.locator("h1"), page.locator(".hero .btn-primary")]) {
+    const box = await target.boundingBox();
+    assert(box && box.y >= 0 && box.y + box.height <= height, "Title or first action outside the first screen");
+  }
+  if (width > 900) return;
+  const toggle = page.getByRole("button", { name: TEXT[lang].menu, exact: true });
+  await toggle.press("Enter");
+  await page.locator('.nav-pages a[href="privacy/"]').waitFor();
+  await page.keyboard.press("Escape");
+  assert.equal(await toggle.getAttribute("aria-expanded"), "false");
+  assert(await isFocused(toggle));
+}
+
+async function checkFilm(page, lang) {
+  const film = page.locator("[data-film]");
+  const video = film.locator("video");
+  const scenes = film.locator("[data-scenes] > [data-t]");
+  assert(await video.evaluate((v) => v.paused), "Reduced motion keeps the poster");
+  const scene = scenes.nth(3);
+  const start = Number(await scene.getAttribute("data-t"));
+  await scene.getByRole("button").press("Enter");
+  await page.waitForFunction((t) => {
+    const v = document.querySelector("[data-film] video");
+    return !v.paused && v.currentTime > t && v.currentTime < t + 2;
+  }, start);
+  await film.locator('.is-current button[aria-current="true"]').filter({ hasText: await scene.locator(".scene-name").textContent() }).waitFor();
+  // the playhead stands inside the clip of the scene that plays
+  assert(await scene.evaluate((clip) => {
+    const head = document.querySelector("[data-scenes] .head").getBoundingClientRect();
+    const box = clip.getBoundingClientRect();
+    return head.x >= box.x - 6 && head.x <= box.right + 6;
+  }), "Playhead outside the current scene");
+  await film.getByRole("button", { name: TEXT[lang].pause }).click();
+  assert(await video.evaluate((v) => v.paused));
+  await film.getByRole("button", { name: TEXT[lang].play }).waitFor();
+  // the scenes on the page are in order and end where the recording ends
+  assert(await scenes.evaluateAll((items) => {
+    const duration = document.querySelector("[data-film] video").duration;
+    let end = 0;
+    for (const item of items) {
+      if (Math.abs(Number(item.dataset.t) - end) > 0.01) return false;
+      end += Number(item.style.getPropertyValue("--d"));
+    }
+    return Math.abs(end - duration) < 0.1;
+  }), "Scene times do not match the recording");
+}
+
+async function checkLab(page) {
+  const lab = page.locator("[data-lab]");
+  const undo = lab.locator("[data-lab-undo]");
+  const redo = lab.locator("[data-lab-redo]");
+  const state = () => lab.evaluate((el) => [...el.querySelectorAll("[data-lab-screen] img")].findIndex((img) => getComputedStyle(img).visibility === "visible"));
+  const status = lab.locator("[data-lab-status]");
+  assert.equal(await state(), 3);
+  assert(await redo.isDisabled());
+  await undo.click();
+  assert.equal(await state(), 2);
+  assert((await status.textContent()).includes(await lab.locator('[data-state="3"] .what').textContent()));
+  await lab.locator("[data-lab-screen]").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(200);
+  await page.keyboard.press("Meta+z");
+  assert.equal(await state(), 1);
+  await page.keyboard.press("Control+z");
+  assert.equal(await state(), 0);
+  assert(await undo.isDisabled());
+  await page.keyboard.press("Meta+Shift+z");
+  assert.equal(await state(), 1);
+  await undo.focus();
+  await undo.press("Enter");
+  assert(await isFocused(redo), "A button that turns off hands its focus over");
+  await lab.locator('[data-state="3"] button').click();
+  assert.equal(await state(), 3);
+  assert.equal(await lab.locator(".is-current[data-state]").count(), 1);
+  // the keys belong to the page again once the lab is out of view
+  await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+  await page.waitForTimeout(200);
+  await page.keyboard.press("Meta+z");
+  assert.equal(await state(), 3);
+}
+
+async function checkShorts(page, embeds, width) {
+  assert.equal(await page.locator("iframe").count(), 0);
+  assert.deepEqual(embeds, []);
   assert(await page.locator(".short-media").evaluateAll((items) =>
     items.every((item) => item.getBoundingClientRect().width >= 200)
   ), "Player too narrow");
-  for (const target of [play.locator(".btn"), making]) {
-    const box = await target.boundingBox();
-    assert(box && box.y >= 0 && box.y + box.height <= height, "Action outside first screen");
-  }
-  assert(await feature.locator(".cover-side").evaluateAll((links) =>
-    links.every((link) => link.getBoundingClientRect().width >= 44)
-  ), "Side cover too narrow");
-  assert(await feature.locator("video").evaluate((video) => video.paused));
-  assert.equal(await page.locator("iframe").count(), 0);
-  assert.deepEqual(embeds, []);
-  if (width <= 760) {
-    const toggle = page.getByRole("button", { name: lang === "ko" ? "메뉴" : "Menu", exact: true });
-    await toggle.press("Enter");
-    await page.locator('.nav-pages a[href="privacy/"]').waitFor();
-    await page.keyboard.press("Escape");
-    assert.equal(await toggle.getAttribute("aria-expanded"), "false");
-    assert(await toggle.evaluate((el) => el === document.activeElement));
-  }
-
-  await play.press("Enter");
-  const player = media.locator("iframe");
+  const card = page.locator(".short-card[data-yt]").first();
+  await card.locator("[data-short-play]").press("Enter");
+  const player = card.locator("iframe");
   await player.waitFor();
   await player.contentFrame().locator("title").waitFor({ state: "attached" });
-  const original = new URL(await feature.locator('figcaption a[href*="youtube.com/shorts/"]').getAttribute("href"));
+  const original = new URL(await card.locator('a[href*="youtube.com/shorts/"]').getAttribute("href"));
   assert.equal(embeds.length, 1);
   assert.equal(new URL(embeds[0]).pathname, original.pathname.replace("/shorts/", "/embed/"));
-  assert((await player.boundingBox()).width >= 200);
   assert(await player.evaluate((frame) => {
     const box = frame.getBoundingClientRect();
     return document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2) === frame;
-  }));
-  const close = feature.locator("[data-short-close]");
-  const closeBox = await close.boundingBox();
-  assert(closeBox && closeBox.y + closeBox.height <= height, "Close button outside first screen");
-  await close.click();
-  assert(await play.evaluate((el) => el === document.activeElement));
-  await play.click();
-  await player.waitFor();
-  await making.click();
-  await page.waitForURL("**/#making");
-  assert.equal(await page.locator("[data-player]").count(), 0);
-
-  const demo = page.locator("[data-edit-demo] video");
-  assert(await demo.evaluate((video) => video.paused));
-  const chapter = page.locator(".edit-steps li").nth(3);
-  const target = Number(await chapter.getAttribute("data-t"));
-  await chapter.getByRole("button").press("Enter");
-  await page.waitForFunction((time) => {
-    const v = document.querySelector("[data-edit-demo] video");
-    return !v.paused && v.currentTime > time && v.currentTime < time + 2;
-  }, target);
-  assert(await demo.evaluate((v) => {
-    const bounds = v.getBoundingClientRect();
-    return bounds.top < innerHeight / 2 && bounds.bottom > 0;
-  }), "The selected chapter must be on screen");
-  assert(await page.locator(".edit-steps li").evaluateAll((items) => {
-    const duration = document.querySelector("[data-edit-demo] video").duration;
-    const times = items.map((item) => Number(item.dataset.t));
-    return times.every((time, i) => time >= 0 && time < duration && (!i || time > times[i - 1]));
-  }), "Chapter timestamps must be in order and fit the recording");
-  await page.locator(".edit-steps li[aria-current]").filter({ hasText: await chapter.textContent() }).waitFor();
-  await page.locator("[data-edit-play]").click();
-  assert(await demo.evaluate((video) => video.paused));
-  await page.locator('#making a[href="#how"]').click();
-  await page.waitForURL("**/#how");
-  assert(await page.locator("#how-title").isVisible());
-  await page.goto(url);
-  await feature.locator('a[href="#short-browser"]').click();
-  await page.waitForURL("**/#short-browser");
+  }), "Something is drawn over the player");
   await page.locator("#short-browser [data-short-play]").click();
   await page.waitForFunction(() => document.querySelector("#short-browser [data-player]")?.currentTime > 0);
   assert.equal(await page.locator("[data-player]").count(), 1);
+  if (width <= 760) return;
+  const rail = page.locator("[data-rail-track]");
+  await rail.evaluate((el) => el.scrollTo({ left: 0, behavior: "instant" }));
+  await page.locator("[data-rail-next]").click();
+  await page.waitForFunction(() => document.querySelector("[data-rail-track]").scrollLeft > 100 && !document.querySelector("[data-rail-prev]").disabled);
+}
+
+async function check(browser, base, lang, width, height) {
+  const { page, errors, embeds } = await open(browser, base, lang, { viewport: { width, height }, reducedMotion: "reduce" });
+  await checkFirstScreen(page, lang, width, height);
+  await checkFilm(page, lang);
+  await checkLab(page);
+  await checkShorts(page, embeds, width);
+  for (const id of await page.locator('.nav-pages a[href^="#"]').evaluateAll((links) => links.map((a) => a.hash.slice(1)))) {
+    assert.equal(await page.locator(`#${id} h2`).count(), 1, `#${id} has a heading`);
+  }
   assert.deepEqual(errors, []);
-  console.log(lang, width, "passed");
+  console.log(lang, `${width}x${height}`, "passed");
+  await page.close();
+}
+
+// With motion allowed the recording starts by itself, stops off screen, and stays paused once the visitor pauses it.
+async function checkMotion(browser, base, lang) {
+  const { page, errors } = await open(browser, base, lang, { viewport: { width: 1440, height: 900 } });
+  const running = (on) => page.waitForFunction((want) => document.querySelector("[data-film] video").paused !== want, on);
+  await running(true);
+  await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+  await running(false);
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  await running(true);
+  await page.getByRole("button", { name: TEXT[lang].pause }).click();
+  await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+  await page.waitForTimeout(300);
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  await page.waitForTimeout(300);
+  assert(await page.locator("[data-film] video").evaluate((v) => v.paused));
+  assert.deepEqual(errors, []);
+  console.log(lang, "motion passed");
+  await page.close();
+}
+
+// Without scripts everything can still be read: the scenes, the history, the last screen and the links to the shorts.
+async function checkPlain(browser, base, lang) {
+  const { page } = await open(browser, base, lang, { viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
+  assert.equal(await page.locator("[data-scenes] .scene-name").first().isVisible(), true);
+  assert.equal(await page.locator("[data-lab-list] .what").first().isVisible(), true);
+  assert.equal(await page.locator("[data-lab-undo]").isVisible(), false);
+  assert.equal(await page.locator("[data-lab-screen] img").last().evaluate((img) => getComputedStyle(img).visibility), "visible");
+  assert.equal(await page.locator('.nav-pages a[href="privacy/"]').isVisible(), true);
+  console.log(lang, "without scripts passed");
   await page.close();
 }
 
@@ -110,10 +184,11 @@ async function check(browser, base, lang, width, height) {
   const base = new URL(process.argv[2] || "http://127.0.0.1:8001/");
   const browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || "chrome" });
   try {
+    const sizes = [[320, 568], [390, 844], [568, 320], [820, 1180], [1440, 900]];
     for (const lang of ["ko", "en"]) {
-      for (const [width, height] of [[320, 568], [390, 844], [568, 320], [1440, 900]]) {
-        await check(browser, base, lang, width, height);
-      }
+      await Promise.all(sizes.map(([width, height]) => check(browser, base, lang, width, height)));
+      await checkMotion(browser, base, lang);
+      await checkPlain(browser, base, lang);
     }
   } finally {
     await browser.close();
