@@ -19,7 +19,6 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap">
   <link rel="stylesheet" href="{{root}}assets/style.css">
   <script src="{{root}}assets/main.js" defer></script>
-  <noscript><style>.nav-lang { display: none }</style></noscript>
 </head>
 <body data-page="{{page}}">
   <a class="skip-link" href="#main">{{s.skip}}</a>
@@ -34,14 +33,17 @@
           <li><a href="{{home}}#how">{{s.nav_how}}</a></li>
           <li><a href="{{home}}#examples">{{s.nav_examples}}</a></li>
         </ul>
-        <label class="nav-lang">
-          <span class="sr-only">{{s.lang_label}}</span>
-          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M2.75 10h14.5M10 2.75c4 4.4 4 10.1 0 14.5M10 2.75c-4 4.4-4 10.1 0 14.5"/></svg>
-          <select data-lang autocomplete="off">
-{{lang_options}}
-          </select>
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
-        </label>
+        <details class="nav-lang" data-lang>
+          <summary>
+            <span class="sr-only">{{s.lang_label}}</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M2.75 10h14.5M10 2.75c4 4.4 4 10.1 0 14.5M10 2.75c-4 4.4-4 10.1 0 14.5"/></svg>
+            {{lang_name}}
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
+          </summary>
+          <ul>
+{{lang_links}}
+          </ul>
+        </details>
         <a class="nav-gh" href="{{github}}" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>

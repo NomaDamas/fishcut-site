@@ -55,7 +55,13 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 24px);
+}
+
+/* What a link or the keyboard goes to stops below the sticky header. Scroll padding on the page would do that too, but
+   then Chrome also scrolls up each time a part of the header itself gets the focus. */
+main,
+main :is([id], a, button, summary, video, [tabindex]) {
+  scroll-margin-top: calc(var(--header-h) + 24px);
 }
 
 body {
@@ -263,12 +269,18 @@ figcaption {
 }
 
 /* .site-header in front: these also win over the hover rules of .site-nav below */
-.site-header.is-dark :is(.wordmark, .nav-pages a, .nav-lang, .nav-lang select) {
+.site-header.is-dark :is(.wordmark, .nav-pages a, .nav-lang summary, .nav-lang a) {
   color: rgb(255 255 255 / 0.9);
 }
 
-.site-header.is-dark :is(.nav-pages a, .nav-lang select):hover {
+.site-header.is-dark :is(.nav-pages a, .nav-lang summary, .nav-lang a):hover,
+.site-header.is-dark .nav-lang[open] summary {
   background: rgb(255 255 255 / 0.14);
+}
+
+.site-header.is-dark .nav-lang ul {
+  border-color: rgb(255 255 255 / 0.14);
+  background: #24262c;
 }
 
 .site-header.is-dark .site-nav .nav-gh {
@@ -280,7 +292,7 @@ figcaption {
   background: rgb(255 255 255 / 0.86);
 }
 
-.is-dark .nav-lang::before {
+.is-dark .nav-pages::after {
   background: rgb(255 255 255 / 0.28);
 }
 
@@ -324,7 +336,7 @@ figcaption {
 }
 
 .site-nav a,
-.nav-lang select {
+.nav-lang summary {
   display: inline-flex;
   align-items: center;
   min-height: 40px;
@@ -339,7 +351,8 @@ figcaption {
 }
 
 .site-nav a:hover,
-.nav-lang select:hover {
+.nav-lang summary:hover,
+.nav-lang[open] summary {
   color: var(--ink);
   background: var(--bg-1);
 }
@@ -356,42 +369,33 @@ figcaption {
   color: var(--btn-ink);
 }
 
-/* the language menu stands after a short hairline, apart from the page links */
-.nav-lang {
-  position: relative;
-  display: flex;
-  align-items: center;
-  color: var(--ink-2);
-}
-
-.nav-lang::before {
+/* a short hairline between the page links and the language menu */
+.nav-pages::after {
   content: "";
+  align-self: center;
   width: 1px;
   height: 18px;
-  margin: 0 6px;
+  margin: 0 8px 0 6px;
   background: var(--line-2);
 }
 
-.nav-lang select {
-  field-sizing: content;
-  margin: 0;
-  padding: 0 28px 1px 36px;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font-family: inherit;
-  appearance: none;
-  cursor: pointer;
+.nav-lang {
+  position: relative;
 }
 
-.nav-lang option {
-  background: var(--bg);
-  color: var(--ink);
+.nav-lang summary {
+  gap: 7px;
+  padding: 0 8px 0 12px;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.nav-lang summary::-webkit-details-marker {
+  display: none;
 }
 
 .nav-lang svg {
-  position: absolute;
-  left: 24px;
   width: 18px;
   height: 18px;
   fill: none;
@@ -399,14 +403,57 @@ figcaption {
   stroke-width: 1.4;
   stroke-linecap: round;
   stroke-linejoin: round;
-  pointer-events: none;
 }
 
-.nav-lang select + svg {
-  right: 8px;
-  left: auto;
+.nav-lang svg:last-of-type {
   width: 16px;
   height: 16px;
+  transition: rotate 0.16s;
+}
+
+.nav-lang[open] svg:last-of-type {
+  rotate: 180deg;
+}
+
+/* the list floats under its button */
+.nav-lang ul {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 144px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--bg);
+  box-shadow: 0 16px 36px -14px rgb(20 20 30 / 0.28);
+  list-style: none;
+  animation: lang-open 0.16s var(--ease);
+}
+
+@keyframes lang-open {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+
+.nav-lang li a {
+  display: flex;
+  justify-content: space-between;
+}
+
+.nav-lang a[aria-current] {
+  color: var(--ink);
+}
+
+.nav-lang a[aria-current]::after {
+  content: "";
+  width: 11px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 0 1.6px 1.6px;
+  rotate: -45deg;
+  translate: 0 -2px;
 }
 
 /* a row that scrolls sideways fades a cut edge while more of it lies past that edge (main.js) */
@@ -1824,7 +1871,6 @@ figcaption {
   font-size: clamp(22px, 0.6vw + 18px, 27px);
   line-height: 1.35;
   letter-spacing: -0.02em;
-  scroll-margin-top: calc(var(--header-h) + 20px);
 }
 
 .doc h3 {
@@ -2150,8 +2196,9 @@ figcaption {
 }
 
 @media (max-width: 760px) {
-  html {
-    scroll-padding-top: 12px;
+  main,
+  main :is([id], a, button, summary, video, [tabindex]) {
+    scroll-margin-top: 12px;
   }
 
   .site-header {
@@ -2167,23 +2214,13 @@ figcaption {
   }
 
   /* these two only lead down the home page */
-  .nav-pages,
-  .nav-lang::before {
+  .nav-pages {
     display: none;
   }
 
-  /* a phone zooms into a menu with smaller letters */
-  .nav-lang select {
+  .nav-lang summary,
+  .nav-lang li a {
     min-height: 44px;
-    font-size: 16px;
-  }
-
-  .nav-lang svg {
-    left: 12px;
-  }
-
-  .doc h2 {
-    scroll-margin-top: 12px;
   }
 
   .doc table {
@@ -2403,8 +2440,8 @@ figcaption {
     display: none;
   }
 
-  .nav-lang select {
-    padding: 0 24px 1px 8px;
+  .nav-lang summary {
+    padding: 0 4px 0 8px;
   }
 
   .site-nav .nav-gh {
@@ -2479,8 +2516,13 @@ figcaption {
   .short-media video,
   .scenes button,
   .site-nav a,
-  .nav-lang select {
+  .nav-lang summary,
+  .nav-lang svg {
     transition: none;
+  }
+
+  .nav-lang ul {
+    animation: none;
   }
 
   .btn:active,

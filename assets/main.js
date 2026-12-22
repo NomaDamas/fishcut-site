@@ -758,18 +758,44 @@
     if (document.fonts) document.fonts.ready.then(update);
   }
 
-  // The language menu opens the same page in the chosen language, at the section that is being read.
+  // The language menu floats under its button. It opens the same page in the chosen language, at the section that is
+  // being read. Without this script it still opens, and its links lead to the top of the page.
   function initLanguage() {
-    const select = document.querySelector("[data-lang]");
-    const options = Array.from(select.options);
-    select.addEventListener("change", () => {
+    const menu = document.querySelector("[data-lang]");
+    const button = menu.querySelector("summary");
+    const links = Array.from(menu.querySelectorAll("a"));
+    // The header lies in the scroll padding of the page, so Chrome would scroll up to a focused part of it.
+    const focus = (el) => el.focus({ preventScroll: true });
+    menu.addEventListener("click", (event) => {
+      const link = event.target.closest("a");
+      if (!link) return;
+      menu.open = false;
+      if (link.hasAttribute("aria-current")) {
+        event.preventDefault();
+        focus(button);
+        return;
+      }
       const sections = Array.from(document.querySelectorAll("main section[id], .doc h2[id]"));
       const reading = sections.filter((el) => el.getBoundingClientRect().top < innerHeight / 2).pop();
-      location.href = select.value + (reading ? `#${reading.id}` : "");
+      link.hash = reading ? reading.id : "";
     });
-    // a step back brings this page back with the language that was chosen last
-    window.addEventListener("pageshow", () => {
-      select.selectedIndex = options.findIndex((option) => option.defaultSelected);
+    menu.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.open) {
+        menu.open = false;
+        focus(button);
+      }
+      const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+      if (!step) return;
+      event.preventDefault();
+      menu.open = true;
+      const at = links.indexOf(document.activeElement);
+      focus(links.at(at < 0 ? Math.min(step, 0) : (at + step) % links.length));
+    });
+    menu.addEventListener("focusout", (event) => {
+      if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
+    });
+    document.addEventListener("pointerdown", (event) => {
+      if (!menu.contains(event.target)) menu.open = false;
     });
   }
 

@@ -70,8 +70,8 @@ def assemble(cfg: dict, code: str, main: str, values: dict[str, str], live: list
     twins = [(o, values["root"] + url_of(cfg["langs"][o], values["page"] if values["page"] in PAGES else "home"), esc(cfg["langs"][o]["name"])) for o in live]
     values = {
         "lang": code,
-        "lang_options": "\n".join(f'            <option value="{url or "./"}" lang="{o}"{" selected" if o == code else ""}>{name}</option>' for o, url, name in twins),
-        "lang_links": "\n".join(f'          <li><a href="{url or "./"}" hreflang="{o}" lang="{o}"{" aria-current=" + chr(34) + "true" + chr(34) if o == code else ""}>{name}</a></li>' for o, url, name in twins),
+        "lang_name": esc(lang["name"]),
+        "lang_links": "\n".join(f'            <li><a href="{url or "./"}" hreflang="{o}" lang="{o}"{" aria-current=" + chr(34) + "true" + chr(34) if o == code else ""}>{name}</a></li>' for o, url, name in twins),
         "github": esc(cfg["github"]),
         "youtube": esc(cfg["youtube"]),
         "email": esc(cfg["email"]),
