@@ -23,6 +23,9 @@
   .brand span { font-size: 36px; font-weight: 600; letter-spacing: -0.035em; line-height: 1; }
   h1 { position: absolute; left: 60px; top: 196px; font-size: 74px; font-weight: 600; line-height: 1.02; letter-spacing: -0.05em; white-space: pre; }
   html:lang(ko) h1 { top: 176px; font-size: 70px; line-height: 1.18; letter-spacing: -0.045em; }
+  html:is(:lang(ja), :lang(zh)) h1 { top: 196px; font-size: 66px; line-height: 1.24; letter-spacing: 0; font-feature-settings: "palt"; }
+  html:lang(ja) body { font-family: "Geist", "Hiragino Sans", sans-serif; }
+  html:lang(zh) body { font-family: "Geist", "PingFang SC", sans-serif; }
   p { position: absolute; left: 64px; bottom: 62px; white-space: pre; color: #4a4a4f; font-size: 25px; line-height: 1.4; }
   .screen { position: absolute; left: 604px; top: 70px; width: 800px; border-radius: 16px; box-shadow: 0 0 0 1px rgb(0 0 0 / 14%), 0 30px 70px -20px rgb(20 20 30 / 45%); }
 </style>
@@ -39,6 +42,8 @@
   const T = {
     en: { h1: "Give your agent\na video editor.", p: "An open-source harness\nfor short-form video" },
     ko: { h1: "에이전트에게\n영상 편집을\n맡기세요.", p: "숏폼 영상을 만드는 오픈소스 하네스" },
+    ja: { h1: "動画編集は、\nエージェントに。", p: "ショート動画を作る\nオープンソースのハーネス" },
+    "zh-Hans": { h1: "剪视频，\n交给你的\n智能体。", p: "做短视频的开源 harness" },
   };
   const lang = new URLSearchParams(location.search).get("lang");
   document.documentElement.lang = lang;

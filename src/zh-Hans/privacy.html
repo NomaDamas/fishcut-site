@@ -1,0 +1,220 @@
+<h1>隐私政策</h1>
+<p class="lede">本政策说明 fishcut 存储哪些信息、存储在哪里，以及用来做什么。fishcut 是在您的电脑上运行的软件，运营者不存储您的视频、令牌或指标。</p>
+<p class="meta">生效日期 <time datetime="2026-10-27">2026-10-27</time> / 最后更新 <time datetime="2026-12-16">2026-12-16</time></p>
+
+<aside class="note">
+	<p>以下内容说明 fishcut 的连接和发布功能。可用功能取决于安装的版本、平台的应用审核和账号权限。自动删除只在程序运行时执行。存储位置和保留期限见第 7 节和第 8 节。</p>
+	<p>本中文版仅供参考。如与韩文版内容不一致，以韩文版为准。</p>
+</aside>
+
+<nav class="toc" aria-label="本页目录">
+	<ol>
+		<li><a href="#scope">本政策的适用范围</a></li>
+		<li><a href="#youtube">使用 YouTube API Services</a></li>
+		<li><a href="#meta-tiktok">使用 Instagram、Facebook 和 TikTok API</a></li>
+		<li><a href="#collect">fishcut 访问和存储的信息</a></li>
+		<li><a href="#use">信息的用途</a></li>
+		<li><a href="#share">共享与传输</a></li>
+		<li><a href="#security">存储位置与保护</a></li>
+		<li><a href="#retention">保留期限</a></li>
+		<li><a href="#delete">删除与取消授权</a></li>
+		<li><a href="#device">设备存储与 Cookie</a></li>
+		<li><a href="#ads">广告与第三方内容</a></li>
+		<li><a href="#limited-use">Google 用户数据的有限使用</a></li>
+		<li><a href="#children">儿童</a></li>
+		<li><a href="#changes">政策变更</a></li>
+		<li><a href="#contact">联系方式</a></li>
+	</ol>
+</nav>
+
+<h2 id="scope">1. 本政策的适用范围</h2>
+<p>本政策适用于采用 Apache-2.0 许可的开源 macOS 桌面视频编辑器 fishcut（桌面应用和命令行工具）和本网站。fishcut 的运营者是个体经营者 에이든 (Aiden)，代表人为 안승원 (Seungwon Ahn)。经营者信息见<a href="https://www.aidenahn.com/business" target="_blank" rel="noopener">运营者页面</a>。</p>
+<ul>
+	<li>视频、项目和指标存储在这台电脑上。如果您选择运营者提供的 Instagram 或 TikTok 连接，第 3 节所述的认证中继服务器会处理登录信息和令牌。</li>
+	<li>通过运营者注册的 Google Cloud 项目连接时，Google 的授权页面会显示应用名称 fishcut，并适用本政策。</li>
+	<li>Instagram 和 TikTok 连接使用运营者注册的 Meta 应用和 TikTok 应用，或您自行注册并添加到 fishcut 的应用。这些服务的授权页面会显示应用名称，并适用本政策。</li>
+	<li>使用您自己创建的 OAuth 客户端连接时，相应的 Google Cloud 项目由您管理。此时，fishcut 软件处理信息的方式也与本政策所述相同。</li>
+</ul>
+
+<h2 id="youtube">2. 使用 YouTube API Services</h2>
+<p>fishcut 通过 YouTube API Services 确认频道和视频信息，发布和管理视频，并读取指标。搜索公开视频使用单独的 API 密钥。YouTube 功能适用 <a href="https://www.google.com/policies/privacy" target="_blank" rel="noopener">Google 隐私权政策</a>。有关 YouTube 服务条款的说明，见 fishcut 的<a href="{{home}}terms/">服务条款</a>。</p>
+
+<h2 id="meta-tiktok">3. 使用 Instagram、Facebook 和 TikTok API</h2>
+<p>Instagram 和 TikTok 连接是可选的。发布到已连接账号、分析已连接账号和查找公开视频，各有不同的访问条件。各项功能适用相应平台的开发者条款，以及 <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Meta 隐私政策</a>或 <a href="https://www.tiktok.com/legal/page/row/privacy-policy/en" target="_blank" rel="noopener">TikTok 隐私政策</a>。</p>
+
+<h3 id="tiktok-data">TikTok</h3>
+<p>您可以分别选择是否连接账号以发布视频、是否添加视频分析、是否查找公开视频。</p>
+<ul>
+	<li>TikTok Content Posting API 默认将草稿发送到收件箱（<code>video.upload</code>）。您在 TikTok 应用中设置文案和公开范围，然后发布。直接发布（<code>video.publish</code>）要求应用和账号拥有所需权限。fishcut 会查询目标账号的视频时长限制和公开范围，以及是否允许评论、合拍（Duet）和拼接（Stitch）。发布前，您需要检查视频、公开范围和商业内容披露，并同意音乐使用条件和适用的品牌内容政策。</li>
+	<li>fishcut 通过 Display API 读取已连接账号的粉丝数、关注数、总点赞数和视频数，以及每个公开视频的播放量、点赞数、评论数和分享数，并显示在“指标”页面。</li>
+	<li>通过 TikTok API for Business 的 Accounts API 添加视频分析，需要账号所有者的授权和单独的访问令牌。在支持连接的版本中，fishcut 用所选发布频道的用户名或视频 ID 核对账号。手动设置时，由您指定频道 ID 和 Business 账号 ID。无论哪种方式，只有两边的列表中有相同的视频 ID 时，fishcut 才会合并平均观看时长、完播率、覆盖人数、收藏、流量来源和观众构成等数据。</li>
+</ul>
+<p>fishcut 向 TikTok 请求以下权限：</p>
+<ul>
+	<li><code>user.info.basic</code>：用于确认账号名称和 ID。</li>
+	<li><code>user.info.profile</code>：用于读取个人简介、认证标识和主页链接（如果 TikTok 提供），并显示在频道设置中。</li>
+	<li><code>user.info.stats</code>：用于在“指标”页面显示粉丝数、关注数、总点赞数和视频数。</li>
+	<li><code>video.list</code>：用于读取账号的视频列表和每个视频的数值，并显示在“指标”页面。</li>
+	<li><code>video.upload</code>：用于将草稿发送到您的收件箱。</li>
+	<li><code>video.publish</code>：只有您在连接时另行开启了直接发布，才会请求。</li>
+</ul>
+<p>fishcut 不读取 TikTok 消息。导入公开链接时，如果您选择查询，fishcut 会通过 oEmbed 查询标题和作者，无需登录。搜索热门视频使用另行获批的 Discovery API，需要广告主 ID 和广告主授权的专用令牌。fishcut 在所选国家/地区和时间段的热门话题标签中查找公开视频的链接，并记录链接、来源和查询时间。这类搜索不会获取视频文件，也不会获取各个视频的指标。</p>
+
+<h3 id="instagram-data">Instagram 和 Facebook</h3>
+<ul>
+	<li>fishcut 将 Reels 发布到通过 Facebook Login for Business 连接的 Instagram 专业账户。试播 Reels（Trial Reels）会先向非粉丝显示。之后根据您的选择，由您在 Instagram 中向所有人公开，或根据表现自动公开。您指定的封面网址或视频时间点、合作者、音频和音量也会发送给 Meta。</li>
+	<li>是否连接 Google Drive 由您另行选择。连接后，无论视频长短，fishcut 都会为每个要发送到 Instagram 的视频在 Drive 中上传一份副本，共享给任何知道链接的人查看，然后将该网址发送给 Meta。如果没有连接，fishcut 会从这台电脑将文件直接发送给 Meta。</li>
+	<li>fishcut 读取已连接账号的帖子、点赞数、评论数、粉丝数、播放量、覆盖人数、观看时长和账号成效分析（Insights）。如果您允许管理评论，就可以读取评论内容和 ID，并回复、隐藏、重新显示或删除所选的评论。</li>
+	<li><code>instagram_basic</code>、<code>instagram_content_publish</code>、<code>pages_read_engagement</code> 和 <code>pages_show_list</code> 用于查找公共主页和 Instagram 账号，并发布 Reels。<code>instagram_manage_insights</code> 用于读取成效分析，<code>instagram_manage_comments</code> 用于读取和管理评论。</li>
+	<li>您添加公开专业账户并点击“새로 고침”（刷新）后，fishcut 通过 Business Discovery 读取 Reels 的链接、文案首行、发布日期和公开数值。搜索话题标签需要获得 Meta 的公开内容访问批准。如果热门帖子的第一页没有符合条件的 Reels，fishcut 会查询同一话题标签最近 24 小时帖子的第一页。fishcut 将 Reels 的链接、文案首行、发布日期，以及可获得的点赞数和评论数保存为参考候选项。</li>
+	<li>只有您在连接时选择了搜索音频或话题标签，fishcut 才会将 Facebook 用户令牌与公共主页令牌一起保存在钥匙串中。搜索音频时，fishcut 会向 Meta 发送搜索词和音频类型。如果搜索词留空，则请求热门音频。fishcut 不读取您的 Facebook 和 Instagram 消息或好友列表。</li>
+</ul>
+
+<h3 id="relay">存储的信息与认证中继服务器</h3>
+<table>
+	<thead>
+		<tr><th scope="col">信息</th><th scope="col">来源</th><th scope="col">存储位置</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>TikTok 访问令牌和刷新令牌、账号 ID 和名称，以及个人简介、认证标识和主页链接（如果 TikTok 提供）</td><td>TikTok 登录和用户信息 API</td><td>令牌在 macOS 钥匙串中，账号信息在这台电脑的状态文件夹中</td></tr>
+		<tr><td>TikTok 账号指标（粉丝数、关注数、总点赞数、视频数）和视频指标（标题、说明、发布时间、播放量、点赞、评论、分享、成效分析）</td><td>TikTok API。Business API 仅在账号所有者授权后使用</td><td>这台电脑的状态文件夹</td></tr>
+		<tr><td>Facebook 公共主页的 ID 和名称，以及关联的 Instagram 账号的 ID 和用户名</td><td>您用 Facebook 登录后，由 Meta Graph API 提供</td><td>这台电脑的状态文件夹</td></tr>
+		<tr><td>Facebook 公共主页令牌，以及用户令牌（仅在您选择时）</td><td>Meta 登录</td><td>macOS 钥匙串</td></tr>
+		<tr><td>TikTok Business 分析令牌和 Discovery 广告主令牌，以及各自的 ID</td><td>由账号所有者或广告主另行授权</td><td>在应用中连接时，保存在 macOS 钥匙串中。手动添加时，令牌在钥匙串或您的环境变量中，ID 在您的环境变量中。</td></tr>
+		<tr><td>Instagram 帖子列表、指标，以及评论正文（仅在您选择时）</td><td>Meta Graph API</td><td>这台电脑的状态文件夹</td></tr>
+		<tr><td>Meta 应用和 TikTok 应用的凭据（使用您自己的应用客户端时）</td><td>由您添加，或来自您设置的环境变量</td><td>应用密钥在 macOS 钥匙串中，其他值在状态文件夹或您的环境变量中</td></tr>
+		<tr><td>上传设置（文案和您输入的其他项目）和上传结果（状态和帖子网址）</td><td>由您输入，以及 Meta 和 TikTok 的响应</td><td>这台电脑的状态文件夹</td></tr>
+	</tbody>
+</table>
+<ul>
+	<li>fishcut 运行期间，每 6 小时读取一次已连接账号的指标。您在“指标”页面点击同步按钮时，fishcut 会立即读取。您断开 TikTok 或 Instagram 连接后，fishcut 会停止读取。</li>
+	<li>视频传输（包括经由 Google Drive 的传输）、帖子管理和指标读取，都在这台电脑与相应服务之间通过 HTTPS 完成。视频和指标不经过认证中继服务器。</li>
+	<li>使用内置的 Instagram 和 TikTok 应用连接时，运营者的认证中继服务器（<code>auth.fishcut.aidenahn.com</code>）会将您转到授权页面，并将登录代码换成令牌。对于 Instagram，中继服务器会加密结果，只有发起该次登录的电脑才能打开。对于 TikTok，中继服务器将刷新令牌与账号和设备绑定，加密后返回，并负责刷新和取消授权。使用您自行注册的应用连接时，不经过中继服务器。</li>
+	<li>在支持 TikTok Business 连接的版本中，您需要分别授权账号分析和广告主搜索。中继服务器交换授权代码，并加密结果，只有发起连接的设备才能打开。搜索时，使用您从已授权的广告主列表中亲自选择的 ID。fishcut 不会创建广告，也不会更改预算。</li>
+	<li>中继程序不存储登录代码、令牌、原始账号 ID、IP 地址或请求正文。为防止滥用，中继程序会按地址和账号限制请求。请求路径、服务和结果代码，以及假名化的账号 ID 和设备 ID（如果能获得），会在 Cloudflare Workers Analytics Engine 中保留三个月。有关基础设施提供商的处理方式，见 <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare 隐私政策</a>。</li>
+	<li>运营者不会出售已连接账号的指标，不会跨用户合并这些指标，也不会将其用于广告、用户画像、信用评估或 AI 模型训练。搜索公开视频是您另行发起的操作。</li>
+	<li>如果您让 AI 智能体读取指标，该智能体提供商的服务可能会收到所读取的内容。使用哪个智能体、是否让它读取指标，由您决定（见第 6 节）。fishcut 不会将令牌交给智能体。</li>
+	<li>您可以直接在 TikTok 上取消授权。请在 <a href="https://www.tiktok.com/setting" target="_blank" rel="noopener">TikTok 设置</a>中移除 fishcut，或在 TikTok 应用中依次打开“设置”“安全”“管理应用权限”，然后移除。删除和取消授权见第 9 节。</li>
+</ul>
+<p>保留期限见第 8 节，删除与取消授权见第 9 节。</p>
+
+<h2 id="collect">4. fishcut 访问和存储的信息</h2>
+<p>YouTube 和 Google Drive 分别连接。搜索公开视频使用单独的 API 密钥。Instagram 和 TikTok 的信息见第 3 节。</p>
+<table>
+	<thead>
+		<tr><th scope="col">信息</th><th scope="col">来源</th><th scope="col">存储位置</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>YouTube 和 Drive 刷新令牌</td><td>连接时由 Google 签发</td><td>macOS 钥匙串</td></tr>
+		<tr><td>已连接的 YouTube 频道的 ID 和名称</td><td>YouTube Data API（<code>youtube.readonly</code>）</td><td>这台电脑的 fishcut 状态文件夹</td></tr>
+		<tr><td>已上传视频的 ID、公开状态、定时发布时间和上传进度</td><td>YouTube Data API（<code>youtube.upload</code>、<code>youtube.readonly</code>）</td><td>同一文件夹</td></tr>
+		<tr><td>标题、说明、标签、类别、公开时间、缩略图、字幕、评论内容和评论者的显示名称</td><td>您和 YouTube API。修改视频、添加字幕、发表和管理评论时，使用可选权限 <code>youtube.force-ssl</code></td><td>在这台电脑上处理，您批准的更改会发送到 YouTube</td></tr>
+		<tr><td>各视频的收入报告</td><td>仅在您选择时使用 <code>yt-analytics-monetary.readonly</code></td><td>状态文件夹</td></tr>
+		<tr><td>Drive 账号的名称和电子邮件地址、文件 ID 和共享链接</td><td>仅在您选择时使用 Drive API（<code>drive.file</code>）</td><td>账号信息和文件 ID 在这台电脑上，视频副本在您的 Drive 中</td></tr>
+		<tr><td>YouTube 频道和视频的指标、流量来源、观众构成、展示次数和缩略图点击率</td><td>YouTube Data API 以及分析和报告 API（<code>youtube.readonly</code>、<code>yt-analytics.readonly</code>）</td><td>状态文件夹</td></tr>
+		<tr><td>您自行注册的 Google 应用的客户端 ID 和密钥</td><td>您导入的设置</td><td>ID 在状态文件夹中，密钥在钥匙串中。也可以使用环境变量</td></tr>
+		<tr><td>公开视频候选的链接和来源、可获得的标题和指标、搜索记录和笔记</td><td>API、公开订阅源和您的输入</td><td>状态文件夹</td></tr>
+		<tr><td>您输入的发布文案、定时设置和文件哈希值</td><td>您的输入和发布处理</td><td>状态文件夹</td></tr>
+		<tr><td>项目文件（脚本、配音、图像、渲染结果）</td><td>由您和您连接的 AI 智能体制作</td><td>您选择的工作文件夹</td></tr>
+	</tbody>
+</table>
+<p>fishcut 不读取您的 Google 账号密码、观看记录、订阅列表或通讯录。fishcut 读取已连接的 YouTube 频道自身的指标，是为了显示在“指标”页面，并且只存储在这台电脑上。只有您在连接时另行选择了收入报告，fishcut 才会读取。</p>
+
+<h2 id="use">5. 信息的用途</h2>
+<ul>
+	<li>fishcut 在界面上显示上传目标频道和账号的名称，让您确认频道是否正确。</li>
+	<li>fishcut 按您选择的设置发布您批准的视频，或保存定时设置，以便稍后由这台电脑发送。</li>
+	<li>使用 YouTube 定时发布时，fishcut 会将私享视频和预定时间一起发送给 YouTube。仅凭记录中的预定时间，无法得知视频是否已实际公开。您可以要求查询公开状态，并在检查后更改或取消定时发布。</li>
+	<li>fishcut 读取您发布的视频和已连接账号的指标，显示在“指标”页面，让您了解自己视频的表现。</li>
+	<li>fishcut 按您的要求查找公开视频或音频，并在您检查后管理视频信息、缩略图、字幕和评论。连接 Drive 时，fishcut 会创建用于发送到 Instagram 的副本并共享链接。</li>
+	<li>您调用的 AI 智能体可以通过 CLI 读取频道名称和发布记录，协助您策划和发布内容（见第 6 节）。</li>
+</ul>
+<p>fishcut 不会将这些信息用于广告、用户画像或信用评估，也不会出售这些信息。</p>
+
+<h2 id="share">6. 共享与传输</h2>
+<ul>
+	<li>运营者的认证中继服务器处理第 3 节所述的连接请求。fishcut 会向各项服务和您选择的提供商发送所需的信息。</li>
+	<li>YouTube 频道确认、上传和指标读取请求，从您的电脑通过 HTTPS 直接发送给 Google，中间没有服务器。</li>
+	<li>Instagram 和 TikTok 的视频和指标不经过认证中继服务器。连接 Drive 时，用于发送到 Instagram 的副本及其共享设置在发送后仍会保留。</li>
+	<li>您通过 CLI 和技能调用的 AI 智能体，可以读取视频项目、频道设置、发布记录、定时设置和您要求的指标。如果您让智能体读取评论或发布内容，智能体提供商可能会收到相应内容。评论正文与指标分开请求。同时适用您所选智能体提供商的政策。</li>
+	<li>如果您选择付费配音提供商（Typecast、ElevenLabs 等）并批准，要配音的句子会使用您的 API 密钥发送给该提供商。这项传输适用该提供商的政策。传输的内容不包含 Google 用户数据。</li>
+</ul>
+
+<h2 id="security">7. 存储位置与保护</h2>
+<ul>
+	<li>请检查这台电脑上状态文件夹和工作文件夹的访问权限和备份设置。</li>
+	<li>连接令牌和您自行注册的应用密钥保存在 macOS 钥匙串中。您自行设置的环境变量和原始凭据文件，由您另行管理。</li>
+	<li>频道信息、发布记录、指标、您撰写的内容和项目文件，以文件形式存储在状态文件夹和工作文件夹中，fishcut 不另行加密。</li>
+	<li>与 Google、Meta 和 TikTok 的所有通信都通过 HTTPS 加密。</li>
+	<li>本地编辑器和守护进程默认只在这台电脑的地址（<code>127.0.0.1</code>）上接受连接，并且只有用启动时签发的令牌打开的窗口和浏览器才能使用。如果您自行开启远程访问，则以该设置为准。</li>
+</ul>
+
+<h2 id="retention">8. 保留期限</h2>
+<p>fishcut 将确认已连接频道、上传您批准的视频和显示“指标”页面所需的信息存储在这台电脑上。这台电脑上的自动清理只在 fishcut 运行时执行。</p>
+<table>
+	<thead>
+		<tr><th scope="col">信息</th><th scope="col">保留期限</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>已连接频道的名称、ID 和令牌</td><td>断开频道连接时，删除连接令牌和信息。</td></tr>
+		<tr><td>发布记录、帖子 ID 和网址、用于检查重复发送的哈希值、指标和频道分析数据</td><td>断开连接时，按账号 ID 另行保留：YouTube 为 7 天，Instagram 和 TikTok 为 30 天。在期限内重新连接同一账号，即可恢复。没有账号 ID 时，不会另行保留。</td></tr>
+		<tr><td>YouTube 视频列表、指标、留存率、展示次数和收入等分析数据</td><td>每项数据自最后一次读取起满 30 天后清理，另行保留期间也适用。这 30 天的期限不适用于发布记录本身和连接令牌。</td></tr>
+		<tr><td>Instagram 评论正文</td><td>同步的评论正文自读取起满 30 天后清理，断开连接时不予保留。</td></tr>
+		<tr><td>公开视频查找结果</td><td>候选中标记为 API 数据的字段，自读取起满 30 天后清理。所有 Instagram 连接都断开后，下次读取时会清除 Instagram API 字段。公开链接、笔记和其他来源的资料可能会保留。</td></tr>
+		<tr><td>单独的 API 密钥和设置、Drive 共享副本</td><td>断开频道连接后仍会保留。删除方法见第 9 节。</td></tr>
+		<tr><td>您撰写的文字、定时记录、项目和原始配置文件</td><td>不会因断开连接或清理指标而删除，由您另行管理。</td></tr>
+		<tr><td>认证中继服务器的假名化使用记录</td><td>在 Cloudflare Workers Analytics Engine 中保留三个月。</td></tr>
+	</tbody>
+</table>
+<p>超过期限的频道数据，会在本地程序启动时，以及读取发布状态或指标时清理。无法读取或删除的文件可能会残留。</p>
+<p><strong>运行条件：</strong>电脑关机或睡眠时无法清理，因此实际删除时间可能晚于上述期限。取消授权的请求需要网络连接。</p>
+
+<h2 id="delete">9. 删除与取消授权</h2>
+<ul>
+	<li>断开 YouTube 连接时，fishcut 会请求 Google 取消授权，并删除这台设备上的连接令牌。这台电脑上等待发送到该频道的定时任务也会取消。</li>
+	<li>即使无法确认 Google 或 TikTok 对取消授权请求的响应，fishcut 也会删除本地令牌。此时，请在该服务的设置中自行确认并取消授权。</li>
+	<li>断开连接后另行保留的期限见第 8 节。您撰写的文字和视频文件在断开连接后仍会保留。</li>
+	<li>您可以在 <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener">Google 账号权限管理</a>中自行取消授权。断开 Drive 连接只会清除这台设备上的连接信息。如需停止共享链接或删除文件，请直接在 Google Drive 中操作。</li>
+	<li>自行删除状态文件夹属于本地删除，不会向 Google 发送取消授权的请求，也不会删除钥匙串中的令牌。如需同时取消 Google 的授权，请在上述权限管理页面中操作。</li>
+	<li>删除本地信息或取消应用授权，不会删除已上传到 YouTube 的视频。YouTube 上的视频和数据由 YouTube 管理。</li>
+	<li>断开 TikTok 发布连接时，fishcut 会请求取消授权，删除钥匙串中的连接令牌，并停止同步。您也可以在 <a href="https://www.tiktok.com/setting" target="_blank" rel="noopener">TikTok 设置</a>或 TikTok 应用的权限管理中取消授权。</li>
+	<li>断开 Instagram 连接时，fishcut 会删除保存的公共主页令牌，以及经您选择而保存的用户令牌，并停止同步。如需取消在 Meta 的授权，必须在 Facebook 的<a href="https://www.facebook.com/settings?tab=business_tools" target="_blank" rel="noopener">业务集成工具（Business Integrations）</a>中移除该应用。</li>
+	<li>如需删除 Facebook 和 Instagram 数据，请先断开账号连接，并在业务集成工具中移除该应用。本地保留的数据按第 8 节的期限清理。另外制作的副本请您自行删除。假名化使用记录见第 3 节，联系方式见第 15 节。</li>
+	<li>如果是在应用中连接的，请在“设置”的发布页面分别取消各项 TikTok Business 授权。断开 TikTok 发布频道之前，请先断开账号视频分析。如果选择只在设备上删除，TikTok 上的授权仍然有效，请在 TikTok 上另行取消授权。</li>
+	<li>如果有手动添加的密钥，请在“设置”的 API 密钥中分别移除 TikTok Business 和 TikTok Discovery。在 CLI 中，请使用 <code>fishcut keys remove TIKTOK_BUSINESS_API_KEY</code> 和 <code>fishcut keys remove TIKTOK_DISCOVERY_API_KEY</code>。如果使用了环境变量，还请删除其中的令牌、频道 ID、Business 账号 ID 和广告主 ID，然后重新启动程序。服务方的授权，请在签发方处取消。</li>
+	<li>删除这台电脑上的信息，不会删除已发布到 Instagram 的 Reels，也不会删除 TikTok 上的草稿和帖子。这些数据由各服务管理。</li>
+	<li>自动处理适用第 8 节的运行条件。对于操作系统的备份和快照，以及您另行复制的状态文件夹，fishcut 不保证安全删除。</li>
+</ul>
+
+<h2 id="device">10. 设备存储与 Cookie</h2>
+<p>连接 TikTok Business 时，认证中继服务器使用安全 Cookie 识别发起请求的浏览器，最长使用五分钟。处理完授权响应后，中继服务器会清除该 Cookie。</p>
+<ul>
+	<li>发布记录和频道信息存储在状态文件夹中，项目存储在工作文件夹中。</li>
+	<li>本地编辑器会设置会话 Cookie，只允许用启动令牌打开的浏览器使用编辑器。显示设置等便利信息可能会保存在浏览器存储中。该 Cookie 和存储只用于这台电脑上的编辑器地址。</li>
+	<li>本网站不使用 Cookie 或分析工具。本网站从外部字体服务（jsDelivr、Google Fonts）加载字体，并通过托管提供商提供访问，因此这些提供商可能会保留访问日志（IP 地址、浏览器信息）。</li>
+	<li>在首页的示例短视频中，点击 YouTube 视频的播放按钮后，该卡片会加载 YouTube 播放器（<code>youtube-nocookie.com</code>）。点击之前，不会向 YouTube 发送任何请求。播放器打开后，YouTube 可能会使用 Cookie 或浏览器存储，这些信息适用 <a href="https://www.google.com/policies/privacy" target="_blank" rel="noopener">Google 隐私权政策</a>。</li>
+</ul>
+
+<h2 id="ads">11. 广告与第三方内容</h2>
+<p>fishcut 和本网站不展示广告，也不允许第三方在其中投放内容或广告。本网站的 YouTube 播放器只在访问者点击播放的示例短视频中打开，播放器中显示的内容由 YouTube 决定。</p>
+
+<h2 id="limited-use">12. Google 用户数据的有限使用</h2>
+<p>fishcut 使用从 Google API 收到的信息，以及将这些信息传输到其他应用时，均遵守 <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API 服务用户数据政策</a>，包括其中的有限使用要求。</p>
+<p lang="en">fishcut's use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.</p>
+<ul>
+	<li>fishcut 只将 Google 用户数据用于上文第 5 节的功能。</li>
+	<li>运营者不接收 Google 用户数据，因此不会读取这些数据。</li>
+	<li>fishcut 不会将 Google 用户数据用于训练 AI 或机器学习模型，不会出售这些数据，也不会将其用于广告。</li>
+</ul>
+
+<h2 id="children">13. 儿童</h2>
+<p>fishcut 不面向儿童，也不会故意收集儿童的个人信息。发布到 YouTube 时，请确认视频是否面向儿童。</p>
+
+<h2 id="changes">14. 政策变更</h2>
+<p>本政策变更时，我们会修改本页的更新日期。请在 Google 的授权页面确认应用和请求的权限。</p>
+<p>连接账号、授予可选权限和批准发布某个内容，是各自独立的步骤。</p>
+<p>连接和取消授权的方法见第 3 节和第 9 节。</p>
+<p>更新本网站不会扩大已有连接的权限。额外权限在重新连接时选择，并由您在相应服务中亲自授权。</p>
+
+<h2 id="contact">15. 联系方式</h2>
+<p>有关个人信息处理的问题或投诉，请发送至 <a href="mailto:hello@aidenahn.com">hello@aidenahn.com</a>。运营者：个体经营者 에이든 (Aiden)，代表人 안승원 (Seungwon Ahn)。经营者信息见<a href="https://www.aidenahn.com/business" target="_blank" rel="noopener">运营者页面</a>。</p>

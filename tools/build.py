@@ -37,6 +37,12 @@ DOCS = ("data", "privacy", "terms", "how-it-works")
 PAGES = ("home", *DOCS)
 
 
+# Draws the Korean letters. Japanese and Chinese pages use the fonts of the system and do not wait for it.
+PRETENDARD = """  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+"""
+
+
 def read(rel: str) -> str:
     return (SRC / rel).read_text(encoding="utf-8")
 
@@ -64,7 +70,7 @@ def fill(template: str, values: dict[str, str]) -> str:
 
 
 def assemble(cfg: dict, code: str, main: str, values: dict[str, str], live: list[str], where: str) -> str:
-    shell = read("shell.html")
+    shell = read("shell.html").replace("{{pretendard}}\n", PRETENDARD if code in ("ko", "en") else "")
     lang = cfg["langs"][code]
     # the same page in every language, for the menu in the header and the links in the footer
     twins = [(o, values["root"] + url_of(cfg["langs"][o], values["page"] if values["page"] in PAGES else "home"), esc(cfg["langs"][o]["name"])) for o in live]

@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>fishcut | 剪视频，交给你的智能体</title>
+  <meta name="description" content="做短视频的开源 harness。Claude Code、Codex 等 AI 编程智能体用命令行剪，人在时间线上改，两边共用一份撤销记录。能打开 CapCut 国际版的草稿，成片发布到 YouTube、Instagram 和 TikTok，再到“指标”页面看表现。">
+  <link rel="canonical" href="https://fishcut.nomadamas.org/zh/">
+  <link rel="alternate" hreflang="ko" href="https://fishcut.nomadamas.org/">
+  <link rel="alternate" hreflang="en" href="https://fishcut.nomadamas.org/en/">
+  <link rel="alternate" hreflang="ja" href="https://fishcut.nomadamas.org/ja/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://fishcut.nomadamas.org/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://fishcut.nomadamas.org/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="fishcut">
+  <meta property="og:title" content="fishcut | 剪视频，交给你的智能体">
+  <meta property="og:description" content="做短视频的开源 harness。Claude Code、Codex 等 AI 编程智能体用命令行剪，人在时间线上改，两边共用一份撤销记录。能打开 CapCut 国际版的草稿，成片发布到 YouTube、Instagram 和 TikTok，再到“指标”页面看表现。">
+  <meta property="og:url" content="https://fishcut.nomadamas.org/zh/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://fishcut.nomadamas.org/assets/og-image-zh.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="fishcut 标志、“剪视频，交给你的智能体”字样和 fishcut 编辑器界面">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="fishcut | 剪视频，交给你的智能体">
+  <meta name="twitter:description" content="做短视频的开源 harness。Claude Code、Codex 等 AI 编程智能体用命令行剪，人在时间线上改，两边共用一份撤销记录。能打开 CapCut 国际版的草稿，成片发布到 YouTube、Instagram 和 TikTok，再到“指标”页面看表现。">
+  <meta name="twitter:image" content="https://fishcut.nomadamas.org/assets/og-image-zh.png">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../assets/favicon-32.png?v=d9fb7a75" type="image/png" sizes="32x32">
+  <link rel="icon" href="../assets/favicon-192.png?v=0a2c7142" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=53c873e0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../assets/style.css?v=da02966b">
+  <script src="../assets/main.js?v=7f4a108f" defer></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top" aria-label="fishcut 首页">
+        <img class="mark" src="../assets/fishcut-logo.svg?v=c021e1de" width="28" height="28" alt="" decoding="async">
+        <span>fishcut</span>
+      </a>
+      <nav class="site-nav" aria-label="主菜单">
+        <ul class="nav-pages">
+          <li><a href="#how">工作方式</a></li>
+          <li><a href="#examples">作品</a></li>
+        </ul>
+        <details class="nav-lang" data-lang>
+          <summary>
+            <span class="sr-only">语言</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M2.75 10h14.5M10 2.75c4 4.4 4 10.1 0 14.5M10 2.75c-4 4.4-4 10.1 0 14.5"/></svg>
+            简体中文
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
+          </summary>
+          <ul>
+            <li><a href="../" hreflang="ko" lang="ko">한국어</a></li>
+            <li><a href="../en/" hreflang="en" lang="en">English</a></li>
+            <li><a href="../ja/" hreflang="ja" lang="ja">日本語</a></li>
+            <li><a href="../zh/" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">简体中文</a></li>
+          </ul>
+        </details>
+        <a class="nav-gh" href="https://github.com/NomaDamas/fishcut" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- One recorded session, with its scenes as clips under it. Scrolling on goes into the preview: the photo on it
+         fills the screen and carries one sentence (main.js). -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-top">
+        <h1 id="hero-title">剪视频，<br>交给你的智能体。</h1>
+        <div class="hero-side">
+          <p class="hero-body">fishcut 是做短视频的开源 harness。智能体用命令行剪，你在时间线上改，两边共用一份撤销记录。</p>
+          <div class="hero-links">
+            <a class="btn btn-primary" href="https://github.com/NomaDamas/fishcut" target="_blank" rel="noopener">在 GitHub 上查看</a>
+            <a class="btn btn-ghost" href="#examples">看看作品</a>
+          </div>
+          <p class="fine">适用于搭载 Apple 芯片的 Mac。Apache-2.0 许可。</p>
+        </div>
+      </div>
+      <div class="dive" data-dive>
+        <figure class="wrap film" data-film>
+          <!-- data-preview: where the poster shows the photo (left, top, width, height as shares of the poster) -->
+          <div class="film-screen" data-preview="0.4731 0.141 0.26 0.74">
+            <img src="../assets/film/agent-cut-poster.webp?v=5c84b9da" width="1600" height="1000" fetchpriority="high" alt="fishcut 编辑器。右侧的对话里，有人让智能体加上字幕和照片。左下方的时间线上有十条字幕、六张照片和旁白。中间的竖屏预览里是木星和一条字幕。">
+            <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/film/agent-cut.mp4?v=5e8b26d1" type="video/mp4"></video>
+            <button class="film-play" type="button" data-film-play hidden aria-label="播放录屏">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M4.5 2.8v10.4L13 8z"/><rect class="i-pause" x="3.5" y="3" width="3" height="10" rx="1"/><rect class="i-pause" x="9.5" y="3" width="3" height="10" rx="1"/></svg>
+              <span>播放</span>
+            </button>
+          </div>
+          <ol class="scenes" data-scenes>
+            <li data-t="0" style="--d: 2.4"><span class="scene-t">0:00</span> <span class="scene-name">说出剪辑要求</span></li>
+            <li data-t="2.4" style="--d: 3.2"><span class="scene-t">0:02</span> <span class="scene-name">智能体动手剪</span></li>
+            <li data-t="5.6" style="--d: 2.4"><span class="scene-t">0:05</span> <span class="scene-name">你动手改</span></li>
+            <li data-t="8" style="--d: 3.7"><span class="scene-t">0:08</span> <span class="scene-name">谁改的都能撤销</span></li>
+            <li data-t="11.7" style="--d: 4.4"><span class="scene-t">0:11</span> <span class="scene-name">说到哪个词，画面就切到哪</span></li>
+          </ol>
+          <figcaption>真实操作，一次录完。智能体干活的 22 秒用了快进，编辑器界面是韩文。照片：NASA/JPL-Caltech。<a href="../assets/film/agent-cut.mp4?v=5e8b26d1" target="_blank" rel="noopener">打开录屏</a></figcaption>
+        </figure>
+        <div class="dive-view">
+          <img class="dive-photo" src="../assets/film/jupiter.webp?v=a8c87427" width="1080" height="1920" alt="">
+          <p class="wrap dive-text">刚才那段，智能体 22 秒剪完。<br>最后的细节，还得人来改。<br>所以，你和它改的是同一个项目。</p>
+        </div>
+      </div>
+      <div class="wrap agent-strip">
+        <p>可搭配的智能体</p>
+        <ul>
+          <li><img src="../assets/agents/claude.svg?v=ed1304e4" width="18" height="18" alt="">Claude Code</li>
+          <li><img src="../assets/agents/openai.svg?v=5af1c3da" width="18" height="18" alt="">Codex</li>
+          <li><img src="../assets/agents/cursor.svg?v=82d9792e" width="18" height="18" alt="">Cursor</li>
+          <li><img src="../assets/agents/gemini.svg?v=a4ba2fa5" width="18" height="18" alt="">Gemini</li>
+          <li><img src="../assets/agents/pi.svg?v=438a0e58" width="18" height="18" alt="">Pi</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- The project of the recording in four states. The visitor steps through its undo history. -->
+    <section class="section" id="history" aria-labelledby="history-title">
+      <div class="pin-stage">
+        <div class="wrap lab" data-lab>
+          <div class="lab-side">
+            <h2 id="history-title">你和智能体，<br>共用一份记录</h2>
+            <p class="section-desc">智能体的改动，也是编辑器里的普通命令。点开就能接着改，按同一个快捷键就能撤销。</p>
+            <p class="lab-try" data-lab-ui hidden>用录屏里的那个项目，自己试试。</p>
+            <ol class="history" data-lab-list>
+              <li data-state="3"><span class="who">你</span> <span class="what">移动了一条字幕</span></li>
+              <li data-state="2"><span class="who">智能体</span> <span class="what">放上了六张照片</span></li>
+              <li data-state="1"><span class="who">智能体</span> <span class="what">加上了字幕</span></li>
+              <li data-state="0"><span class="who">开始</span> <span class="what">只有旁白</span></li>
+            </ol>
+            <div class="lab-ctrl" data-lab-ui hidden>
+              <button class="btn btn-primary" type="button" data-lab-undo>撤销 <kbd>⌘Z</kbd></button>
+              <button class="btn btn-ghost" type="button" data-lab-redo>重做 <kbd>Shift ⌘Z</kbd></button>
+            </div>
+            <p class="sr-only" aria-live="polite" data-lab-status></p>
+          </div>
+          <div class="lab-screen" data-lab-screen>
+            <img src="../assets/film/history-0.webp?v=e00a6ea0" width="1800" height="1332" loading="lazy" alt="时间线上只有旁白，预览是黑屏。">
+            <img src="../assets/film/history-1.webp?v=8bf67e14" width="1800" height="1332" loading="lazy" alt="时间线上有了十条字幕。预览的黑色画面上显示其中一条。">
+            <img src="../assets/film/history-2.webp?v=67daed7f" width="1800" height="1332" loading="lazy" alt="六张照片铺满了主轨道。预览里是木星，字幕靠近画面底部。">
+            <img src="../assets/film/history-3.webp?v=09b69c85" width="1800" height="1332" loading="lazy" alt="字幕移到了木星照片的中间。">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two tracks: what the agent does, and where it waits for a person -->
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="pin-stage">
+        <div class="wrap how">
+          <div class="section-head">
+            <h2 id="how-title">智能体干活，<br>你拿主意</h2>
+            <p class="section-desc">从一个选题到一条发出去的短视频，要走这几步。轮到你做决定时，<span class="nowrap">智能体</span>会停下来等。</p>
+          </div>
+          <ol class="lanes">
+            <li class="lane-step">
+              <h3>核心信息</h3>
+              <p class="lane-agent"><span class="lane-who">智能体</span> 调研选题，提出一条核心信息。</p>
+              <p class="lane-you"><span class="lane-who">你</span> 选定核心信息。</p>
+            </li>
+            <li class="lane-step">
+              <h3>脚本</h3>
+              <p class="lane-agent"><span class="lane-who">智能体</span> 用查到的资料写脚本。</p>
+              <p class="lane-you"><span class="lane-who">你</span> 批准脚本。批准之后才开始配音。</p>
+            </li>
+            <li class="lane-step">
+              <h3>配音</h3>
+              <p class="lane-agent"><span class="lane-who">智能体</span> 生成旁白，给每个词标上时间。</p>
+              <p class="lane-you"><span class="lane-who">你</span> 如果选了付费配音，先批准费用。</p>
+            </li>
+            <li class="lane-step">
+              <h3>剪辑</h3>
+              <p class="lane-agent"><span class="lane-who">智能体</span> 放好画面、字幕和声音。</p>
+              <p class="lane-you"><span class="lane-who">你</span> 哪里不满意，就在画布或时间线上改。</p>
+            </li>
+            <li class="lane-step">
+              <h3>导出</h3>
+              <p class="lane-agent"><span class="lane-who">智能体</span> 渲染成片，检查画面和声音。</p>
+              <p class="lane-you"><span class="lane-who">你</span> 看一遍，然后批准。</p>
+            </li>
+            <li class="lane-step">
+              <h3>发布</h3>
+              <p class="lane-agent"><span class="lane-who">智能体</span> 起草标题和说明。</p>
+              <p class="lane-you"><span class="lane-who">你</span> 确认设置，按下上传按钮。</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- The command line, with real output -->
+    <section class="section cli" id="cli" aria-labelledby="cli-title">
+      <div class="wrap cli-grid">
+        <div class="cli-text">
+          <h2 id="cli-title">能跑命令，<br>就能剪视频</h2>
+          <p class="section-desc">编辑器、CLI 和内置智能体，都向你 Mac 上的同一个程序发送同样的 JSON 命令。智能体用 <code>fishcut commands</code> 查看命令列表。</p>
+          <ul class="cli-points">
+            <li>一批命令要么全部生效，要么都不生效，撤销也只需一步。</li>
+            <li>每条记录都写明是谁改的。</li>
+            <li>智能体提交改动时，要写明自己读到的是哪个版本。如果你之后又改过项目，它的改动会被拒绝。</li>
+            <li>所需的批准记录不齐，配音、导出和上传就不会开始。</li>
+          </ul>
+        </div>
+        <figure class="term">
+          <pre tabindex="0" aria-label="终端输出"><code><span class="t-cmd">fishcut undo --json</span>
+{ "ok": true,
+  "undone": [{ "actor": <span class="t-you">"human"</span>,
+    "commands": ["segment.set_transform"] }] }
+
+<span class="t-cmd">fishcut undo --json</span>
+{ "ok": true,
+  "undone": [{ "actor": <span class="t-agent">"ai"</span>,
+    "commands": ["segment.insert", <span class="t-dim">... 共 6 条</span>] }] }
+
+<span class="t-cmd">fishcut redo</span>
+<span class="t-cmd">fishcut redo</span>
+
+<span class="t-cmd">fishcut export --wait</span>
+blocked export
+  visual_check           <span class="t-dim">not started</span>
+  draft_approval         <span class="t-dim">not started</span></code></pre>
+          <figcaption>输出来自同一个项目，有删减。这份草稿还没人批准，所以导出停住了。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- The editor itself. The figure uses the word times and cuts of the recorded project. -->
+    <section class="section" id="product" aria-labelledby="product-title">
+      <div class="pin-stage">
+        <div class="wrap words">
+          <div class="section-head">
+            <h2 id="product-title">骨子里，是个真正的编辑器</h2>
+            <p class="section-desc">旁白的每个词都标了时间，画面可以正好在说到那个词时切换。下面这段，智能体接到的要求是：说到哪个词，就切到对应的照片。说到“hello”出现天线，说到“Voyager”出现火箭，说到“Jupiter”出现木星。</p>
+          </div>
+          <figure class="beat">
+            <div class="beat-scroll" tabindex="0" role="region" aria-label="成片里的三个镜头，下方是旁白的词和波形">
+              <div class="beat-track">
+                <div class="beat-clips">
+                  <img src="../assets/film/beat-model.webp?v=7122f93a" width="540" height="526" loading="lazy" alt="" style="width: 6.99%">
+                  <img src="../assets/film/beat-antenna.webp?v=52068723" width="1080" height="578" loading="lazy" alt="深空通信天线" style="width: 36.05%">
+                  <img src="../assets/film/beat-voyager.webp?v=6d1879b2" width="1080" height="520" loading="lazy" alt="发射旅行者 1 号的火箭" style="width: 40.76%">
+                  <img src="../assets/film/beat-jupiter.webp?v=890d39bc" width="530" height="686" loading="lazy" alt="木星" style="width: 16.19%">
+                </div>
+                <p class="beat-words" lang="en">
+                <span style="left: 3.85%">Say</span>
+                <b style="left: 6.99%">hello</b>
+                <span style="left: 12.09%">today,</span>
+                <span style="left: 21.48%">and</span>
+                <span style="left: 23.85%">it</span>
+                <span style="left: 25.41%">hears</span>
+                <span style="left: 29.73%">you</span>
+                <span style="left: 32.46%">tomorrow.</span>
+                <b style="left: 43.05%">Voyager</b>
+                <span style="left: 50.88%">1</span>
+                <span style="left: 53.63%">left</span>
+                <span style="left: 56.76%">in</span>
+                <span style="left: 59.51%">1977,</span>
+                <span style="left: 75.18%">and</span>
+                <span style="left: 77.54%">showed</span>
+                <span style="left: 81.86%">us</span>
+                <b style="left: 83.81%">Jupiter</b>
+                <span style="left: 90.86%">up</span>
+                <span style="left: 92.83%">close.</span>
+                </p>
+                <img class="beat-wave" src="../assets/film/beat-narration.svg?v=5fbf467a" width="1200" height="48" loading="lazy" alt="">
+                <i style="left: 6.99%"></i><i style="left: 43.05%"></i><i style="left: 83.81%"></i>
+              </div>
+            </div>
+            <figcaption>每条竖线是一个剪辑点。图中是成片里的五秒，按实际时间画出。</figcaption>
+          </figure>
+        </div>
+      </div>
+      <ul class="wrap facts">
+        <li>
+          <h3>能打开 CapCut 草稿</h3>
+          <p>fishcut 能打开 CapCut 国际版的明文草稿，目标是渲染出同样的画面。不认识的字段原样保留，不支持的资源会说明原因。加密的草稿不会打开。</p>
+        </li>
+        <li>
+          <h3>预览什么样，导出就什么样</h3>
+          <p>预览和导出由同一个合成器绘制。你批准的画面，就是发布出去的画面。</p>
+        </li>
+        <li>
+          <h3>不用账号也能配音</h3>
+          <p>本地配音免费，就在你的 Mac 上运行。付费配音和模型由你自己连接，每次付费调用都要等你批准。</p>
+        </li>
+        <li>
+          <h3>模板可以自己改</h3>
+          <p>画面框架决定布局，脚本风格决定文字。两者都是 JSON 文件，好用的模板复制一份就能改。</p>
+        </li>
+        <li>
+          <h3>拆解参考视频</h3>
+          <p>把喜欢的视频拆成剪辑点、文字稿、音乐和音效，笔记留在项目里。</p>
+        </li>
+        <li>
+          <h3>在你的电脑上运行</h3>
+          <p>项目和令牌都存储在这台电脑上。剪辑和渲染不需要任何外部服务。</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Real shorts made with fishcut -->
+    <section class="section examples" id="examples" aria-labelledby="examples-title" data-rail>
+      <div class="wrap rail-head">
+        <div class="section-head">
+          <h2 id="examples-title">用 fishcut 做的短视频</h2>
+          <p class="section-desc">这些短视频发布在 NomaDamas 的 YouTube 频道和 Instagram 上，大多是韩语。点一下播放，就能在这里看。</p>
+        </div>
+        <div class="rail-btns" data-rail-ui hidden>
+          <button class="icon-btn" type="button" data-rail-prev aria-label="上一组短视频"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button>
+          <button class="icon-btn" type="button" data-rail-next aria-label="下一组短视频"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button>
+        </div>
+      </div>
+      <ul class="rail" data-rail-track aria-label="十条短视频。横向滚动可以看到更多。">
+          <li class="short-card" id="short-rea" tabindex="-1" data-short data-src="../assets/shorts/rea-reverse-engineer-en-full.mp4?v=8b3489d9">
+            <div class="short-media">
+              <img src="../assets/shorts/rea-reverse-engineer-en.jpg?v=74e17e52" width="720" height="1280" loading="lazy" alt="封面：体素风格的房间里有两个机器人和一个 R 方块，字幕是“like Claude Code, Codex, or Cursor.”">
+              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/rea-reverse-engineer-en.mp4?v=a531bd58" type="video/mp4"></video>
+              <button class="short-play" type="button" data-short-play hidden><span class="short-dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg></span><span class="sr-only">播放：Reverse Engineer Anything</span></button>
+            </div>
+            <h3 class="short-title">Reverse Engineer Anything</h3>
+            <p class="short-meta"><a href="https://www.instagram.com/reel/Dex9_YAzDcJ/" target="_blank" rel="noopener">Instagram Reels<span class="sr-only">（在新窗口中打开）</span></a></p>
+          </li>
+          <li class="short-card" id="short-browser" tabindex="-1" data-short data-src="../assets/shorts/browser-journey-ko-full.mp4?v=8b11e46f">
+            <div class="short-media">
+              <img src="../assets/shorts/browser-journey-ko.jpg?v=a08e1c69" width="720" height="1280" loading="lazy" alt="封面：3D 显示器的地址栏里正在输入“https://naver.”，韩文字幕是这个问题的开头。">
+              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/browser-journey-ko.mp4?v=4418438c" type="video/mp4"></video>
+              <button class="short-play" type="button" data-short-play hidden><span class="short-dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg></span><span class="sr-only">播放：在浏览器里输入 naver.com，会发生什么？</span></button>
+            </div>
+            <h3 class="short-title">在浏览器里输入 naver.com，会发生什么？</h3>
+            <p class="short-meta"><a href="https://www.instagram.com/reel/Dew5I0KyPaI/" target="_blank" rel="noopener">Instagram Reels<span class="sr-only">（在新窗口中打开）</span></a></p>
+          </li>
+          <li class="short-card" data-short data-yt="ftKgIXApNGs">
+            <div class="short-media">
+              <img src="../assets/shorts/code-video-model.jpg?v=449ec2c4" width="720" height="1280" loading="lazy" alt="封面：代码窗口下方有一个黄色的 3D 机器人，配韩文字幕。">
+              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/code-video-model.mp4?v=7aaeb086" type="video/mp4"></video>
+              <button class="short-play" type="button" data-short-play hidden><span class="short-dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg></span><span class="sr-only">播放：现在，3D 视频也用代码做</span></button>
+            </div>
+            <h3 class="short-title">现在，3D 视频也用代码做</h3>
+            <p class="short-meta"><a href="https://www.youtube.com/shorts/ftKgIXApNGs" target="_blank" rel="noopener">YouTube Shorts<span class="sr-only">（在新窗口中打开）</span></a></p>
+          </li>
+          <li class="short-card" data-short data-yt="aVKhdvOWElU">
+            <div class="short-media">
+              <img src="../assets/shorts/image-blaster-3d.jpg?v=6dbd7797" width="720" height="1280" loading="lazy" alt="封面：标题是“用一张照片生成 3D 空间的开源项目”，下方是一张木屋内部的照片。">
+              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/image-blaster-3d.mp4?v=d7a25867" type="video/mp4"></video>
+              <button class="short-play" type="button" data-short-play hidden><span class="short-dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg></span><span class="sr-only">播放：一张照片，变成能走进去的 3D 空间</span></button>
+            </div>
+            <h3 class="short-title">一张照片，变成能走进去的 3D 空间</h3>
+            <p class="short-meta"><a href="https://www.youtube.com/shorts/aVKhdvOWElU" target="_blank" rel="noopener">YouTube Shorts<span class="sr-only">（在新窗口中打开）</span></a></p>
+          </li>
+          <li class="short-card" data-short data-yt="_6vvqPky7mo">
+            <div class="short-media">
+              <img src="../assets/shorts/faceless-paint-channel.jpg?v=2b282e33" width="720" height="1280" loading="lazy" alt="封面：标题是“照着做一个画图涂鸦 YouTube 频道”，下方是一个像用“画图”软件画的电灯开关。">
+              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/faceless-paint-channel.mp4?v=a930b1a5" type="video/mp4"></video>
+              <button class="short-play" type="button" data-short-play hidden><span class="short-dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg></span><span class="sr-only">播放：用“画图”涂鸦拿到 800 万播放，附 Claude Code 复刻方法</span></button>
+            </div>
+            <h3 class="short-title">用“画图”涂鸦拿到 800 万播放，附 Claude Code 复刻方法</h3>
+            <p class="short-meta"><a href="https://www.youtube.com/shorts/_6vvqPky7mo" target="_blank" rel="noopener">YouTube Shorts<span class="sr-only">（在新窗口中打开）</span></a></p>
+          </li>
+          <li class="short-card" data-short data-yt="dE1ti77TYxA">
+            <div class="short-media">
+              <img src="../assets/shorts/hackathon-judge.jpg?v=e8f740ca" width="720" height="1280" loading="lazy" alt="封面：韩文标题讲黑客松评委看重什么，下方三个人对着笔记本电脑屏幕里的机器人欢呼。">
+              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/hackathon-judge.mp4?v=2700aa16" type="video/mp4"></video>
+              <button class="short-play" type="button" data-short-play hidden><span class="short-dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg></span><span class="sr-only">播放：AI 黑客松评委到底看什么</span></button>
+            </div>
+            <h3 class="short-title">AI 黑客松评委到底看什么</h3>
+            <p class="short-meta"><a href="https://www.youtube.com/shorts/dE1ti77TYxA" target="_blank" rel="noopener">YouTube Shorts<span class="sr-only">（在新窗口中打开）</span></a></p>
+          </li>
+          <li class="short-card" data-short data-yt="jN4AW5hAx-E">
+            <div class="short-media">
+              <img src="../assets/shorts/rea-reverse-engineer-ko.jpg?v=7caf2c2b" width="720" height="1280" loading="lazy" alt="封面：体素风格的房间里，一个小人站在电脑前，配韩文字幕。">
+              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/rea-reverse-engineer-ko.mp4?v=a524b247" type="video/mp4"></video>
+              <button class="short-play" type="button" data-short-play hidden><span class="short-dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg></span><span class="sr-only">播放：认识一下最近很火的工具 REA</span></button>
+            </div>
+            <h3 class="short-title">认识一下最近很火的工具 REA</h3>
+            <p class="short-meta"><a href="https://www.youtube.com/shorts/jN4AW5hAx-E" target="_blank" rel="noopener">YouTube Shorts<span class="sr-only">（在新窗口中打开）</span></a></p>
+          </li>
+          <li class="short-card" data-short data-yt="pX1Z54iLcak">
+            <div class="short-media">
+              <img src="../assets/shorts/anthropic-scion.jpg?v=480ab87f" width="720" height="1280" loading="lazy" alt="封面：深蓝色画面上有 Git 图标和一叠文档，韩文字幕在讲 Git。">
+              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/anthropic-scion.mp4?v=865a0d81" type="video/mp4"></video>
+              <button class="short-play" type="button" data-short-play hidden><span class="short-dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg></span><span class="sr-only">播放：做出 Claude 的公司，为什么不用 Git</span></button>
+            </div>
+            <h3 class="short-title">做出 Claude 的公司，为什么不用 Git</h3>
+            <p class="short-meta"><a href="https://www.youtube.com/shorts/pX1Z54iLcak" target="_blank" rel="noopener">YouTube Shorts<span class="sr-only">（在新窗口中打开）</span></a></p>
+          </li>
+          <li class="short-card" data-short data-yt="1OeBL3nfeSs">
+            <div class="short-media">
+              <img src="../assets/shorts/autorag-agent-intro.jpg?v=2876e745" width="720" height="1280" loading="lazy" alt="封面：韩文标题讲怎么一次找齐散落各处的工作文件，下方是 KakaoTalk、Gmail 和 Slack 图标。">
+              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/autorag-agent-intro.mp4?v=7e90ceb2" type="video/mp4"></video>
+              <button class="short-play" type="button" data-short-play hidden><span class="short-dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg></span><span class="sr-only">播放：让工作快 10 倍的免费开源程序</span></button>
+            </div>
+            <h3 class="short-title">让工作快 10 倍的免费开源程序</h3>
+            <p class="short-meta"><a href="https://www.youtube.com/shorts/1OeBL3nfeSs" target="_blank" rel="noopener">YouTube Shorts<span class="sr-only">（在新窗口中打开）</span></a></p>
+          </li>
+          <li class="short-card" data-short data-yt="82NROXZcumM">
+            <div class="short-media">
+              <img src="../assets/shorts/ollama-local-models.jpg?v=875943d1" width="720" height="1280" loading="lazy" alt="封面：韩文标题讲在 Mac 上免费运行本地 AI，下方是 Ollama 图标。">
+              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/ollama-local-models.mp4?v=09b46a19" type="video/mp4"></video>
+              <button class="short-play" type="button" data-short-play hidden><span class="short-dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg></span><span class="sr-only">播放：4 个能在 Mac 上免费运行的本地 AI 模型</span></button>
+            </div>
+            <h3 class="short-title">4 个能在 Mac 上免费运行的本地 AI 模型</h3>
+            <p class="short-meta"><a href="https://www.youtube.com/shorts/82NROXZcumM" target="_blank" rel="noopener">YouTube Shorts<span class="sr-only">（在新窗口中打开）</span></a></p>
+          </li>
+      </ul>
+      <p class="wrap channel-line"><a href="https://www.youtube.com/@nomadamas_korea" target="_blank" rel="noopener">YouTube：NomaDamas | AI Hacker House<span class="sr-only"> 频道（在新窗口中打开）</span></a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="wordmark" href="#top" aria-label="fishcut 首页">
+          <img class="mark" src="../assets/fishcut-logo.svg?v=c021e1de" width="28" height="28" alt="" decoding="async">
+          <span>fishcut</span>
+        </a>
+        <p>做短视频的开源 harness</p>
+        <ul class="footer-langs" aria-label="语言">
+            <li><a href="../" hreflang="ko" lang="ko">한국어</a></li>
+            <li><a href="../en/" hreflang="en" lang="en">English</a></li>
+            <li><a href="../ja/" hreflang="ja" lang="ja">日本語</a></li>
+            <li><a href="../zh/" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">简体中文</a></li>
+        </ul>
+      </div>
+      <nav class="footer-links" aria-label="页脚链接">
+        <ul>
+          <li><a href="data/" data-nav="data">连接与数据</a></li>
+          <li><a href="privacy/" data-nav="privacy">隐私政策</a></li>
+          <li><a href="terms/" data-nav="terms">服务条款</a></li>
+          <li><a href="how-it-works/" data-nav="how-it-works">上传流程说明</a></li>
+          <li><a href="https://github.com/NomaDamas/fishcut" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.youtube.com/@nomadamas_korea" target="_blank" rel="noopener">YouTube 频道</a></li>
+        </ul>
+      </nav>
+      <div class="footer-meta">
+        <p>联系方式 <a href="mailto:hello@aidenahn.com">hello@aidenahn.com</a></p>
+        <p>商号：에이든 (Aiden) / 代表人：안승원 (Seungwon Ahn) / 个体经营者，大韩民国。Apache-2.0 License. <a href="https://www.aidenahn.com/business" target="_blank" rel="noopener">运营者信息</a></p>
+      </div>
+    </div>
+    <div class="wrap footer-legal">
+      <p>连接 YouTube、Instagram 或 TikTok 是可选的。连接账号后，fishcut 用账号数据发布视频，并显示视频的指标。 <a href="data/">请求哪些权限，数据存储在哪里</a></p>
+      <p>CapCut 是其所有者的商标，TikTok 是 TikTok Pte. Ltd. 的商标。YouTube 是 Google LLC 的商标，Instagram 和 Meta 是 Meta Platforms, Inc. 的商标。fishcut 与 CapCut、TikTok、YouTube、Google、Instagram 和 Meta 没有关联关系，也未获得它们的认可。Claude（Anthropic）、Codex（OpenAI）、Cursor（Anysphere）、Gemini（Google）和 Pi（Earendil）的名称和标志归各自公司所有，fishcut 与这些公司也没有关联关系。</p>
+      <p>更新日期 2026-12-16</p>
+    </div>
+  </footer>
+</body>
+</html>
