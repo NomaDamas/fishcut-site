@@ -5,40 +5,26 @@
 <title>fishcut og-image source</title>
 <!-- Source of assets/og-image*.png (1200x630). Render with: python3 -I tools/og.py -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&amp;display=swap">
 <style>
-  /* Tokens from the editor design system: dark surfaces, the fin blue accent (--accent-text #8ec5f3), 13px panels, 7px controls. */
+  /* The same page as assets/style.css: ink on white, the editor is the one dark object. */
   * { box-sizing: border-box; margin: 0; }
   html, body { width: 1200px; height: 630px; overflow: hidden; }
   body {
     position: relative;
-    background: linear-gradient(145deg, #292929 0%, #202020 42%, #191919 100%);
-    color: #ededed;
+    background: #fff;
+    color: #1d1d1f;
     font-family: "Geist", "Pretendard Variable", Pretendard, sans-serif;
     -webkit-font-smoothing: antialiased;
     word-break: keep-all;
   }
-  .brand { position: absolute; left: 72px; top: 64px; display: flex; align-items: center; gap: 18px; }
-  .brand img { width: 64px; height: 64px; }
-  .brand span { font-size: 44px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
-  h1 {
-    position: absolute; left: 72px; top: 196px; width: 600px;
-    font-size: 72px; font-weight: 700; line-height: 1.14; letter-spacing: -0.03em; color: #9a9a9a;
-  }
-  html:lang(en) h1 { font-size: 58px; top: 208px; }
-  h1 b { display: block; color: #8ec5f3; font-weight: 700; }
-  .sub { position: absolute; left: 72px; bottom: 64px; width: 580px; font-size: 26px; line-height: 1.4; color: #bdbdbd; }
-  .stage { position: absolute; right: 56px; top: 56px; width: 460px; height: 518px; }
-  .card {
-    position: absolute; width: 196px; height: 349px; border-radius: 13px; overflow: hidden;
-    background: #262626; border: 1px solid #454545;
-    box-shadow: 0 12px 32px rgb(0 0 0 / 40%), 0 2px 6px rgb(0 0 0 / 20%);
-  }
-  .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .c1 { left: 0; top: 112px; }
-  .c2 { left: 132px; top: 28px; z-index: 2; }
-  .c3 { left: 264px; top: 140px; z-index: 1; }
-  .dim { filter: brightness(0.82); }
+  .brand { position: absolute; left: 64px; top: 60px; display: flex; align-items: center; gap: 14px; }
+  .brand img { width: 48px; height: 48px; }
+  .brand span { font-size: 36px; font-weight: 600; letter-spacing: -0.035em; line-height: 1; }
+  h1 { position: absolute; left: 60px; top: 196px; font-size: 74px; font-weight: 600; line-height: 1.02; letter-spacing: -0.05em; white-space: pre; }
+  html:lang(ko) h1 { top: 176px; font-size: 70px; line-height: 1.18; letter-spacing: -0.045em; }
+  p { position: absolute; left: 64px; bottom: 62px; white-space: pre; color: #4a4a4f; font-size: 25px; line-height: 1.4; }
+  .screen { position: absolute; left: 604px; top: 70px; width: 800px; border-radius: 16px; box-shadow: 0 0 0 1px rgb(0 0 0 / 14%), 0 30px 70px -20px rgb(20 20 30 / 45%); }
 </style>
 </head>
 <body>
@@ -46,23 +32,18 @@
   <img src="../../assets/fishcut-logo.svg" alt="">
   <span>fishcut</span>
 </div>
-<h1 id="h1"></h1>
-<div class="sub" id="sub"></div>
-<div class="stage">
-  <div class="card c1 dim"><img src="../../assets/shorts/ollama-local-models.jpg" alt=""></div>
-  <div class="card c3 dim"><img src="../../assets/shorts/code-video-model.jpg" alt=""></div>
-  <div class="card c2"><img src="../../assets/shorts/hackathon-judge.jpg" alt=""></div>
-</div>
+<h1></h1>
+<p></p>
+<img class="screen" src="../../assets/film/history-3.webp" alt="">
 <script>
   const T = {
-    en: { l1: "CapCut-compatible", l2: "open source editor", sub: "Opens CapCut drafts. People and AI agents edit with the same commands." },
-    ko: { l1: "CapCut 호환", l2: "오픈소스 영상 편집기", sub: "CapCut 초안을 열고, 사람과 AI 에이전트가 같은 명령으로 편집합니다." },
+    en: { h1: "Give your agent\na video editor.", p: "An open-source harness\nfor short-form video" },
+    ko: { h1: "에이전트에게\n영상 편집을\n맡기세요.", p: "숏폼 영상을 만드는 오픈소스 하네스" },
   };
   const lang = new URLSearchParams(location.search).get("lang") === "ko" ? "ko" : "en";
-  const t = T[lang];
   document.documentElement.lang = lang;
-  document.getElementById("h1").innerHTML = `${t.l1}<b>${t.l2}</b>`;
-  document.getElementById("sub").textContent = t.sub;
+  document.querySelector("h1").textContent = T[lang].h1;
+  document.querySelector("p").textContent = T[lang].p;
 </script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-// fishcut landing. Progressive enhancement only:
+// fishcut site. Progressive enhancement only:
 // every text and image is in the HTML, this file adds motion and controls on top.
 (() => {
   "use strict";
@@ -9,13 +9,10 @@
       menu: "메뉴",
       play: "재생",
       pause: "멈춤",
-      editPlay: "편집 녹화 재생",
-      editPause: "편집 녹화 멈춤",
-      autoPlay: "자동 넘김 재생",
-      autoPause: "자동 넘김 멈춤",
-      step: (n, total, title) => `${total}단계 중 ${n}단계: ${title}`,
-      copied: "복사했습니다",
-      copyFailed: "직접 선택해 복사하세요",
+      filmPlay: "녹화 재생",
+      filmPause: "녹화 멈춤",
+      undone: (what, now) => `취소했습니다: ${what}. 지금 화면: ${now}`,
+      redone: (what, now) => `다시 실행했습니다: ${what}. 지금 화면: ${now}`,
       ytPlayer: (title) => `YouTube 플레이어: ${title}`,
       videoPlayer: (title) => `영상: ${title}`,
     },
@@ -23,13 +20,10 @@
       menu: "Menu",
       play: "Play",
       pause: "Pause",
-      editPlay: "Play the editing recording",
-      editPause: "Pause the editing recording",
-      autoPlay: "Resume autoplay",
-      autoPause: "Pause autoplay",
-      step: (n, total, title) => `Step ${n} of ${total}: ${title}`,
-      copied: "Copied",
-      copyFailed: "Select the text and copy it",
+      filmPlay: "Play the recording",
+      filmPause: "Pause the recording",
+      undone: (what, now) => `Undid: ${what}. Now: ${now}`,
+      redone: (what, now) => `Redid: ${what}. Now: ${now}`,
       ytPlayer: (title) => `YouTube player: ${title}`,
       videoPlayer: (title) => `Video: ${title}`,
     },
@@ -39,10 +33,6 @@
   const reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
   const hoverMQ = window.matchMedia("(hover: hover) and (pointer: fine)");
   const reduced = () => reduceMQ.matches;
-  const onMQChange = (mq, fn) => {
-    if (mq.addEventListener) mq.addEventListener("change", fn);
-    else if (mq.addListener) mq.addListener(fn);
-  };
 
   // Muted play that never throws. Browsers without H.264 keep the poster.
   const play = (video) => {
@@ -56,43 +46,76 @@
     }
   };
 
-  // Editing recording in the demo window: plays muted while the window is on
-  // screen, unless motion is reduced or the visitor paused it. The step list
-  // under it marks the step on screen once the recording has started.
-  function initEditDemo() {
-    const win = document.querySelector("[data-edit-demo]");
-    if (!win) return;
-    const video = win.querySelector("video");
-    const btn = win.querySelector("[data-edit-play]");
-    if (!video || !btn) return;
+  // The recording plays muted while it is on screen, unless motion is reduced or the visitor
+  // paused it. Its scenes are clips on a timeline under it: a playhead runs over them, and
+  // choosing a clip moves the recording there.
+  function initFilm() {
+    const film = document.querySelector("[data-film]");
+    if (!film) return;
+    const video = film.querySelector("video");
+    const btn = film.querySelector("[data-film-play]");
     const label = btn.querySelector("span");
-    const list = document.querySelector("[data-edit-steps]");
-    const steps = list ? Array.from(list.children) : [];
+    const list = film.querySelector("[data-scenes]");
+    const scenes = Array.from(list.children);
+    const startOf = (i) => Number(scenes[i].dataset.t);
+    const lengthOf = (i) => Number(scenes[i].style.getPropertyValue("--d"));
+    const head = document.createElement("li");
+    head.className = "head";
+    head.setAttribute("aria-hidden", "true");
+    head.hidden = true;
     let userPaused = reduced();
     let onScreen = false;
+    let current = -1;
+    let frame = 0;
 
+    const mark = () => {
+      const at = video.currentTime;
+      let i = 0;
+      while (i + 1 < scenes.length && at >= startOf(i + 1)) i += 1;
+      // the clips have gaps, so the playhead is placed inside its own clip
+      const part = Math.min(1, (at - startOf(i)) / lengthOf(i));
+      head.style.transform = `translateX(${scenes[i].offsetLeft + part * scenes[i].offsetWidth}px)`;
+      if (i === current) return;
+      current = i;
+      scenes.forEach((scene, n) => {
+        scene.classList.toggle("is-current", n === i);
+        const jump = scene.querySelector("button");
+        if (!jump) return;
+        if (n === i) jump.setAttribute("aria-current", "true");
+        else jump.removeAttribute("aria-current");
+      });
+    };
+    const tick = () => {
+      mark();
+      frame = video.paused ? 0 : requestAnimationFrame(tick);
+    };
     const render = () => {
       const on = !video.paused;
-      win.classList.toggle("is-playing", on);
+      film.classList.toggle("is-playing", on);
       label.textContent = on ? t.pause : t.play;
-      btn.setAttribute("aria-label", on ? t.editPause : t.editPlay);
+      btn.setAttribute("aria-label", on ? t.filmPause : t.filmPlay);
     };
     const sync = () => {
       if (onScreen && !userPaused && !document.hidden) play(video);
       else if (!video.paused) video.pause();
     };
-    const mark = () => {
-      let current = -1;
-      steps.forEach((li, i) => {
-        if (video.currentTime >= Number(li.dataset.t)) current = i;
-      });
-      steps.forEach((li, i) => {
-        li.classList.toggle("is-current", i === current);
-        if (i === current) li.setAttribute("aria-current", "step");
-        else li.removeAttribute("aria-current");
-      });
-    };
 
+    for (const scene of scenes) {
+      const jump = document.createElement("button");
+      jump.type = "button";
+      jump.append(...scene.childNodes);
+      scene.append(jump);
+      jump.addEventListener("click", () => {
+        userPaused = false;
+        const seek = () => {
+          video.currentTime = Number(scene.dataset.t) + 0.01;
+        };
+        if (video.readyState) seek();
+        else video.addEventListener("loadedmetadata", seek, { once: true });
+        play(video);
+      });
+    }
+    list.append(head);
     btn.hidden = false;
     btn.addEventListener("click", () => {
       userPaused = !video.paused;
@@ -100,73 +123,130 @@
       else play(video);
     });
     video.addEventListener("playing", () => {
-      win.classList.add("is-started");
+      film.classList.add("is-started");
+      head.hidden = false;
       render();
+      if (!frame) tick();
     });
     video.addEventListener("pause", render);
-    video.addEventListener("timeupdate", mark);
     video.addEventListener("seeked", mark);
-    // A plain static server without byte ranges may only allow playback from zero.
-    // In that case keep the timestamps as a readable list.
-    const disableSeeking = () => {
-      for (const step of steps) {
-        const button = step.querySelector("button");
-        if (button) button.replaceWith(...button.childNodes);
-      }
+    window.addEventListener("resize", () => {
+      if (!head.hidden) mark();
+    });
+    // Without a playable source or a server that can seek, the scenes stay a plain list.
+    const plainList = () => {
+      for (const jump of list.querySelectorAll("button")) jump.replaceWith(...jump.childNodes);
     };
-    video.addEventListener("canplay", () => {
-      if (!video.seekable.length || !video.seekable.end(0)) disableSeeking();
-    }, { once: true });
-    video.addEventListener("error", () => {
-      btn.hidden = true;
-      disableSeeking();
-    }, true);
-    for (const step of steps) {
-      const jump = document.createElement("button");
-      jump.type = "button";
-      jump.append(...step.childNodes);
-      step.append(jump);
-      jump.addEventListener("click", () => {
-        // On short screens the chapter list can be a full viewport below the video.
-        const bounds = win.getBoundingClientRect();
-        if (bounds.top < 0 || bounds.bottom > window.innerHeight) {
-          win.scrollIntoView({ block: "center", behavior: "instant" });
-          btn.focus({ preventScroll: true });
-        }
-        userPaused = false;
-        video.currentTime = Number(step.dataset.t);
-        play(video);
-      });
-    }
-
+    video.addEventListener(
+      "canplay",
+      () => {
+        if (!video.seekable.length || !video.seekable.end(0)) plainList();
+      },
+      { once: true },
+    );
+    video.addEventListener(
+      "error",
+      () => {
+        btn.hidden = true;
+        head.remove();
+        plainList();
+      },
+      true,
+    );
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(
         (entries) => {
           onScreen = entries[entries.length - 1].isIntersecting;
           sync();
         },
-        { threshold: 0.4 },
-      ).observe(win);
+        { threshold: 0.35 },
+      ).observe(film.querySelector(".film-screen"));
     }
     document.addEventListener("visibilitychange", sync);
-    onMQChange(reduceMQ, () => {
+    reduceMQ.addEventListener("change", () => {
       if (reduced()) userPaused = true;
       sync();
     });
   }
 
-  // In the gallery, hover or keyboard focus previews the silent loop. "Play here"
-  // puts the player in place of the poster, one card at a time. A YouTube card
-  // loads the privacy-enhanced player only after the click, so the page sends
-  // nothing to YouTube before it. Nothing is drawn over a player.
+  // Undo lab: four screens of one project. Undo and Redo step through them with the buttons, a
+  // click in the list, or the editor's own keys while the lab is on screen.
+  function initLab() {
+    const lab = document.querySelector("[data-lab]");
+    if (!lab) return;
+    const screen = lab.querySelector("[data-lab-screen]");
+    const shots = Array.from(screen.children);
+    const rows = Array.from(lab.querySelectorAll("[data-state]"));
+    const undo = lab.querySelector("[data-lab-undo]");
+    const redo = lab.querySelector("[data-lab-redo]");
+    const status = lab.querySelector("[data-lab-status]");
+    const last = shots.length - 1;
+    const rowOf = (n) => rows.find((row) => Number(row.dataset.state) === n);
+    const nameOf = (n) => rowOf(n).querySelector(".what").textContent;
+    let state = last;
+    let visible = false;
+
+    const render = () => {
+      shots.forEach((shot, n) => shot.classList.toggle("is-current", n === state));
+      for (const row of rows) {
+        const n = Number(row.dataset.state);
+        row.classList.toggle("is-current", n === state);
+        row.classList.toggle("is-undone", n > state);
+        if (n === state) row.firstElementChild.setAttribute("aria-current", "true");
+        else row.firstElementChild.removeAttribute("aria-current");
+      }
+      undo.disabled = state === 0;
+      redo.disabled = state === last;
+    };
+    const go = (n) => {
+      if (n < 0 || n > last || n === state) return;
+      const back = n < state;
+      const what = nameOf(back ? n + 1 : n);
+      const focused = document.activeElement;
+      state = n;
+      render();
+      status.textContent = (back ? t.undone : t.redone)(what, shots[n].alt);
+      // a button that just turned off hands the focus to the other one, without moving the page
+      if (focused === undo && undo.disabled) redo.focus({ preventScroll: true });
+      if (focused === redo && redo.disabled) undo.focus({ preventScroll: true });
+    };
+
+    for (const row of rows) {
+      const jump = document.createElement("button");
+      jump.type = "button";
+      jump.append(...row.childNodes);
+      row.append(jump);
+      jump.addEventListener("click", () => go(Number(row.dataset.state)));
+    }
+    screen.classList.add("is-live");
+    for (const ui of lab.querySelectorAll("[data-lab-ui]")) ui.hidden = false;
+    undo.addEventListener("click", () => go(state - 1));
+    redo.addEventListener("click", () => go(state + 1));
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(
+        (entries) => {
+          visible = entries[entries.length - 1].isIntersecting;
+        },
+        { threshold: 0.5 },
+      ).observe(screen);
+    }
+    document.addEventListener("keydown", (event) => {
+      if (!visible || event.altKey || !(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== "z") return;
+      event.preventDefault();
+      go(state + (event.shiftKey ? 1 : -1));
+    });
+    render();
+  }
+
+  // Hover or keyboard focus previews the silent loop of a short. The play button puts the player in
+  // place of the poster, one card at a time. A YouTube card loads the privacy-enhanced player only
+  // after the click, so the page sends nothing to YouTube before it. Nothing is drawn over a player.
   function initShorts() {
     const cards = Array.from(document.querySelectorAll("[data-short]"));
     const close = (card) => {
       const player = card.querySelector("[data-player]");
       if (!player) return;
       player.remove();
-      const dismiss = card.querySelector("[data-short-close]");
-      if (dismiss) dismiss.hidden = true;
       card.classList.remove("is-embed");
       card.querySelector("[data-short-play]").hidden = false;
     };
@@ -175,7 +255,6 @@
       const loop = media.querySelector("video");
       const btn = card.querySelector("[data-short-play]");
       const title = card.querySelector(".short-title").textContent;
-      const dismiss = card.querySelector("[data-short-close]");
       const start = () => {
         if (!reduced() && !card.classList.contains("is-embed")) play(loop);
       };
@@ -184,41 +263,12 @@
         card.classList.remove("is-playing");
       };
       loop.addEventListener("playing", () => card.classList.add("is-playing"));
-      if (dismiss) {
-        // The featured cover plays a short, silent preview once. Only a
-        // deliberate play request below can load the full YouTube video.
-        loop.addEventListener("ended", stop);
-        onMQChange(reduceMQ, () => {
-          if (reduced()) stop();
-        });
-        dismiss.addEventListener("click", () => {
-          close(card);
-          btn.focus();
-        });
-        if ("IntersectionObserver" in window) {
-          let previewed = false;
-          new IntersectionObserver(([entry]) => {
-            if (!entry.isIntersecting) {
-              stop();
-              if (!document.fullscreenElement) close(card);
-            } else if (!previewed) {
-              previewed = true;
-              start();
-            }
-          }).observe(card);
-        }
-        // Stop audio as soon as a visitor chooses the making-of or another short.
-        document.addEventListener("click", (event) => {
-          if (event.target.closest('a[href^="#"]')) close(card);
-        });
-      } else {
-        if (hoverMQ.matches) {
-          card.addEventListener("mouseenter", start);
-          card.addEventListener("mouseleave", stop);
-        }
-        card.addEventListener("focusin", start);
-        card.addEventListener("focusout", stop);
+      if (hoverMQ.matches) {
+        card.addEventListener("mouseenter", start);
+        card.addEventListener("mouseleave", stop);
       }
+      card.addEventListener("focusin", start);
+      card.addEventListener("focusout", stop);
 
       btn.hidden = false;
       btn.addEventListener("click", () => {
@@ -246,219 +296,25 @@
         media.append(player);
         card.classList.add("is-embed");
         btn.hidden = true;
-        if (dismiss) dismiss.hidden = false;
         player.focus();
       });
     }
   }
 
-  // Story reel for the 8 steps. Without JS it stays a scroll-snap list.
-  function initReel() {
-    const root = document.querySelector("[data-reel]");
+  // Previous and next buttons for the row of shorts. The row itself scrolls without them.
+  function initRail() {
+    const root = document.querySelector("[data-rail]");
     if (!root) return;
-    const track = root.querySelector(".reel-track");
-    const slides = Array.from(track.children);
-    const segs = Array.from(root.querySelectorAll(".seg"));
-    const prevBtn = root.querySelector("[data-reel-prev]");
-    const nextBtn = root.querySelector("[data-reel-next]");
-    const playBtn = root.querySelector("[data-reel-play]");
-    const playLabel = root.querySelector("[data-reel-play-label]");
-    const count = root.querySelector("[data-reel-count]");
-    const status = root.querySelector("[data-reel-status]");
-    const total = slides.length;
-
-    let index = 0;
-    let userPaused = reduced();
-    let hoverPaused = false;
-    let focusPaused = false;
-    let offscreen = true;
-    let programmatic = false;
-    let settleTimer = 0;
-    let unlockTimer = 0;
-
-    root.classList.add("is-enhanced");
-    root.querySelectorAll("[data-reel-ui]").forEach((el) => {
-      el.hidden = false;
-    });
-
-    const paused = () => userPaused || hoverPaused || focusPaused || offscreen;
-    const title = (i) => slides[i].querySelector("h3").textContent.trim();
-
-    const renderState = () => {
-      root.classList.toggle("is-paused", paused());
-      root.classList.toggle("is-user-paused", userPaused);
-      playLabel.textContent = userPaused ? t.autoPlay : t.autoPause;
+    const track = root.querySelector("[data-rail-track]");
+    const prev = root.querySelector("[data-rail-prev]");
+    const next = root.querySelector("[data-rail-next]");
+    root.querySelector("[data-rail-ui]").hidden = false;
+    const step = () => {
+      const [first, second] = track.children;
+      const size = second.offsetLeft - first.offsetLeft;
+      return Math.max(1, Math.floor((track.clientWidth * 0.7) / size)) * size;
     };
-
-    const render = () => {
-      slides.forEach((s, i) => s.classList.toggle("is-active", i === index));
-      segs.forEach((g, i) => {
-        g.classList.toggle("is-done", i < index);
-        g.classList.toggle("is-current", i === index);
-        if (i === index) g.setAttribute("aria-current", "step");
-        else g.removeAttribute("aria-current");
-      });
-      count.textContent = `${index + 1} / ${total}`;
-      renderState();
-    };
-
-    const restartFill = () => {
-      segs.forEach((g) => g.classList.remove("is-running"));
-      if (reduced() || userPaused) return;
-      const seg = segs[index];
-      void seg.offsetWidth; // restart the CSS animation
-      seg.classList.add("is-running");
-    };
-
-    // cards snap to the start edge of the track (after its scroll padding)
-    const padStart = () => parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
-    const startOf = (i) => slides[i].offsetLeft - padStart();
-
-    const scrollTo = (i, smooth) => {
-      const left = Math.max(0, Math.min(startOf(i), track.scrollWidth - track.clientWidth));
-      if (Math.abs(track.scrollLeft - left) < 2) return;
-      programmatic = true;
-      window.clearTimeout(unlockTimer);
-      unlockTimer = window.setTimeout(() => {
-        programmatic = false;
-      }, 900);
-      track.scrollTo({ left, behavior: smooth && !reduced() ? "smooth" : "auto" });
-    };
-
-    const go = (i, opts = {}) => {
-      index = (i + total) % total;
-      scrollTo(index, opts.smooth !== false);
-      render();
-      restartFill();
-      if (opts.announce && status) status.textContent = t.step(index + 1, total, title(index));
-    };
-
-    // auto advance when the running fill finishes
-    root.addEventListener("animationend", (e) => {
-      if (e.animationName === "seg-fill" && !paused()) go(index + 1);
-    });
-
-    prevBtn.addEventListener("click", () => go(index - 1, { announce: true }));
-    nextBtn.addEventListener("click", () => go(index + 1, { announce: true }));
-    playBtn.addEventListener("click", () => {
-      userPaused = !userPaused;
-      if (userPaused) {
-        renderState();
-      } else {
-        restartFill();
-        renderState();
-      }
-    });
-    segs.forEach((g, i) => g.addEventListener("click", () => go(i, { announce: true })));
-    slides.forEach((s, i) =>
-      s.addEventListener("click", () => {
-        if (i !== index) go(i, { announce: true });
-      }),
-    );
-
-    root.addEventListener("keydown", (e) => {
-      if (e.altKey || e.ctrlKey || e.metaKey) return;
-      if (e.key === "ArrowRight") go(index + 1, { announce: true });
-      else if (e.key === "ArrowLeft") go(index - 1, { announce: true });
-      else if (e.key === "Home") go(0, { announce: true });
-      else if (e.key === "End") go(total - 1, { announce: true });
-      else return;
-      e.preventDefault();
-    });
-
-    // swipe or trackpad scroll: the card nearest the start edge becomes active
-    track.addEventListener(
-      "scroll",
-      () => {
-        window.clearTimeout(settleTimer);
-        settleTimer = window.setTimeout(() => {
-          if (programmatic) {
-            programmatic = false;
-            return;
-          }
-          const edge = track.scrollLeft + padStart();
-          let best = index;
-          let bestD = Infinity;
-          slides.forEach((s, i) => {
-            const d = Math.abs(s.offsetLeft - edge);
-            if (d < bestD) {
-              bestD = d;
-              best = i;
-            }
-          });
-          if (best !== index) {
-            index = best;
-            render();
-            restartFill();
-          }
-        }, 140);
-      },
-      { passive: true },
-    );
-
-    root.addEventListener("mouseenter", () => {
-      hoverPaused = true;
-      renderState();
-    });
-    root.addEventListener("mouseleave", () => {
-      hoverPaused = false;
-      renderState();
-    });
-    root.addEventListener("focusin", () => {
-      focusPaused = true;
-      renderState();
-    });
-    root.addEventListener("focusout", (e) => {
-      if (!root.contains(e.relatedTarget)) {
-        focusPaused = false;
-        renderState();
-      }
-    });
-
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(
-        (entries) => {
-          offscreen = !entries[entries.length - 1].isIntersecting;
-          renderState();
-        },
-        { threshold: 0.35 },
-      ).observe(track);
-    } else {
-      offscreen = false;
-    }
-
-    let resizeTimer = 0;
-    window.addEventListener("resize", () => {
-      window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(() => scrollTo(index, false), 150);
-    });
-    onMQChange(reduceMQ, () => {
-      if (reduced()) userPaused = true;
-      restartFill();
-      renderState();
-    });
-
-    go(0, { smooth: false });
-  }
-
-  // Behind-the-scenes carousel: buttons, arrow keys, and mouse drag.
-  function initCarousel() {
-    const root = document.querySelector("[data-carousel]");
-    if (!root) return;
-    const track = root.querySelector("[data-carousel-track]");
-    const prev = root.querySelector("[data-carousel-prev]");
-    const next = root.querySelector("[data-carousel-next]");
-    root.querySelectorAll("[data-carousel-ui]").forEach((el) => {
-      el.hidden = false;
-    });
-    track.classList.add("is-draggable");
-
-    const stepSize = () => {
-      const card = track.children[0];
-      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-      return card.getBoundingClientRect().width + gap;
-    };
-    const by = (dir) => track.scrollBy({ left: dir * stepSize(), behavior: reduced() ? "auto" : "smooth" });
+    const by = (dir) => track.scrollBy({ left: dir * step(), behavior: reduced() ? "auto" : "smooth" });
     const update = () => {
       prev.disabled = track.scrollLeft <= 4;
       next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
@@ -468,103 +324,6 @@
     track.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     update();
-
-    track.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") by(1);
-      else if (e.key === "ArrowLeft") by(-1);
-      else return;
-      e.preventDefault();
-    });
-
-    let dragging = false;
-    let moved = false;
-    let startX = 0;
-    let startLeft = 0;
-    track.addEventListener("pointerdown", (e) => {
-      if (e.pointerType !== "mouse" || e.button !== 0) return;
-      dragging = true;
-      moved = false;
-      startX = e.clientX;
-      startLeft = track.scrollLeft;
-    });
-    track.addEventListener("pointermove", (e) => {
-      if (!dragging) return;
-      const dx = e.clientX - startX;
-      if (!moved && Math.abs(dx) > 5) {
-        moved = true;
-        track.classList.add("is-dragging");
-        track.setPointerCapture(e.pointerId);
-      }
-      if (moved) track.scrollLeft = startLeft - dx;
-    });
-    const end = (e) => {
-      if (!dragging) return;
-      dragging = false;
-      if (!moved) return;
-      if (track.hasPointerCapture(e.pointerId)) track.releasePointerCapture(e.pointerId);
-      // settle on the nearest card once snapping is back on
-      const size = stepSize();
-      const target = Math.round(track.scrollLeft / size) * size;
-      track.classList.remove("is-dragging");
-      track.scrollTo({ left: target, behavior: reduced() ? "auto" : "smooth" });
-    };
-    track.addEventListener("pointerup", end);
-    track.addEventListener("pointercancel", end);
-    track.addEventListener(
-      "click",
-      (e) => {
-        if (moved) {
-          e.preventDefault();
-          e.stopPropagation();
-          moved = false;
-        }
-      },
-      true,
-    );
-  }
-
-  // Copy buttons for the install blocks.
-  function initCopy() {
-    const status = document.querySelector("[data-copy-status]");
-    for (const btn of document.querySelectorAll("[data-copy]")) {
-      const source = document.querySelector(btn.getAttribute("data-copy"));
-      if (!source) continue;
-      btn.hidden = false;
-      const original = btn.textContent;
-      btn.addEventListener("click", async () => {
-        const text = Array.from(source.querySelectorAll(".ln")).length
-          ? Array.from(source.querySelectorAll(".ln"))
-              .map((l) => l.textContent)
-              .join("\n")
-          : source.textContent.trim();
-        let ok = false;
-        try {
-          await navigator.clipboard.writeText(text);
-          ok = true;
-        } catch {
-          const area = document.createElement("textarea");
-          area.value = text;
-          area.setAttribute("readonly", "");
-          area.style.position = "fixed";
-          area.style.opacity = "0";
-          document.body.appendChild(area);
-          area.select();
-          try {
-            ok = document.execCommand("copy");
-          } catch {
-            ok = false;
-          }
-          area.remove();
-        }
-        btn.textContent = ok ? t.copied : t.copyFailed;
-        btn.classList.toggle("is-done", ok);
-        if (status) status.textContent = btn.textContent;
-        window.setTimeout(() => {
-          btn.textContent = original;
-          btn.classList.remove("is-done");
-        }, 2000);
-      });
-    }
   }
 
   // Mark the current document in the header, sidebar and footer.
@@ -573,10 +332,10 @@
     for (const a of document.querySelectorAll(`[data-nav="${page}"]`)) a.setAttribute("aria-current", "page");
   }
 
-  // Rows that scroll sideways (the phone header links, the how-it-works diagram) fade a cut
-  // edge while more lies past it. The current page's link scrolls into view first.
+  // Rows that scroll sideways (the phone header links, the word figure, the how-it-works diagram) fade
+  // a cut edge while more lies past it. The current page's link scrolls into view first.
   function initScrollFade() {
-    for (const row of document.querySelectorAll(".nav-pages, .doc .diagram")) {
+    for (const row of document.querySelectorAll(".nav-pages, .beat-scroll, .doc .diagram")) {
       const update = () => {
         const max = row.scrollWidth - row.clientWidth;
         row.classList.toggle("fade-start", max > 1 && row.scrollLeft > 1);
@@ -595,8 +354,19 @@
     }
   }
 
+  // A box that scrolls on a phone takes keyboard focus only while there is something to scroll.
+  function initScrollFocus() {
+    const boxes = document.querySelectorAll('main [tabindex="0"]');
+    const update = () => {
+      for (const box of boxes) box.tabIndex = box.scrollWidth > box.clientWidth + 1 ? 0 : -1;
+    };
+    window.addEventListener("resize", update);
+    update();
+    if (document.fonts) document.fonts.ready.then(update);
+  }
+
   // Keep all header links available without JS. On small screens the home
-  // page can disclose them without squeezing the player below the fold.
+  // page can disclose them without pushing the first screen down.
   function initHomeMenu() {
     const nav = document.querySelector('[data-page="home"] .site-nav');
     if (!nav) return;
@@ -630,9 +400,9 @@
   markCurrent();
   initHomeMenu();
   initScrollFade();
-  initEditDemo();
+  initScrollFocus();
+  initFilm();
+  initLab();
   initShorts();
-  initReel();
-  initCarousel();
-  initCopy();
+  initRail();
 })();
