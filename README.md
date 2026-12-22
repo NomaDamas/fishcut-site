@@ -21,8 +21,8 @@ https://fishcut.aidenahn.com 에서도 아래 경로를 그대로 사용할 수 
 ## 구성
 
 - `src/shell.html`이 모든 페이지의 머리, 머리말, 꼬리말 틀입니다. 홈은 `src/layout-home.html`, 문서는 `src/layout-doc.html`이 본문을 감쌉니다.
-- 머리말에는 홈의 두 구역, 언어 선택 상자, GitHub만 둡니다. 연결과 데이터, 방침, 약관, 업로드 동작 설명은 꼬리말에 둡니다(2026-12-23 사용자 결정 "얘네 둘은 푸터에 두면 되지 왜 헤더에 계속 두냐"). 플랫폼 심사가 보는 링크이므로 접는 메뉴에 넣거나 숨기지 않습니다.
-- 언어는 머리말의 선택 상자에서 고르고, 같은 페이지의 읽던 구역이 그 언어로 열립니다. 스크립트가 없으면 선택 상자를 감추므로 꼬리말의 언어 링크로 오갑니다. 둘 다 `src/strings.json`의 언어 목록에서 만듭니다.
+- 머리말에는 홈의 두 구역, 언어 메뉴, GitHub만 둡니다. 연결과 데이터, 방침, 약관, 업로드 동작 설명은 꼬리말에 둡니다(2026-12-23 사용자 결정 "얘네 둘은 푸터에 두면 되지 왜 헤더에 계속 두냐"). 플랫폼 심사가 보는 링크이므로 접는 메뉴에 넣거나 숨기지 않습니다.
+- 언어는 머리말의 메뉴에서 고르고, 같은 페이지의 읽던 구역이 그 언어로 열립니다. 목록은 단추 아래에 떠서 열리고 사이트의 단추와 같은 모양입니다(2026-12-23 사용자 결정 "ui 일관성 지키고 아래로 플로팅되게 해줘"). 브라우저의 `<select>`는 macOS에서 단추를 덮으며 시스템 모양으로 열리므로 쓰지 않습니다. `<details>`라서 스크립트가 없어도 열리고, 그때는 그 언어의 맨 위로 갑니다. 꼬리말에도 언어 링크가 있고, 둘 다 `src/strings.json`의 언어 목록에서 만듭니다.
 - 본문은 언어 폴더 `src/ko/`, `src/en/`의 `home.html`, `data.html`, `privacy.html`, `terms.html`, `how-it-works.html`입니다.
 - 언어마다 달라지는 머리말, 꼬리말 문구와 사이트 주소, 연락처, 링크는 `src/strings.json`에 있습니다. `updated`는 모든 페이지의 갱신일로 보이므로 방침, 약관, 동작 설명의 내용이 바뀔 때만 올립니다. `"draft": true`인 언어는 만들지 않습니다.
 - 스타일과 스크립트는 `assets/style.css`, `assets/main.js` 하나씩입니다. 스크립트가 화면에 쓰는 문구는 `main.js` 맨 위 `TEXT`에 언어별로 있습니다.
@@ -73,7 +73,7 @@ https://fishcut.aidenahn.com 에서도 아래 경로를 그대로 사용할 수 
 
 디자인은 밝은 페이지에 어두운 제품 화면을 놓는 방식입니다. 색은 fishcut 저장소 `apps/web/src/shared/ui/tokens.css`의 밝은 테마를 따르고 `assets/style.css` 맨 위 토큰에 모았습니다(밝은 화면만 있습니다). 편집기처럼 파랑은 고른 것(재생 중인 장면, 지금 기록)과 본문 링크에만 쓰고 단추는 먹색입니다. 글꼴은 Geist와 Pretendard, 로고는 fishcut 프리즘 핀(`assets/fishcut-logo.svg`, 같은 저장소 `apps/web/src/shared/ui/images/fishcut-logo.svg`와 같은 파일)입니다. 파비콘과 홈 화면 아이콘은 TikTok 앱 아이콘과 같아야 하므로(2026-11-13 TikTok 심사 반려 사유) fishcut 앱 아이콘 `tools/og/app-icon-1024.png`(fishcut 저장소 `apps/desktop/build/icon.png`의 사본)를 줄인 `favicon.ico`, `assets/favicon-{32,48,192,512}.png`, `assets/apple-touch-icon.png`(타일 안쪽을 잘라 꽉 채움)입니다. 링크 미리보기 이미지(`assets/og-image.png`, `assets/og-image-ko.png`)는 `python3 -I tools/og.py`가 `tools/og/og.html`에서 Chrome으로 렌더합니다(글꼴을 받으려고 네트워크가 필요하고 결과 PNG를 커밋합니다). 원본을 고칠 때만 다시 돌립니다.
 
-`tools/check.py`는 Google OAuth 검증과 YouTube API 정책이 요구하는 항목(방침과 약관 링크, YouTube API Services 고지, 제한적 사용(Limited Use) 문장, 권한 취소 링크, 상표 문구 등), 두 언어의 구조가 같은지, 언어 선택과 꼬리말의 언어 링크가 같은 페이지를 가리키는지, 로컬 링크와 자산이 모두 있는지를 봅니다. 외부 요청은 글꼴 CDN만 허용합니다. 예시 쇼츠의 YouTube 플레이어는 HTML에 없고, 방문자가 재생을 누르면 `main.js`가 `youtube-nocookie.com` 플레이어를 그 카드에 넣습니다. 검사는 이 주소 말고 다른 플레이어가 없는지와 방침에 이 동작이 적혀 있는지를 봅니다. 디자인은 판단하지 않습니다.
+`tools/check.py`는 Google OAuth 검증과 YouTube API 정책이 요구하는 항목(방침과 약관 링크, YouTube API Services 고지, 제한적 사용(Limited Use) 문장, 권한 취소 링크, 상표 문구 등), 두 언어의 구조가 같은지, 머리말과 꼬리말의 언어 링크가 같은 페이지를 가리키는지, 로컬 링크와 자산이 모두 있는지를 봅니다. 외부 요청은 글꼴 CDN만 허용합니다. 예시 쇼츠의 YouTube 플레이어는 HTML에 없고, 방문자가 재생을 누르면 `main.js`가 `youtube-nocookie.com` 플레이어를 그 카드에 넣습니다. 검사는 이 주소 말고 다른 플레이어가 없는지와 방침에 이 동작이 적혀 있는지를 봅니다. 디자인은 판단하지 않습니다.
 
 ## 공개 문구와 구현 상태
 
@@ -108,4 +108,4 @@ https://fishcut.aidenahn.com 에서도 아래 경로를 그대로 사용할 수 
 pnpm dlx http-server@14.1.1 . -a 127.0.0.1 -p 8001 -c-1 -d false
 ```
 
-선택 사항인 홈 브라우저 검사는 Node.js에서 `playwright`를 불러올 수 있고 Chrome이 설치된 환경에서 실행합니다. 위 서버를 켠 채 다른 터미널에서 `node tools/check-home.cjs http://127.0.0.1:8001/`을 실행합니다. 앞에 `CHECK_BROWSER=webkit`이나 `CHECK_BROWSER=firefox`를 붙이면 Playwright로 받은 Safari, Firefox 엔진으로 같은 검사를 합니다. Safari 엔진은 스타일시트보다 스크립트가 먼저 도착하면 기다리지 않고 실행하므로 `main.js`를 고치면 함께 돌립니다. 언어마다 다섯 가지 화면 크기로 열어 첫 화면과 머리말, 언어 선택, 영상의 자동 재생과 장면 이동, 되돌리기 체험의 단추와 단축키, 쇼츠 재생, 스크립트를 끈 상태를 검사합니다. 스크롤 장면은 네 가지 크기에서 순서대로 끝까지 나오는지, 고정된 장면의 단추가 보이는지, 도중에 움직임 줄이기를 켜면 완성된 화면이 되는지, 구역 주소로 열면 그 구역에 서는지 봅니다. YouTube 요청은 시험용 응답으로 대체합니다. 실제 YouTube 재생 여부는 브라우저에서 따로 확인합니다.
+선택 사항인 홈 브라우저 검사는 Node.js에서 `playwright`를 불러올 수 있고 Chrome이 설치된 환경에서 실행합니다. 위 서버를 켠 채 다른 터미널에서 `node tools/check-home.cjs http://127.0.0.1:8001/`을 실행합니다. 앞에 `CHECK_BROWSER=webkit`이나 `CHECK_BROWSER=firefox`를 붙이면 Playwright로 받은 Safari, Firefox 엔진으로 같은 검사를 합니다. Safari 엔진은 스타일시트보다 스크립트가 먼저 도착하면 기다리지 않고 실행하므로 `main.js`를 고치면 함께 돌립니다. 언어마다 다섯 가지 화면 크기로 열어 첫 화면과 머리말, 언어 메뉴, 영상의 자동 재생과 장면 이동, 되돌리기 체험의 단추와 단축키, 쇼츠 재생, 스크립트를 끈 상태를 검사합니다. 스크롤 장면은 네 가지 크기에서 순서대로 끝까지 나오는지, 고정된 장면의 단추가 보이는지, 도중에 움직임 줄이기를 켜면 완성된 화면이 되는지, 구역 주소로 열면 그 구역에 서는지 봅니다. YouTube 요청은 시험용 응답으로 대체합니다. 실제 YouTube 재생 여부는 브라우저에서 따로 확인합니다.

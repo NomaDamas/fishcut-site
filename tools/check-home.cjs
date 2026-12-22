@@ -22,6 +22,18 @@ async function open(browser, base, lang, options, hash = "") {
 
 const isFocused = (locator) => locator.evaluate((el) => el === document.activeElement);
 
+// A mouse at a place on the screen. The click() and hover() of a locator are no use in the header: Chrome scrolls the
+// page to a sticky element first.
+async function pointAt(page, item) {
+  const box = await item.boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+}
+async function press(page, item) {
+  await pointAt(page, item);
+  await page.mouse.down();
+  await page.mouse.up();
+}
+
 async function checkFirstScreen(page, height) {
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Page overflow");
   for (const target of [page.locator("h1"), page.locator(".hero .btn-primary")]) {
@@ -34,18 +46,46 @@ async function checkFirstScreen(page, height) {
   }), "The header is one row, and nothing in it overlaps");
 }
 
-// The menu opens the same page in the other language at the section on the screen. A step back finds the menu as it was.
+// The language menu floats under its button. It opens the same page in the next language, at the section on the screen.
 async function checkLanguage(browser, base, lang) {
   const { page, errors } = await open(browser, base, lang, { viewport: { width: 1440, height: 900 } }, "#how");
-  const other = Object.keys(langs).find((code) => code !== lang && !langs[code].draft);
+  const live = Object.keys(langs).filter((code) => !langs[code].draft);
+  const other = live[(live.indexOf(lang) + 1) % live.length];
   const menu = page.locator("[data-lang]");
-  assert.equal(await menu.evaluate((el) => el.selectedOptions[0].lang), lang);
+  const button = menu.locator("summary");
+  const links = menu.locator("a");
+  const isOpen = () => menu.evaluate((el) => el.open);
   await page.waitForTimeout(300);
-  await menu.selectOption(langs[other].name);
+  assert(await page.evaluate(async () => {
+    const from = scrollY;
+    for (const el of document.querySelectorAll(".site-header :is(a, summary)")) el.focus();
+    await new Promise((done) => setTimeout(done, 500));
+    return scrollY === from;
+  }), "The keyboard walks through the header without moving the page");
+  await press(page, button);
+  assert(await menu.evaluate((el) => {
+    const list = el.querySelector("ul").getBoundingClientRect();
+    return el.open && list.top >= el.querySelector("summary").getBoundingClientRect().bottom && list.left >= 0 && list.right <= innerWidth;
+  }), "The list of languages opens under its button");
+  assert.deepEqual(await links.allTextContents(), live.map((code) => langs[code].name));
+  assert.equal(await menu.locator("[aria-current]").textContent(), langs[lang].name);
+  await page.keyboard.press("Escape");
+  assert(!(await isOpen()) && (await isFocused(button)), "Escape closes the list and goes back to its button");
+  await page.keyboard.press("ArrowDown");
+  assert((await isOpen()) && (await isFocused(links.first())), "An arrow key opens the list");
+  await page.keyboard.press("ArrowUp");
+  assert(await isFocused(links.last()), "The arrow keys go round the list");
+  await page.mouse.click(4, 500);
+  assert(!(await isOpen()), "A press elsewhere closes the list");
+  await press(page, button);
+  await press(page, menu.locator("[aria-current]"));
+  assert(!(await isOpen()) && page.url().endsWith(`${langs[lang].path}#how`), "The language of the page only closes the list");
+  await press(page, button);
+  await press(page, menu.locator(`a[lang="${other}"]`));
   await page.waitForURL(new URL(`${langs[other].path}#how`, base).href);
   await page.waitForFunction((code) => document.documentElement.lang === code && Math.abs(document.querySelector("#how").getBoundingClientRect().top) < 120, other);
   await page.goBack();
-  await page.waitForFunction((code) => document.documentElement.lang === code && document.querySelector("[data-lang]").selectedOptions[0].lang === code, lang);
+  await page.waitForFunction((code) => document.documentElement.lang === code && !document.querySelector("[data-lang]").open, lang);
   assert.deepEqual(errors, []);
   console.log(lang, "language menu passed");
   await page.close();
@@ -216,12 +256,10 @@ async function checkMotion(browser, base, lang) {
 }
 
 // Scrolls through the page as a visitor does and checks that each scene plays in order and ends finished.
-// Over a dark scene the words of the header stay readable, also under the pointer. hover() is no use here: Chrome
-// scrolls the page to a sticky element first, and the header turns light.
+// Over a dark scene the words of the header and of its open menu stay readable, also under the pointer.
 async function checkDarkHeader(page) {
-  for (const item of await page.locator(".site-nav :is(a, select)").all()) {
-    const box = await item.boundingBox();
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  const readable = async (item) => {
+    await pointAt(page, item);
     await page.waitForTimeout(250);
     assert(await item.evaluate((el) => {
       const { color, backgroundColor } = getComputedStyle(el);
@@ -231,7 +269,13 @@ async function checkDarkHeader(page) {
       });
       return el.matches(".is-dark :hover") && Math.abs(word.light - (under.alpha > 0.5 ? under.light : 20)) > 120;
     }), "Header words disappear over a dark scene");
-  }
+  };
+  const button = page.locator("[data-lang] summary");
+  for (const item of [...(await page.locator(".nav-pages a, .nav-gh").all()), button]) await readable(item);
+  await press(page, button);
+  for (const item of await page.locator("[data-lang] a").all()) await readable(item);
+  assert(await page.locator("[data-lang] ul").evaluate((el) => getComputedStyle(el).backgroundColor.match(/\d+/g).every((part) => part < 60)), "The menu is dark there too");
+  await page.keyboard.press("Escape");
   await page.mouse.move(1, 300);
 }
 
@@ -332,7 +376,8 @@ async function checkPlain(browser, base, lang) {
     assert(await link.isVisible(), "A footer link is hidden");
   }
   assert.equal(await small.page.locator('.footer-links a[href="privacy/"], .footer-links a[href="terms/"]').count(), 2);
-  assert.equal(await small.page.locator("[data-lang]").isVisible(), false);
+  await small.page.locator("[data-lang] summary").click();
+  assert(await small.page.locator("[data-lang] a").last().isVisible(), "The language menu opens without scripts");
   await small.page.close();
   const { page } = await open(browser, base, lang, { viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
   assert.equal(await page.locator("[data-scenes] .scene-name").first().isVisible(), true);

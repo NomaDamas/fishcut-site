@@ -71,8 +71,7 @@ class Page(html.parser.HTMLParser):
         self.lang = ""
         self.canonical = ""
         self.alternates: dict[str, str] = {}
-        self.options: list[tuple[str, str, bool]] = []  # the language menu: language, address, is it this page
-        self.footer_langs: dict[str, str] = {}
+        self.languages: dict[str, list[tuple[str, str, bool]]] = {"header": [], "footer": []}  # language, address, is it this page
         self.meta: dict[str, str] = {}
         self.drafts = 0
         self.iframes = 0
@@ -104,10 +103,8 @@ class Page(html.parser.HTMLParser):
             self.alternates[a["hreflang"]] = a.get("href", "")
         if tag == "a" and "href" in a:
             self.links.append((a["href"], tuple(self.stack)))
-            if a.get("hreflang") and "footer" in self.stack:
-                self.footer_langs[a["hreflang"]] = a["href"]
-        if tag == "option":
-            self.options.append((a.get("lang", ""), a.get("value", ""), "selected" in a))
+            if a.get("hreflang"):
+                self.languages["footer" if "footer" in self.stack else "header"].append((a["hreflang"], a["href"], "aria-current" in a))
         if tag == "img":
             self.imgs.append(a)
         if tag in ("iframe", "embed", "object"):
@@ -215,11 +212,12 @@ def check_site(publish: bool) -> list[tuple[str, str, bool]]:
             # check-home.cjs looks at a real screen.
             add("data, privacy, terms, how-it-works links in footer, outside anything that opens",
                 all(any(re.search(rf"(^|/){d}/$", h) and "footer" in s and "details" not in s for h, s in page.links) for d in DOCS))
-            add("no document links in header (user decision 2026-12-23)", not any(has_link(page, rf"(^|/){d}/$", "header") for d in DOCS))
+            here = {v for _, v, _ in page.languages["header"]}
+            add("no document links in header (user decision 2026-12-23)", not any(re.search(rf"(^|/)({'|'.join(DOCS)})/$", h) for h, s in page.links if "header" in s and h not in here))
             twin = lambda o: (ROOT / cfg["langs"][o]["path"] / ("" if name == "home" else name) / "index.html").resolve()
-            add("language menu opens this page in every language", [o for o, _, _ in page.options] == live and all(target_of(f, v)[0] == twin(o) for o, v, _ in page.options)
-                and [o for o, _, here in page.options if here] == [code])
-            add("footer links to this page in every language", list(page.footer_langs) == live and all(target_of(f, v)[0] == twin(o) for o, v in page.footer_langs.items()))
+            for place, links in page.languages.items():
+                add(f"{place} links to this page in every language and marks this one", [o for o, _, _ in links] == live
+                    and all(target_of(f, v)[0] == twin(o) for o, v, _ in links) and [o for o, _, here in links if here] == [code])
             add("contact mailto in footer (III.A.2.i)", has_link(page, r"^mailto:", "footer"))
             add("trademark line (brand guidance)", words.get("trademark", "\0") in text)
             add("only font hosts outside (no tracking)", all(any(h in u for h in FONT_HOSTS) for u in page.external))
