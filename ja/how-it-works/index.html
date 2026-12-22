@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>アップロードの仕組み | fishcut</title>
+  <meta name="description" content="fishcutの投稿、分析、公開動画の探索と、連携を解除する手順を説明します。使える機能は、インストールしたバージョン、プラットフォームの審査、アカウントの権限によって異なります。">
+  <link rel="canonical" href="https://fishcut.nomadamas.org/ja/how-it-works/">
+  <link rel="alternate" hreflang="ko" href="https://fishcut.nomadamas.org/how-it-works/">
+  <link rel="alternate" hreflang="en" href="https://fishcut.nomadamas.org/en/how-it-works/">
+  <link rel="alternate" hreflang="ja" href="https://fishcut.nomadamas.org/ja/how-it-works/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://fishcut.nomadamas.org/zh/how-it-works/">
+  <link rel="alternate" hreflang="x-default" href="https://fishcut.nomadamas.org/en/how-it-works/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="fishcut">
+  <meta property="og:title" content="アップロードの仕組み | fishcut">
+  <meta property="og:description" content="fishcutの投稿、分析、公開動画の探索と、連携を解除する手順を説明します。使える機能は、インストールしたバージョン、プラットフォームの審査、アカウントの権限によって異なります。">
+  <meta property="og:url" content="https://fishcut.nomadamas.org/ja/how-it-works/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://fishcut.nomadamas.org/assets/og-image-ja.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="fishcutのロゴと「動画編集は、エージェントに。」の文字。右側にfishcutのエディタの画面">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="アップロードの仕組み | fishcut">
+  <meta name="twitter:description" content="fishcutの投稿、分析、公開動画の探索と、連携を解除する手順を説明します。使える機能は、インストールしたバージョン、プラットフォームの審査、アカウントの権限によって異なります。">
+  <meta name="twitter:image" content="https://fishcut.nomadamas.org/assets/og-image-ja.png">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="icon" href="../../assets/favicon-32.png?v=d9fb7a75" type="image/png" sizes="32x32">
+  <link rel="icon" href="../../assets/favicon-192.png?v=0a2c7142" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=53c873e0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/style.css?v=da02966b">
+  <script src="../../assets/main.js?v=7f4a108f" defer></script>
+</head>
+<body data-page="how-it-works">
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="../" aria-label="fishcutのホーム">
+        <img class="mark" src="../../assets/fishcut-logo.svg?v=c021e1de" width="28" height="28" alt="" decoding="async">
+        <span>fishcut</span>
+      </a>
+      <nav class="site-nav" aria-label="メインメニュー">
+        <ul class="nav-pages">
+          <li><a href="../#how">仕組み</a></li>
+          <li><a href="../#examples">作例</a></li>
+        </ul>
+        <details class="nav-lang" data-lang>
+          <summary>
+            <span class="sr-only">言語</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M2.75 10h14.5M10 2.75c4 4.4 4 10.1 0 14.5M10 2.75c-4 4.4-4 10.1 0 14.5"/></svg>
+            日本語
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
+          </summary>
+          <ul>
+            <li><a href="../../how-it-works/" hreflang="ko" lang="ko">한국어</a></li>
+            <li><a href="../../en/how-it-works/" hreflang="en" lang="en">English</a></li>
+            <li><a href="../../ja/how-it-works/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li>
+            <li><a href="../../zh/how-it-works/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+          </ul>
+        </details>
+        <a class="nav-gh" href="https://github.com/NomaDamas/fishcut" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="doc-main">
+    <div class="wrap doc-layout">
+      <nav class="doc-side" aria-label="ドキュメント">
+        <p class="doc-side-title">ドキュメント</p>
+        <ul>
+          <li><a href="../data/" data-nav="data">連携とデータ</a></li>
+          <li><a href="../privacy/" data-nav="privacy">プライバシーポリシー</a></li>
+          <li><a href="../terms/" data-nav="terms">利用規約</a></li>
+          <li><a href="../how-it-works/" data-nav="how-it-works">アップロードの仕組み</a></li>
+        </ul>
+        <a class="doc-back" href="../">fishcutのホームに戻る</a>
+      </nav>
+      <article class="doc">
+<h1>アップロードの仕組み</h1>
+<p class="lede">fishcutの投稿、分析、公開動画の探索と、連携を解除する手順を説明します。使える機能は、インストールしたバージョン、プラットフォームの審査、アカウントの権限によって異なります。</p>
+<p class="meta">更新日 <time datetime="2026-12-13">2026-12-13</time></p>
+
+<nav class="toc" aria-label="このページの目次">
+	<ol>
+		<li><a href="#architecture">構成</a></li>
+		<li><a href="#flow">連携からアップロードまで</a></li>
+		<li><a href="#scopes">要求する権限</a></li>
+		<li><a href="#data">保存するデータ</a></li>
+		<li><a href="#revoke">アクセス権の取り消しとデータの削除</a></li>
+		<li><a href="#quota">アップロードの上限</a></li>
+		<li><a href="#tiktok">TikTokとInstagramの連携と指標</a></li>
+	</ol>
+</nav>
+
+<h2 id="architecture">1. 構成</h2>
+<p>fishcutエディタは、ユーザーのコンピュータで動くデスクトップアプリです。画面とコマンドライン（CLI）は、このコンピュータのアドレス（<code>127.0.0.1</code>）で動く1つのデーモンを共有します。エディタは、Googleアカウントの連携とYouTubeへのアップロードのリクエストを、Googleに直接送ります。下の構成図は、YouTubeの連携を示しています。YouTubeの連携とアップロードには中間サーバーがないため、運営者がYouTubeのトークン、チャンネル情報、動画を受け取ることはありません。TikTokとInstagramの連携は、第7節で説明します。</p>
+<div class="diagram" role="img" aria-label="構成図：Claude CodeやCodexはコマンドライン（CLI）から、人はデスクトップアプリの画面から、このコンピュータのfishcutエディタを使います。エディタは、Google OAuthとYouTube Data APIに直接リクエストを送ります。YouTubeの連携に中間サーバーはありません。">
+	<svg viewBox="0 0 760 330" width="760" height="330" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="none" stroke="currentColor">
+		<defs>
+			<marker id="hiw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+				<path d="M0 0 L10 5 L0 10 z" fill="currentColor" stroke="none" />
+			</marker>
+		</defs>
+		<g class="box">
+			<rect x="10" y="40" width="190" height="72" rx="14" />
+			<text x="105" y="70" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600">Claude Code、Codex</text>
+			<text x="105" y="92" text-anchor="middle" fill="currentColor" stroke="none" opacity=".7">エージェント</text>
+		</g>
+		<g class="box">
+			<rect x="10" y="200" width="190" height="72" rx="14" />
+			<text x="105" y="230" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600">ブラウザ</text>
+			<text x="105" y="252" text-anchor="middle" fill="currentColor" stroke="none" opacity=".7">人が確認して承認</text>
+		</g>
+		<g class="box box-main">
+			<rect x="285" y="105" width="200" height="104" rx="16" stroke-width="2" />
+			<text x="385" y="146" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700" font-size="15">fishcutエディタ</text>
+			<text x="385" y="170" text-anchor="middle" fill="currentColor" stroke="none" opacity=".7">このコンピュータ、127.0.0.1</text>
+			<text x="385" y="190" text-anchor="middle" fill="currentColor" stroke="none" opacity=".7">キーチェーン/ローカルファイル</text>
+		</g>
+		<g class="box">
+			<rect x="565" y="40" width="185" height="72" rx="14" />
+			<text x="657" y="70" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600">Google OAuth</text>
+			<text x="657" y="92" text-anchor="middle" fill="currentColor" stroke="none" opacity=".7">連携、アクセス権の取り消し</text>
+		</g>
+		<g class="box">
+			<rect x="565" y="200" width="185" height="72" rx="14" />
+			<text x="657" y="230" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600">YouTube Data API</text>
+			<text x="657" y="252" text-anchor="middle" fill="currentColor" stroke="none" opacity=".7">アップロード、状態の確認</text>
+		</g>
+		<g class="edge">
+			<path d="M200 76 C 245 76, 250 130, 283 138" marker-end="url(#hiw-arrow)" />
+			<text x="214" y="66" fill="currentColor" stroke="none" opacity=".75">CLI</text>
+			<path d="M200 236 C 245 236, 250 186, 283 176" marker-end="url(#hiw-arrow)" />
+			<text x="206" y="264" fill="currentColor" stroke="none" opacity=".75">画面、承認</text>
+			<path d="M485 138 C 520 130, 525 76, 563 76" marker-end="url(#hiw-arrow)" />
+			<text x="420" y="96" fill="currentColor" stroke="none" opacity=".75">連携（PKCE）</text>
+			<path d="M485 176 C 520 186, 525 236, 563 236" marker-end="url(#hiw-arrow)" />
+			<text x="490" y="250" fill="currentColor" stroke="none" opacity=".75">HTTPS</text>
+		</g>
+		<g class="nobox" opacity=".75">
+			<rect x="285" y="262" width="200" height="44" rx="12" stroke-dasharray="5 5" />
+			<text x="385" y="289" text-anchor="middle" fill="currentColor" stroke="none">中間サーバー：なし</text>
+		</g>
+	</svg>
+</div>
+
+<h2 id="flow">2. 連携からアップロードまで</h2>
+<ol class="steps">
+	<li>
+		<h3>投稿パネルを開く</h3>
+		<p>エディタで「投稿」を選びます。内蔵のGoogleクライアントがあるmacOSアプリでは、そのままYouTubeの連携を始められます。自分のOAuthクライアントを使う場合は、デスクトップアプリ用のJSONファイルを<code class="command">fishcut publish app import-google --file &lt;ファイル&gt;</code>で登録します。</p>
+	</li>
+	<li>
+		<h3>YouTubeを連携する</h3>
+		<p>連携する前に、fishcutのプライバシーポリシーと利用規約、YouTube利用規約を確認します。Googleアカウントへのアクセス権は、アカウント所有者が自分で許可します。</p>
+		<p>投稿パネルで「YouTube 연결」（YouTubeを連携）を押すと、デフォルトのブラウザでGoogleのログイン画面が開きます。アカウントを選び、アプリ名と、下の第3節の権限を確認します。許可すると、エディタがこのコンピュータの一時的なアドレスで結果を受け取ります（PKCE、stateの検証）。</p>
+		<figure>
+			<img src="../../assets/shots/channel-connect-dark.webp?v=156b5eae" width="384" height="190" alt="投稿パネルのチャンネル欄に、YouTube、Instagram、TikTokを連携するボタンがあります。" loading="lazy" />
+			<figcaption>連携したチャンネルがない投稿パネルです。YouTubeの連携を選ぶと、ブラウザでGoogleアカウントを選択します。</figcaption>
+		</figure>
+	</li>
+	<li>
+		<h3>チャンネルを確認する</h3>
+		<p>連携が終わると、エディタが<code>youtube.readonly</code>で、連携したチャンネルの名前とIDを読み取って表示します。アップロード先のチャンネルが正しいかどうかを、この画面で確認します。</p>
+	</li>
+	<li>
+		<h3>アップロード設定を確認する</h3>
+		<p>連携したチャンネルを選び、投稿のタイトルと説明を書きます。公開範囲、子ども向けかどうか、合成コンテンツかどうか、予約時刻などの投稿設定を確認します。</p>
+		<p>「검토」（内容を確認）を押し、アップロードするファイル、チャンネル、最終的な文面を確認します。内容の確認で問題が見つかった場合は、該当する項目を直してから、もう一度確認します。</p>
+		<figure>
+			<img src="../../assets/shots/upload-settings-dark.webp?v=2424534c" width="384" height="160" alt="投稿のタイトルと説明の下に、「内容を確認」と「確認した内容のまま投稿」のボタンがあります。" loading="lazy" />
+			<figcaption>タイトルと説明を入力した例です。この画面ではチャンネルを連携していないため、内容の確認と投稿のボタンは無効になっています。</figcaption>
+		</figure>
+	</li>
+	<li>
+		<h3>人が確認してアップロードする</h3>
+		<p>YouTube利用規約、コミュニティガイドライン、著作権、プライバシー保護に関する注意事項を確認します。アプリでは、内容の確認を終えてから「검토한 그대로 올리기」（確認した内容のまま投稿）を押すと、<code>youtube.upload</code>の権限で、確認した内容を送信します。</p>
+	</li>
+	<li>
+		<h3>アップロード後の状態を確認する</h3>
+		<p>公開予約では、まず非公開でアップロードし、指定した時刻にYouTubeが公開します。投稿の記録にある予定時刻とは別に、投稿の管理で、<code>youtube.readonly</code>の権限を使って実際の状態を確認できます。予約の変更とキャンセルには追加の権限が必要で、キャンセルすると非公開のまま残ります。</p>
+	</li>
+</ol>
+
+<h2 id="scopes">3. 要求する権限</h2>
+<table>
+	<thead>
+		<tr><th scope="col">権限</th><th scope="col">用途</th><th scope="col">使わない用途</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><code>youtube.upload</code></td><td>確認した動画のアップロードと、処理が終わった動画のサムネイルの設定</td><td>コメントの管理</td></tr>
+		<tr><td><code>youtube.readonly</code></td><td>チャンネルと動画の情報、公開状態、予約時刻の取得</td><td>視聴履歴や登録チャンネルの一覧の収集</td></tr>
+		<tr><td><code>yt-analytics.readonly</code></td><td>総再生時間、視聴者維持率、インプレッション数、サムネイルのクリック率などのチャンネル分析</td><td>収益データの取得</td></tr>
+		<tr><td><code>yt-analytics-monetary.readonly</code></td><td>別途選択した場合の、動画ごとの収益レポート</td><td>動画の変更</td></tr>
+		<tr><td><code>youtube.force-ssl</code></td><td>別途選択した場合の、タイトル、説明、タグ、カテゴリ、予約の変更、字幕の追加、コメントの投稿と管理</td><td>ユーザーが求めていない変更</td></tr>
+		<tr><td><code>drive.file</code></td><td>Driveを別途連携した場合の、Instagram送信用のコピーの保存とリンクの共有</td><td>Drive内のすべてのファイルの参照</td></tr>
+	</tbody>
+</table>
+<p>fishcutは、Google APIから受け取った情報を使用したり、ほかのアプリに転送したりする際に、限定使用の要件を含む<a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google APIサービスのユーザーデータに関するポリシー</a>に従います。</p>
+<p lang="en">fishcut's use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.</p>
+
+<h2 id="data">4. 保存するデータ</h2>
+<p>アカウントの連携トークンは、このデバイスのmacOSのキーチェーンに保存します。投稿の状態とプロジェクトファイルには、追加の暗号化を適用しません。</p>
+<table>
+	<thead>
+		<tr><th scope="col">データ</th><th scope="col">用途</th><th scope="col">保存と削除</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Googleのリフレッシュトークン</td><td>YouTubeまたはDriveへのリクエストの認証</td><td>それぞれの連携を解除したときに、キーチェーンから削除</td></tr>
+		<tr><td>チャンネルのIDと名前</td><td>対象のチャンネルの確認</td><td>連携を解除したときに、連携の一覧から削除</td></tr>
+		<tr><td>YouTubeの投稿の記録とファイルのハッシュ、チャンネル分析</td><td>結果の確認と重複の防止</td><td>解除後、アカウントごとに7日間保存。分析データには、最後に取得してから30日の期限も適用</td></tr>
+		<tr><td>アップロード設定（タイトル、説明、タグ、公開範囲など）</td><td>ユーザーが入力した値を次のアップロードで再利用</td><td>ユーザーが変更または削除するまで保存します。</td></tr>
+		<tr><td>自分で登録したOAuthクライアントのIDとシークレット</td><td>Googleの連携</td><td>自分で削除または変更するまで保存</td></tr>
+		<tr><td>TikTokとInstagramのトークン</td><td>アップロードと指標の読み取りのリクエストの認証</td><td>連携を解除すると、キーチェーンからすぐに削除します。</td></tr>
+		<tr><td>TikTokとInstagramの投稿の記録と指標</td><td>チャンネル分析</td><td>解除後、アカウントごとに30日間保存。Instagramのコメントの本文は、解除したときに残さない</td></tr>
+		<tr><td>TikTok BusinessとDiscoveryのトークン</td><td>追加の動画分析と人気動画の検索</td><td>アカウント分析は、投稿チャンネルより先に解除します。広告主向けの検索と、手動で登録したキーは、別途削除します。</td></tr>
+	</tbody>
+</table>
+<aside class="note">
+	<p>コンピュータがスリープしているときやプログラムが停止しているときは、削除が遅れることがあります。別途作成したバックアップは、自分で管理してください。詳しくは<a href="../privacy/#retention">プライバシーポリシーの保存期間</a>を確認してください。</p>
+</aside>
+
+<h2 id="revoke">5. アクセス権の取り消しとデータの削除</h2>
+<ol>
+	<li>YouTubeの連携を解除すると、Googleに取り消しを要求し、応答を確認できなくてもローカルのトークンを削除します。Driveの連携を解除すると、ローカルの連携だけを削除します。</li>
+	<li>サービスのアクセス権は、<a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener">Googleアカウントの権限管理</a>で取り消してください。既存のDriveのコピーの削除やリンクの共有の停止は、Driveで直接行ってください。</li>
+	<li>状態フォルダを削除すると、そのフォルダのローカルデータだけが削除され、Googleにアクセス権の取り消しの要求は送られません。OSの認証情報ストアのキー、別の場所にあるプロジェクトファイル、バックアップ、すでにYouTubeにアップロードした動画には影響しません。</li>
+</ol>
+
+<h2 id="quota">6. アップロードの上限</h2>
+<p>YouTube Data APIの<code>videos.insert</code>のアップロードの上限は、使用するGoogle Cloudプロジェクトに適用されます。実際の上限は、そのプロジェクトの割り当ての画面で確認する必要があります。fishcutが割り当ての増加を申請したことは、承認や適用の完了を意味しません。また、このページは、1日にアップロードできる回数を保証しません。</p>
+
+<h2 id="tiktok">7. TikTokとInstagramの連携と指標</h2>
+<p>YouTubeのほかに、TikTokとInstagramのアカウントも連携できます。この連携は任意です。情報の取り扱いの全体の説明は<a href="../privacy/#meta-tiktok">プライバシーポリシーの第3節</a>にあり、ここでは流れだけを説明します。</p>
+<ol class="steps">
+	<li>
+		<h3>アカウントを連携する</h3>
+		<p>投稿パネルでTikTokまたはInstagramの連携を選ぶと、デフォルトのブラウザが開きます。アカウント所有者が自分で権限を許可します。内蔵アプリで連携するときは、運営者の認証中継サーバー（<code>auth.fishcut.aidenahn.com</code>）が、コードの交換と、TikTokトークンの更新と取り消しを処理します。トークンは中継サーバーに保存せず、連携の結果はこのコンピュータ（<code>127.0.0.1</code>）に戻ります。</p>
+	</li>
+	<li>
+		<h3>内容を確認してアップロードする</h3>
+		<p>TikTokには、デフォルトでは下書きを送り、ユーザーがTikTokアプリで投稿します。直接投稿の権限がある場合は、最新のアカウント設定を取得し、ユーザーが動画、公開範囲、商用コンテンツの開示、音楽の使用条件を確認して同意します。時刻を指定した送信には、このコンピュータが起動している必要があります。</p>
+		<p>Instagramでは、通常のリールか、まずフォロワー以外に公開するトライアルリールを選びます。カバー、共同投稿者、音源を指定できます。Driveを別途連携すると、長さに関係なく、Instagramに送信するたびにコピーをアップロードし、リンクを知っている全員に共有します。投稿後も、Driveのコピーと共有は残ります。</p>
+	</li>
+	<li>
+		<h3>指標を読み取る</h3>
+		<p>指標画面は、連携したアカウントの投稿と成果を読み取ります。TikTokが提供した場合は、チャンネル設定で自己紹介、認証バッジ、プロフィールのリンクも確認できます。別途許可したTikTok Businessのトークンを、連携したチャンネルと同じアカウントで設定すると、一致する動画の視聴時間、視聴完了率、トラフィックソースも読み取ります。Instagramでは、許可した場合にインサイトとコメントを読み取り、ユーザーが確認した返信やコメント管理のリクエストを送ります。</p>
+		<p>公開動画の探索には、YouTubeの検索（検索用のAPIキーを使用）、Instagramの公開プロアカウントの情報の取得とハッシュタグ検索、TikTokの公開リンク情報の取得と人気動画の検索があります。Instagramの音源検索またはハッシュタグ検索を選択すると、Facebookのユーザートークンもキーチェーンに保存します。TikTokの人気動画の検索には、Discoveryの個別の承認、広告主ID、専用トークンが必要です。</p>
+		<p>設定の投稿画面にTikTok Businessがある場合は、アカウントの動画分析で投稿チャンネルを選んでから、同じアカウントで同意してください。人気動画は、Discoveryに別途同意し、承認された一覧から広告主を選んでから検索します。連携を解除すると、TikTokにもアクセス権の取り消しを要求します。デバイスからのみ削除すると、サービス側の権限は残ります。</p>
+	</li>
+	<li>
+		<h3>連携を解除し、アクセス権を取り消す</h3>
+		<p>連携を解除すると、ローカルのトークンを削除し、同期を停止します。TikTokには、取り消しも要求します。アクセス権は、<a href="https://www.tiktok.com/setting" target="_blank" rel="noopener">TikTokの設定</a>やFacebookの<a href="https://www.facebook.com/settings?tab=business_tools" target="_blank" rel="noopener">ビジネス連携</a>で取り消してください。別途許可した分析用トークンと検索用トークンは、設定でそれぞれ削除し、発行元でも取り消してください。</p>
+	</li>
+</ol>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="wordmark" href="../" aria-label="fishcutのホーム">
+          <img class="mark" src="../../assets/fishcut-logo.svg?v=c021e1de" width="28" height="28" alt="" decoding="async">
+          <span>fishcut</span>
+        </a>
+        <p>ショート動画を作るオープンソースのハーネス</p>
+        <ul class="footer-langs" aria-label="言語">
+            <li><a href="../../how-it-works/" hreflang="ko" lang="ko">한국어</a></li>
+            <li><a href="../../en/how-it-works/" hreflang="en" lang="en">English</a></li>
+            <li><a href="../../ja/how-it-works/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li>
+            <li><a href="../../zh/how-it-works/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+        </ul>
+      </div>
+      <nav class="footer-links" aria-label="フッターのリンク">
+        <ul>
+          <li><a href="../data/" data-nav="data">連携とデータ</a></li>
+          <li><a href="../privacy/" data-nav="privacy">プライバシーポリシー</a></li>
+          <li><a href="../terms/" data-nav="terms">利用規約</a></li>
+          <li><a href="../how-it-works/" data-nav="how-it-works">アップロードの仕組み</a></li>
+          <li><a href="https://github.com/NomaDamas/fishcut" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.youtube.com/@nomadamas_korea" target="_blank" rel="noopener">YouTubeチャンネル</a></li>
+        </ul>
+      </nav>
+      <div class="footer-meta">
+        <p>お問い合わせ <a href="mailto:hello@aidenahn.com">hello@aidenahn.com</a></p>
+        <p>商号：에이든 (Aiden) / 代表者：안승원 (Seungwon Ahn) / 個人事業主、大韓民国。Apache-2.0 License。 <a href="https://www.aidenahn.com/business" target="_blank" rel="noopener">運営者情報</a></p>
+      </div>
+    </div>
+    <div class="wrap footer-legal">
+      <p>YouTube、Instagram、TikTokの連携は任意です。連携すると、動画の投稿と指標の確認のためにアカウントのデータを使います。 <a href="../data/">要求する権限と保存場所</a></p>
+      <p>CapCutは所有者の商標、TikTokはTikTok Pte. Ltd.の商標です。YouTubeはGoogle LLCの商標、InstagramとMetaはMeta Platforms, Inc.の商標です。fishcutは、CapCut、TikTok、YouTube、Google、Instagram、Metaとは提携しておらず、公認も受けていません。Claude（Anthropic）、Codex（OpenAI）、Cursor（Anysphere）、Gemini（Google）、Pi（Earendil）の名称とロゴは各社のものであり、fishcutはこれらの会社とも提携していません。</p>
+      <p>更新日 2026-12-16</p>
+    </div>
+  </footer>
+</body>
+</html>

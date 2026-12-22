@@ -41,6 +41,7 @@
   --section: clamp(84px, 10vw, 144px);
   --head-gap: clamp(36px, 4.5vw, 64px);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --who: 64px; /* the column that says who did it: "Agent", "You" */
 }
 
 /* Base */
@@ -168,7 +169,8 @@ kbd {
   margin-inline: auto;
 }
 
-/* Type: Geist and Pretendard at 600, set tighter as it grows. Korean needs less tracking and more leading. */
+/* Type: Geist and Pretendard at 600, set tighter as it grows. Korean, Japanese and Chinese need smaller letters and
+   more leading. What only Japanese and Chinese need stands under "Languages". */
 
 h1,
 h2 {
@@ -195,13 +197,13 @@ h3 {
   letter-spacing: -0.015em;
 }
 
-h1:lang(ko) {
+h1:is(:lang(ko), :lang(ja), :lang(zh)) {
   font-size: clamp(38px, 5.4vw, 76px);
   line-height: 1.14;
   letter-spacing: -0.045em;
 }
 
-h2:lang(ko) {
+h2:is(:lang(ko), :lang(ja), :lang(zh)) {
   font-size: clamp(29px, 3.3vw, 47px);
   line-height: 1.22;
   letter-spacing: -0.035em;
@@ -233,6 +235,55 @@ figcaption {
   color: var(--ink-3);
   font-size: 14px;
   line-height: 1.6;
+}
+
+/* Languages. Japanese and Chinese are drawn with the fonts of the system. Their lines may end after any letter, and
+   their letters fill a square, so they are not set tight. */
+
+:root:lang(ja) {
+  --font: "Geist", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif;
+  --who: 92px;
+}
+
+:root:lang(zh) {
+  --font: "Geist", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+}
+
+:root:is(:lang(ja), :lang(zh)) body {
+  word-break: normal;
+  line-break: strict;
+}
+
+:root:is(:lang(ja), :lang(zh)) :is(h1, h2, h3, .dive-text) {
+  letter-spacing: 0;
+}
+
+/* a title ends its lines at the marks and <br> */
+:root:is(:lang(ja), :lang(zh)) :is(h1, h2, .dive-text) {
+  word-break: keep-all;
+}
+
+/* no line with one letter at the end of a text, and the lines of a short title are about as long as each other. Not
+   in tables: Safari sets a narrow cell one letter to a line. */
+:root:is(:lang(ja), :lang(zh)) main :is(p, li, figcaption) {
+  text-wrap: pretty;
+}
+
+:root:lang(zh) main h3 {
+  text-wrap: balance;
+}
+
+/* where the browser knows Japanese phrases, lines end between them, but a phrase is too wide for the cells of a table */
+:root:lang(ja) body {
+  word-break: auto-phrase;
+}
+
+:root:lang(ja) .doc table {
+  word-break: normal;
+}
+
+:root:lang(ja) :is(h1, h2, .dive-text) {
+  font-feature-settings: "palt";
 }
 
 /* Links in body text */
@@ -636,7 +687,7 @@ figcaption {
   text-wrap: balance;
 }
 
-.dive-text:lang(ko) {
+.dive-text:is(:lang(ko), :lang(ja), :lang(zh)) {
   font-size: clamp(25px, 4.2vw, 64px);
   line-height: 1.38;
   letter-spacing: -0.04em;
@@ -892,6 +943,10 @@ figcaption {
   margin-top: 14px;
 }
 
+.film figcaption a {
+  white-space: nowrap;
+}
+
 .agent-strip {
   display: flex;
   flex-wrap: wrap;
@@ -968,7 +1023,7 @@ figcaption {
 .history button,
 .history li:not(:has(button)) {
   display: grid;
-  grid-template-columns: 64px minmax(0, 1fr);
+  grid-template-columns: var(--who) minmax(0, 1fr);
   gap: 12px;
   align-items: center;
   width: 100%;
@@ -1075,7 +1130,7 @@ figcaption {
   grid-template-rows: auto auto auto;
   gap: 4px;
   margin-top: var(--head-gap);
-  padding-left: 88px;
+  padding-left: calc(var(--who) + 24px);
   list-style: none;
 }
 
@@ -1230,7 +1285,7 @@ figcaption {
   font-size: clamp(30px, 3.4vw, 49px);
 }
 
-.cli h2:lang(ko) {
+.cli h2:is(:lang(ko), :lang(ja), :lang(zh)) {
   font-size: clamp(28px, 2.9vw, 41px);
 }
 
@@ -1840,6 +1895,14 @@ figcaption {
   content: "Contents";
 }
 
+.doc .toc:lang(ja)::before {
+  content: "目次";
+}
+
+.doc .toc:lang(zh)::before {
+  content: "目录";
+}
+
 .doc .toc ol {
   padding-left: 1.4em;
   columns: 2;
@@ -2353,7 +2416,7 @@ figcaption {
 
   .lane-step p {
     display: grid;
-    grid-template-columns: 68px minmax(0, 1fr);
+    grid-template-columns: calc(var(--who) + 4px) minmax(0, 1fr);
     padding: 12px 14px;
   }
 
@@ -2453,7 +2516,7 @@ figcaption {
     font-size: 38px;
   }
 
-  h1:lang(ko) {
+  h1:is(:lang(ko), :lang(ja), :lang(zh)) {
     font-size: 34px;
   }
 
@@ -2478,7 +2541,7 @@ figcaption {
     font-size: clamp(30px, 5.6vw, 44px);
   }
 
-  .hero-top h1:lang(ko) {
+  .hero-top h1:is(:lang(ko), :lang(ja), :lang(zh)) {
     font-size: clamp(27px, 4.8vw, 40px);
   }
 

@@ -25,6 +25,26 @@
       ytPlayer: (title) => `YouTube player: ${title}`,
       videoPlayer: (title) => `Video: ${title}`,
     },
+    ja: {
+      play: "再生",
+      pause: "一時停止",
+      filmPlay: "録画を再生",
+      filmPause: "録画を一時停止",
+      undone: (what, now) => `取り消しました：${what}。現在の画面：${now}`,
+      redone: (what, now) => `やり直しました：${what}。現在の画面：${now}`,
+      ytPlayer: (title) => `YouTubeプレーヤー：${title}`,
+      videoPlayer: (title) => `動画：${title}`,
+    },
+    "zh-Hans": {
+      play: "播放",
+      pause: "暂停",
+      filmPlay: "播放录屏",
+      filmPause: "暂停录屏",
+      undone: (what, now) => `已撤销：${what}。当前画面：${now}`,
+      redone: (what, now) => `已重做：${what}。当前画面：${now}`,
+      ytPlayer: (title) => `YouTube 播放器：${title}`,
+      videoPlayer: (title) => `视频：${title}`,
+    },
   };
   const t = TEXT[document.documentElement.lang] || TEXT.ko;
 

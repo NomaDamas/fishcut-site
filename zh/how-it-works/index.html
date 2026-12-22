@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>上传流程说明 | fishcut</title>
+  <meta name="description" content="本页说明 fishcut 如何发布视频、分析数据、查找公开视频，以及如何断开连接。可用功能取决于安装的版本、平台审核和账号权限。">
+  <link rel="canonical" href="https://fishcut.nomadamas.org/zh/how-it-works/">
+  <link rel="alternate" hreflang="ko" href="https://fishcut.nomadamas.org/how-it-works/">
+  <link rel="alternate" hreflang="en" href="https://fishcut.nomadamas.org/en/how-it-works/">
+  <link rel="alternate" hreflang="ja" href="https://fishcut.nomadamas.org/ja/how-it-works/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://fishcut.nomadamas.org/zh/how-it-works/">
+  <link rel="alternate" hreflang="x-default" href="https://fishcut.nomadamas.org/en/how-it-works/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="fishcut">
+  <meta property="og:title" content="上传流程说明 | fishcut">
+  <meta property="og:description" content="本页说明 fishcut 如何发布视频、分析数据、查找公开视频，以及如何断开连接。可用功能取决于安装的版本、平台审核和账号权限。">
+  <meta property="og:url" content="https://fishcut.nomadamas.org/zh/how-it-works/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://fishcut.nomadamas.org/assets/og-image-zh.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="fishcut 标志、“剪视频，交给你的智能体”字样和 fishcut 编辑器界面">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="上传流程说明 | fishcut">
+  <meta name="twitter:description" content="本页说明 fishcut 如何发布视频、分析数据、查找公开视频，以及如何断开连接。可用功能取决于安装的版本、平台审核和账号权限。">
+  <meta name="twitter:image" content="https://fishcut.nomadamas.org/assets/og-image-zh.png">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="icon" href="../../assets/favicon-32.png?v=d9fb7a75" type="image/png" sizes="32x32">
+  <link rel="icon" href="../../assets/favicon-192.png?v=0a2c7142" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=53c873e0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/style.css?v=da02966b">
+  <script src="../../assets/main.js?v=7f4a108f" defer></script>
+</head>
+<body data-page="how-it-works">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="../" aria-label="fishcut 首页">
+        <img class="mark" src="../../assets/fishcut-logo.svg?v=c021e1de" width="28" height="28" alt="" decoding="async">
+        <span>fishcut</span>
+      </a>
+      <nav class="site-nav" aria-label="主菜单">
+        <ul class="nav-pages">
+          <li><a href="../#how">工作方式</a></li>
+          <li><a href="../#examples">作品</a></li>
+        </ul>
+        <details class="nav-lang" data-lang>
+          <summary>
+            <span class="sr-only">语言</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M2.75 10h14.5M10 2.75c4 4.4 4 10.1 0 14.5M10 2.75c-4 4.4-4 10.1 0 14.5"/></svg>
+            简体中文
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
+          </summary>
+          <ul>
+            <li><a href="../../how-it-works/" hreflang="ko" lang="ko">한국어</a></li>
+            <li><a href="../../en/how-it-works/" hreflang="en" lang="en">English</a></li>
+            <li><a href="../../ja/how-it-works/" hreflang="ja" lang="ja">日本語</a></li>
+            <li><a href="../../zh/how-it-works/" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">简体中文</a></li>
+          </ul>
+        </details>
+        <a class="nav-gh" href="https://github.com/NomaDamas/fishcut" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="doc-main">
+    <div class="wrap doc-layout">
+      <nav class="doc-side" aria-label="文档">
+        <p class="doc-side-title">文档</p>
+        <ul>
+          <li><a href="../data/" data-nav="data">连接与数据</a></li>
+          <li><a href="../privacy/" data-nav="privacy">隐私政策</a></li>
+          <li><a href="../terms/" data-nav="terms">服务条款</a></li>
+          <li><a href="../how-it-works/" data-nav="how-it-works">上传流程说明</a></li>
+        </ul>
+        <a class="doc-back" href="../">返回 fishcut 首页</a>
+      </nav>
+      <article class="doc">
+<h1>上传流程说明</h1>
+<p class="lede">本页说明 fishcut 如何发布视频、分析数据、查找公开视频，以及如何断开连接。可用功能取决于安装的版本、平台审核和账号权限。</p>
+<p class="meta">更新日期 <time datetime="2026-12-13">2026-12-13</time></p>
+
+<nav class="toc" aria-label="本页目录">
+	<ol>
+		<li><a href="#architecture">架构</a></li>
+		<li><a href="#flow">从连接到上传</a></li>
+		<li><a href="#scopes">fishcut 请求的权限</a></li>
+		<li><a href="#data">fishcut 存储的数据</a></li>
+		<li><a href="#revoke">取消授权与删除数据</a></li>
+		<li><a href="#quota">上传限额</a></li>
+		<li><a href="#tiktok">连接 TikTok 和 Instagram，读取指标</a></li>
+	</ol>
+</nav>
+
+<h2 id="architecture">1. 架构</h2>
+<p>fishcut 编辑器是在您的电脑上运行的桌面应用。界面和命令行（CLI）共用一个守护进程，它在这台电脑的地址（<code>127.0.0.1</code>）上运行。编辑器将 Google 账号连接请求和 YouTube 上传请求直接发送给 Google。下方的架构图展示 YouTube 连接。YouTube 连接和上传没有中间服务器，因此运营者不会收到 YouTube 令牌、频道信息或视频。TikTok 和 Instagram 的连接见第 7 节。</p>
+<div class="diagram" role="img" aria-label="架构图：Claude Code 或 Codex 通过命令行（CLI）使用这台电脑上的 fishcut 编辑器，人通过桌面应用的界面使用它。编辑器直接向 Google OAuth 和 YouTube Data API 发送请求。YouTube 连接没有中间服务器。">
+	<svg viewBox="0 0 760 330" width="760" height="330" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="none" stroke="currentColor">
+		<defs>
+			<marker id="hiw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+				<path d="M0 0 L10 5 L0 10 z" fill="currentColor" stroke="none" />
+			</marker>
+		</defs>
+		<g class="box">
+			<rect x="10" y="40" width="190" height="72" rx="14" />
+			<text x="105" y="70" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600">Claude Code, Codex</text>
+			<text x="105" y="92" text-anchor="middle" fill="currentColor" stroke="none" opacity=".7">智能体</text>
+		</g>
+		<g class="box">
+			<rect x="10" y="200" width="190" height="72" rx="14" />
+			<text x="105" y="230" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600">浏览器</text>
+			<text x="105" y="252" text-anchor="middle" fill="currentColor" stroke="none" opacity=".7">由人检查并批准</text>
+		</g>
+		<g class="box box-main">
+			<rect x="285" y="105" width="200" height="104" rx="16" stroke-width="2" />
+			<text x="385" y="146" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700" font-size="15">fishcut 编辑器</text>
+			<text x="385" y="170" text-anchor="middle" fill="currentColor" stroke="none" opacity=".7">这台电脑，127.0.0.1</text>
+			<text x="385" y="190" text-anchor="middle" fill="currentColor" stroke="none" opacity=".7">钥匙串和本地文件</text>
+		</g>
+		<g class="box">
+			<rect x="565" y="40" width="185" height="72" rx="14" />
+			<text x="657" y="70" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600">Google OAuth</text>
+			<text x="657" y="92" text-anchor="middle" fill="currentColor" stroke="none" opacity=".7">连接账号，取消授权</text>
+		</g>
+		<g class="box">
+			<rect x="565" y="200" width="185" height="72" rx="14" />
+			<text x="657" y="230" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600">YouTube Data API</text>
+			<text x="657" y="252" text-anchor="middle" fill="currentColor" stroke="none" opacity=".7">上传，确认状态</text>
+		</g>
+		<g class="edge">
+			<path d="M200 76 C 245 76, 250 130, 283 138" marker-end="url(#hiw-arrow)" />
+			<text x="214" y="66" fill="currentColor" stroke="none" opacity=".75">CLI</text>
+			<path d="M200 236 C 245 236, 250 186, 283 176" marker-end="url(#hiw-arrow)" />
+			<text x="206" y="264" fill="currentColor" stroke="none" opacity=".75">界面，批准</text>
+			<path d="M485 138 C 520 130, 525 76, 563 76" marker-end="url(#hiw-arrow)" />
+			<text x="420" y="96" fill="currentColor" stroke="none" opacity=".75">连接（PKCE）</text>
+			<path d="M485 176 C 520 186, 525 236, 563 236" marker-end="url(#hiw-arrow)" />
+			<text x="490" y="250" fill="currentColor" stroke="none" opacity=".75">HTTPS</text>
+		</g>
+		<g class="nobox" opacity=".75">
+			<rect x="285" y="262" width="200" height="44" rx="12" stroke-dasharray="5 5" />
+			<text x="385" y="289" text-anchor="middle" fill="currentColor" stroke="none">中间服务器：无</text>
+		</g>
+	</svg>
+</div>
+
+<h2 id="flow">2. 从连接到上传</h2>
+<ol class="steps">
+	<li>
+		<h3>打开发布面板</h3>
+		<p>在编辑器中选择发布。在带有内置 Google 客户端的 macOS 应用中，可以直接开始连接 YouTube。如果使用您自己的 OAuth 客户端，请用 <code class="command">fishcut publish app import-google --file &lt;文件&gt;</code> 导入桌面应用类型的 JSON 文件。</p>
+	</li>
+	<li>
+		<h3>连接 YouTube</h3>
+		<p>连接之前，请阅读 fishcut 隐私政策、fishcut 服务条款和 YouTube 服务条款。Google 账号的访问权限由账号所有者亲自授予。</p>
+		<p>在发布面板中点击“YouTube 연결”（连接 YouTube），默认浏览器会打开 Google 登录页面。选择账号，确认应用名称和下文第 3 节的权限。授权后，编辑器在这台电脑的临时地址接收结果（使用 PKCE 和 state 校验）。</p>
+		<figure>
+			<img src="../../assets/shots/channel-connect-dark.webp?v=156b5eae" width="384" height="190" alt="发布面板的频道区域有连接 YouTube、Instagram 和 TikTok 的按钮。" loading="lazy" />
+			<figcaption>尚未连接任何频道的发布面板。选择连接 YouTube 后，在浏览器中选择您的 Google 账号。</figcaption>
+		</figure>
+	</li>
+	<li>
+		<h3>确认频道</h3>
+		<p>连接完成后，编辑器用 <code>youtube.readonly</code> 读取并显示所连接频道的名称和 ID。请在此界面确认要上传到的频道是否正确。</p>
+	</li>
+	<li>
+		<h3>检查上传设置</h3>
+		<p>选择已连接的频道，填写标题和说明。确认公开范围、是否面向儿童、是否为合成内容和定时发布时间等发布设置。</p>
+		<p>点击“검토”（检查），确认要上传的视频文件、频道和最终文案。如果检查发现问题，请修改相应项目，然后重新检查。</p>
+		<figure>
+			<img src="../../assets/shots/upload-settings-dark.webp?v=2424534c" width="384" height="160" alt="标题和说明输入框，下方是“检查”按钮和“按检查过的内容上传”按钮。" loading="lazy" />
+			<figcaption>填写了标题和说明的示例。此示例没有连接频道，因此检查按钮和发布按钮不可用。</figcaption>
+		</figure>
+	</li>
+	<li>
+		<h3>由人确认并上传</h3>
+		<p>请确认有关 YouTube 服务条款、社区准则、版权和隐私保护的提示。在应用中完成检查后，点击“검토한 그대로 올리기”（按检查过的内容上传），fishcut 就会用 <code>youtube.upload</code> 权限发送检查过的内容。</p>
+	</li>
+	<li>
+		<h3>上传后确认状态</h3>
+		<p>定时发布时，fishcut 先以私享状态上传视频，再由 YouTube 在设定的时间公开。发布记录显示的是预定时间，实际状态可以在帖子管理中用 <code>youtube.readonly</code> 权限确认。更改或取消定时发布需要额外权限。取消后，视频保持私享状态。</p>
+	</li>
+</ol>
+
+<h2 id="scopes">3. fishcut 请求的权限</h2>
+<table>
+	<thead>
+		<tr><th scope="col">权限</th><th scope="col">用途</th><th scope="col">不用于</th></tr>
+	</thead>
+	<tbody>
+		<tr><td><code>youtube.upload</code></td><td>上传检查过的视频，并为处理完成的视频设置缩略图</td><td>管理评论</td></tr>
+		<tr><td><code>youtube.readonly</code></td><td>读取频道和视频信息、公开状态和定时发布时间</td><td>收集观看记录或订阅列表</td></tr>
+		<tr><td><code>yt-analytics.readonly</code></td><td>读取观看时长、留存率、展示次数和缩略图点击率等频道分析数据</td><td>读取收入</td></tr>
+		<tr><td><code>yt-analytics-monetary.readonly</code></td><td>您另行选择时，读取各视频的收入报告</td><td>修改视频</td></tr>
+		<tr><td><code>youtube.force-ssl</code></td><td>您另行选择时，修改标题、说明、标签、类别和定时发布，添加字幕，发表和管理评论</td><td>您没有要求的更改</td></tr>
+		<tr><td><code>drive.file</code></td><td>您另行连接 Drive 时，保存用于发送到 Instagram 的副本并共享链接</td><td>浏览 Drive 中的全部文件</td></tr>
+	</tbody>
+</table>
+<p>fishcut 使用从 Google API 收到的信息，以及将这些信息传输到其他应用时，均遵守 <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API 服务用户数据政策</a>，包括其中的有限使用要求。</p>
+<p lang="en">fishcut's use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.</p>
+
+<h2 id="data">4. fishcut 存储的数据</h2>
+<p>账号连接令牌保存在这台设备的 macOS 钥匙串中。发布状态和项目文件不另行加密。</p>
+<table>
+	<thead>
+		<tr><th scope="col">数据</th><th scope="col">用途</th><th scope="col">保留与删除</th></tr>
+	</thead>
+	<tbody>
+		<tr><td>Google 刷新令牌</td><td>YouTube 或 Drive 请求的认证</td><td>断开相应服务的连接时，从钥匙串中删除</td></tr>
+		<tr><td>频道 ID 和名称</td><td>确认目标频道</td><td>断开连接时，从连接列表中移除</td></tr>
+		<tr><td>YouTube 发布记录、文件哈希值和频道分析数据</td><td>确认结果，防止重复发布</td><td>断开连接后按账号保留 7 天。分析数据还适用最后一次读取后 30 天的期限</td></tr>
+		<tr><td>上传设置（标题、说明、标签、公开范围等）</td><td>下次上传时重新使用您输入的内容</td><td>保留到您更改或删除为止。</td></tr>
+		<tr><td>您自行注册的 OAuth 客户端 ID 和密钥</td><td>连接 Google</td><td>保留到您更改或删除为止</td></tr>
+		<tr><td>TikTok 和 Instagram 令牌</td><td>上传请求和指标读取请求的认证</td><td>断开连接时，立即从钥匙串中删除。</td></tr>
+		<tr><td>TikTok 和 Instagram 的发布记录和指标</td><td>频道分析</td><td>断开连接后按账号保留 30 天。断开连接时，不保留 Instagram 评论正文</td></tr>
+		<tr><td>TikTok Business 和 Discovery 令牌</td><td>额外的视频分析和热门视频搜索</td><td>先断开账号分析，再断开发布频道。广告主搜索和手动添加的密钥需另行移除。</td></tr>
+	</tbody>
+</table>
+<aside class="note">
+	<p>电脑睡眠或程序关闭时，清理可能会延迟。另外制作的备份由您自行管理。详情见<a href="../privacy/#retention">隐私政策中的保留期限</a>。</p>
+</aside>
+
+<h2 id="revoke">5. 取消授权与删除数据</h2>
+<ol>
+	<li>断开 YouTube 连接时，fishcut 会请求 Google 取消授权。即使无法确认响应，也会删除本地令牌。断开 Drive 连接只会移除本地连接。</li>
+	<li>请在 <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener">Google 账号权限管理</a>中取消授权。如需删除已有的 Drive 副本或停止共享链接，请直接在 Drive 中操作。</li>
+	<li>删除状态文件夹只会清除该文件夹中的本地数据，不会向 Google 发送取消授权的请求。操作系统凭据存储中的密钥、单独的项目文件、备份和已上传到 YouTube 的视频不受影响。</li>
+</ol>
+
+<h2 id="quota">6. 上传限额</h2>
+<p>YouTube Data API 的 <code>videos.insert</code> 上传限额适用于您使用的 Google Cloud 项目。实际限额请在该项目的配额页面确认。fishcut 提出增加限额的申请，不代表申请已获批准或已经生效。本页不保证每天可以上传的次数。</p>
+
+<h2 id="tiktok">7. 连接 TikTok 和 Instagram，读取指标</h2>
+<p>除 YouTube 外，您还可以连接 TikTok 和 Instagram 账号。这些连接是可选的。信息处理方式的完整说明见<a href="../privacy/#meta-tiktok">隐私政策第 3 节</a>，这里只说明流程。</p>
+<ol class="steps">
+	<li>
+		<h3>连接账号</h3>
+		<p>在发布面板中选择连接 TikTok 或 Instagram，默认浏览器会打开。账号所有者亲自授权。使用内置应用连接时，运营者的认证中继服务器（<code>auth.fishcut.aidenahn.com</code>）负责交换授权代码，以及刷新 TikTok 令牌和取消授权。中继服务器不存储令牌。连接结果会返回这台电脑（<code>127.0.0.1</code>）。</p>
+	</li>
+	<li>
+		<h3>检查并上传</h3>
+		<p>fishcut 默认向 TikTok 发送草稿，由您在 TikTok 应用中自行发布。如果有直接发布权限，fishcut 会查询账号的最新设置，由您确认视频、公开范围、商业内容披露和音乐使用条件，并表示同意。定时发送要求这台电脑处于开机状态。</p>
+		<p>Instagram 可以选择普通 Reels，或先向非粉丝公开的试播 Reels（Trial Reels）。您可以指定封面、合作者和音频。如果您另行连接了 Drive，无论视频长短，每次向 Instagram 发送时都会上传一份副本，并共享给任何知道链接的人。发布后，Drive 中的副本和共享仍会保留。</p>
+	</li>
+	<li>
+		<h3>读取指标</h3>
+		<p>“指标”页面读取已连接账号的帖子和表现。如果 TikTok 提供，您还可以在频道设置中查看个人简介、认证标识和主页链接。如果您设置了另行授权的 TikTok Business 令牌，并且该令牌与已连接频道属于同一账号，fishcut 还会读取匹配视频的观看时长、完播率和流量来源。对于 Instagram，经您允许后，fishcut 会读取成效分析和评论，并发送您检查过的回复或评论管理请求。</p>
+		<p>查找公开视频的方式有：用 YouTube API 密钥搜索，查询 Instagram 公开专业账户和搜索话题标签，查询 TikTok 公开链接的信息和搜索热门视频。如果您选择搜索 Instagram 音频或话题标签，Facebook 用户令牌也会保存在钥匙串中。搜索 TikTok 热门视频需要另行获得 Discovery 批准，还需要广告主 ID 和专用令牌。</p>
+		<p>如果“设置”的发布页面中有 TikTok Business，请在账号视频分析中选择发布频道，然后用同一账号授权。如需搜索热门视频，请另行授权 Discovery，并从已授权的列表中选择广告主。断开连接时，fishcut 也会请求 TikTok 取消授权。如果只在设备上删除，TikTok 上的授权仍然有效。</p>
+	</li>
+	<li>
+		<h3>断开连接并取消授权</h3>
+		<p>断开连接时，fishcut 会删除本地令牌并停止同步。对于 TikTok，还会请求取消授权。请在 <a href="https://www.tiktok.com/setting" target="_blank" rel="noopener">TikTok 设置</a>或 Facebook 的<a href="https://www.facebook.com/settings?tab=business_tools" target="_blank" rel="noopener">业务集成工具（Business Integrations）</a>中取消授权。单独的分析令牌和搜索令牌，请在“设置”中分别移除，并在签发方处取消授权。</p>
+	</li>
+</ol>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="wordmark" href="../" aria-label="fishcut 首页">
+          <img class="mark" src="../../assets/fishcut-logo.svg?v=c021e1de" width="28" height="28" alt="" decoding="async">
+          <span>fishcut</span>
+        </a>
+        <p>做短视频的开源 harness</p>
+        <ul class="footer-langs" aria-label="语言">
+            <li><a href="../../how-it-works/" hreflang="ko" lang="ko">한국어</a></li>
+            <li><a href="../../en/how-it-works/" hreflang="en" lang="en">English</a></li>
+            <li><a href="../../ja/how-it-works/" hreflang="ja" lang="ja">日本語</a></li>
+            <li><a href="../../zh/how-it-works/" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">简体中文</a></li>
+        </ul>
+      </div>
+      <nav class="footer-links" aria-label="页脚链接">
+        <ul>
+          <li><a href="../data/" data-nav="data">连接与数据</a></li>
+          <li><a href="../privacy/" data-nav="privacy">隐私政策</a></li>
+          <li><a href="../terms/" data-nav="terms">服务条款</a></li>
+          <li><a href="../how-it-works/" data-nav="how-it-works">上传流程说明</a></li>
+          <li><a href="https://github.com/NomaDamas/fishcut" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.youtube.com/@nomadamas_korea" target="_blank" rel="noopener">YouTube 频道</a></li>
+        </ul>
+      </nav>
+      <div class="footer-meta">
+        <p>联系方式 <a href="mailto:hello@aidenahn.com">hello@aidenahn.com</a></p>
+        <p>商号：에이든 (Aiden) / 代表人：안승원 (Seungwon Ahn) / 个体经营者，大韩民国。Apache-2.0 License. <a href="https://www.aidenahn.com/business" target="_blank" rel="noopener">运营者信息</a></p>
+      </div>
+    </div>
+    <div class="wrap footer-legal">
+      <p>连接 YouTube、Instagram 或 TikTok 是可选的。连接账号后，fishcut 用账号数据发布视频，并显示视频的指标。 <a href="../data/">请求哪些权限，数据存储在哪里</a></p>
+      <p>CapCut 是其所有者的商标，TikTok 是 TikTok Pte. Ltd. 的商标。YouTube 是 Google LLC 的商标，Instagram 和 Meta 是 Meta Platforms, Inc. 的商标。fishcut 与 CapCut、TikTok、YouTube、Google、Instagram 和 Meta 没有关联关系，也未获得它们的认可。Claude（Anthropic）、Codex（OpenAI）、Cursor（Anysphere）、Gemini（Google）和 Pi（Earendil）的名称和标志归各自公司所有，fishcut 与这些公司也没有关联关系。</p>
+      <p>更新日期 2026-12-16</p>
+    </div>
+  </footer>
+</body>
+</html>

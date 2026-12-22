@@ -54,6 +54,34 @@ PHRASES = {
         "data_table": "Data fishcut stores",
         "revoke_steps": "Revoking access and deleting data",
     },
+    "ja": {
+        "trademark": "Google LLCの商標",
+        "data_purpose": "連携すると、動画の投稿と指標の確認のためにアカウントのデータを使います",
+        "no_affiliation": "提携しておらず、公認も受けていません",
+        "limited_use": "限定使用の要件を含む",
+        "human_upload": "最後のアップロードボタンは人が押します",
+        "cookies": "Cookie",
+        "no_ads": "広告を掲載せず",
+        "retention": ("保存期間", "7日間", "30日間"),
+        "diagram": "構成図",
+        "data_table": "保存するデータ",
+        "revoke_steps": "アクセス権の取り消しとデータの削除",
+        "korean_wins": "韓国語版が優先します",
+    },
+    "zh-Hans": {
+        "trademark": "Google LLC 的商标",
+        "data_purpose": "连接账号后，fishcut 用账号数据发布视频，并显示视频的指标",
+        "no_affiliation": "没有关联关系",
+        "limited_use": "包括其中的有限使用要求",
+        "human_upload": "最后的上传按钮由人按下",
+        "cookies": "Cookie",
+        "no_ads": "不展示广告",
+        "retention": ("保留期限", "7 天", "30 天"),
+        "diagram": "架构图",
+        "data_table": "fishcut 存储的数据",
+        "revoke_steps": "取消授权与删除数据",
+        "korean_wins": "以韩文版为准",
+    },
 }
 
 
@@ -276,6 +304,10 @@ def check_site(publish: bool) -> list[tuple[str, str, bool]]:
             raw = (ROOT / cfg["langs"][code]["path"] / "how-it-works/index.html").read_text(encoding="utf-8")
             add("architecture diagram", words.get("diagram", "\0") in raw)
             add("data table and revoke steps", words.get("data_table", "\0") in text and words.get("revoke_steps", "\0") in text)
+
+        if "korean_wins" in words:
+            for name in ("privacy", "terms"):
+                results.append((f"{code}/{name}", "says that the Korean text wins", words["korean_wins"] in pages[name][1]))
 
     # The languages are translations of one page, so their structure must match.
     for code in live[1:]:

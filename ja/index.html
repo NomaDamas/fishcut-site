@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>fishcut | 動画編集は、エージェントに</title>
+  <meta name="description" content="ショート動画を作るオープンソースのハーネスです。Claude CodeやCodexなどのAIコーディングエージェントはコマンドラインで編集し、人はタイムラインで直します。編集の履歴はひとつで、どちらの編集も取り消せます。国際版CapCutの下書きを開けます。完成した動画はYouTube、Instagram、TikTokに投稿し、成果を確認できます。">
+  <link rel="canonical" href="https://fishcut.nomadamas.org/ja/">
+  <link rel="alternate" hreflang="ko" href="https://fishcut.nomadamas.org/">
+  <link rel="alternate" hreflang="en" href="https://fishcut.nomadamas.org/en/">
+  <link rel="alternate" hreflang="ja" href="https://fishcut.nomadamas.org/ja/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://fishcut.nomadamas.org/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://fishcut.nomadamas.org/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="fishcut">
+  <meta property="og:title" content="fishcut | 動画編集は、エージェントに">
+  <meta property="og:description" content="ショート動画を作るオープンソースのハーネスです。Claude CodeやCodexなどのAIコーディングエージェントはコマンドラインで編集し、人はタイムラインで直します。編集の履歴はひとつで、どちらの編集も取り消せます。国際版CapCutの下書きを開けます。完成した動画はYouTube、Instagram、TikTokに投稿し、成果を確認できます。">
+  <meta property="og:url" content="https://fishcut.nomadamas.org/ja/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://fishcut.nomadamas.org/assets/og-image-ja.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="fishcutのロゴと「動画編集は、エージェントに。」の文字。右側にfishcutのエディタの画面">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="fishcut | 動画編集は、エージェントに">
+  <meta name="twitter:description" content="ショート動画を作るオープンソースのハーネスです。Claude CodeやCodexなどのAIコーディングエージェントはコマンドラインで編集し、人はタイムラインで直します。編集の履歴はひとつで、どちらの編集も取り消せます。国際版CapCutの下書きを開けます。完成した動画はYouTube、Instagram、TikTokに投稿し、成果を確認できます。">
+  <meta name="twitter:image" content="https://fishcut.nomadamas.org/assets/og-image-ja.png">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../assets/favicon-32.png?v=d9fb7a75" type="image/png" sizes="32x32">
+  <link rel="icon" href="../assets/favicon-192.png?v=0a2c7142" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=53c873e0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../assets/style.css?v=da02966b">
+  <script src="../assets/main.js?v=7f4a108f" defer></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top" aria-label="fishcutのホーム">
+        <img class="mark" src="../assets/fishcut-logo.svg?v=c021e1de" width="28" height="28" alt="" decoding="async">
+        <span>fishcut</span>
+      </a>
+      <nav class="site-nav" aria-label="メインメニュー">
+        <ul class="nav-pages">
+          <li><a href="#how">仕組み</a></li>
+          <li><a href="#examples">作例</a></li>
+        </ul>
+        <details class="nav-lang" data-lang>
+          <summary>
+            <span class="sr-only">言語</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M2.75 10h14.5M10 2.75c4 4.4 4 10.1 0 14.5M10 2.75c-4 4.4-4 10.1 0 14.5"/></svg>
+            日本語
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
+          </summary>
+          <ul>
+            <li><a href="../" hreflang="ko" lang="ko">한국어</a></li>
+            <li><a href="../en/" hreflang="en" lang="en">English</a></li>
+            <li><a href="../ja/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li>
+            <li><a href="../zh/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+          </ul>
+        </details>
+        <a class="nav-gh" href="https://github.com/NomaDamas/fishcut" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- One recorded session, with its scenes as clips under it. Scrolling on goes into the preview: the photo on it
+         fills the screen and carries one sentence (main.js). -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-top">
+        <h1 id="hero-title">動画編集は、<br>エージェントに。</h1>
+        <div class="hero-side">
+          <p class="hero-body">fishcutは、ショート動画を作るオープンソースのハーネスです。エージェントはコマンドラインで編集し、あなたはタイムラインで直します。編集の履歴はひとつ。どちらの編集も取り消せます。</p>
+          <div class="hero-links">
+            <a class="btn btn-primary" href="https://github.com/NomaDamas/fishcut" target="_blank" rel="noopener">GitHubで見る</a>
+            <a class="btn btn-ghost" href="#examples">作例を見る</a>
+          </div>
+          <p class="fine">Appleシリコン搭載のMacで動きます。Apache-2.0。</p>
+        </div>
+      </div>
+      <div class="dive" data-dive>
+        <figure class="wrap film" data-film>
+          <!-- data-preview: where the poster shows the photo (left, top, width, height as shares of the poster) -->
+          <div class="film-screen" data-preview="0.4731 0.141 0.26 0.74">
+            <img src="../assets/film/agent-cut-poster.webp?v=5c84b9da" width="1600" height="1000" fetchpriority="high" alt="fishcutのエディタ。右側のチャットでは、エージェントに字幕と写真を頼んでいます。左下のタイムラインには、字幕10個、写真6枚、ナレーションが並んでいます。中央の縦長のプレビューには、木星の写真と字幕が表示されています。">
+            <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/film/agent-cut.mp4?v=5e8b26d1" type="video/mp4"></video>
+            <button class="film-play" type="button" data-film-play hidden aria-label="録画を再生">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M4.5 2.8v10.4L13 8z"/><rect class="i-pause" x="3.5" y="3" width="3" height="10" rx="1"/><rect class="i-pause" x="9.5" y="3" width="3" height="10" rx="1"/></svg>
+              <span>再生</span>
+            </button>
+          </div>
+          <ol class="scenes" data-scenes>
+            <li data-t="0" style="--d: 2.4"><span class="scene-t">0:00</span> <span class="scene-name">編集を頼む</span></li>
+            <li data-t="2.4" style="--d: 3.2"><span class="scene-t">0:02</span> <span class="scene-name">エージェントが編集</span></li>
+            <li data-t="5.6" style="--d: 2.4"><span class="scene-t">0:05</span> <span class="scene-name">手で直す</span></li>
+            <li data-t="8" style="--d: 3.7"><span class="scene-t">0:08</span> <span class="scene-name">どちらも取り消せる</span></li>
+            <li data-t="11.7" style="--d: 4.4"><span class="scene-t">0:11</span> <span class="scene-name">言葉に合わせてカット</span></li>
+          </ol>
+          <figcaption>実際の作業を通しで録画したものです。エージェントが作業した22秒は早送りにしています。エディタの表示は韓国語です。写真：NASA/JPL-Caltech。<a href="../assets/film/agent-cut.mp4?v=5e8b26d1" target="_blank" rel="noopener">録画を大きく見る</a></figcaption>
+        </figure>
+        <div class="dive-view">
+          <img class="dive-photo" src="../assets/film/jupiter.webp?v=a8c87427" width="1080" height="1920" alt="">
+          <p class="wrap dive-text">この編集は、エージェントが22秒で。<br>最後の仕上げは、まだ人の手で。<br>だから、ひとつの編集を、ふたりで。</p>
+        </div>
+      </div>
+      <div class="wrap agent-strip">
+        <p>対応エージェント</p>
+        <ul>
+          <li><img src="../assets/agents/claude.svg?v=ed1304e4" width="18" height="18" alt="">Claude Code</li>
+          <li><img src="../assets/agents/openai.svg?v=5af1c3da" width="18" height="18" alt="">Codex</li>
+          <li><img src="../assets/agents/cursor.svg?v=82d9792e" width="18" height="18" alt="">Cursor</li>
+          <li><img src="../assets/agents/gemini.svg?v=a4ba2fa5" width="18" height="18" alt="">Gemini</li>
+          <li><img src="../assets/agents/pi.svg?v=438a0e58" width="18" height="18" alt="">Pi</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- The project of the recording in four states. The visitor steps through its undo history. -->
+    <section class="section" id="history" aria-labelledby="history-title">
+      <div class="pin-stage">
+        <div class="wrap lab" data-lab>
+          <div class="lab-side">
+            <h2 id="history-title">エージェントと<br>同じ履歴を使う</h2>
+            <p class="section-desc">エージェントの編集も、エディタの通常のコマンドです。開いて直すことも、同じキーで取り消すこともできます。</p>
+            <p class="lab-try" data-lab-ui hidden>録画に出てきたプロジェクトで試してみてください。</p>
+            <ol class="history" data-lab-list>
+              <li data-state="3"><span class="who">あなた</span> <span class="what">字幕をひとつ移動</span></li>
+              <li data-state="2"><span class="who">エージェント</span> <span class="what">写真を6枚配置</span></li>
+              <li data-state="1"><span class="who">エージェント</span> <span class="what">字幕を追加</span></li>
+              <li data-state="0"><span class="who">開始</span> <span class="what">ナレーションのみ</span></li>
+            </ol>
+            <div class="lab-ctrl" data-lab-ui hidden>
+              <button class="btn btn-primary" type="button" data-lab-undo>取り消す <kbd>⌘Z</kbd></button>
+              <button class="btn btn-ghost" type="button" data-lab-redo>やり直す <kbd>Shift ⌘Z</kbd></button>
+            </div>
+            <p class="sr-only" aria-live="polite" data-lab-status></p>
+          </div>
+          <div class="lab-screen" data-lab-screen>
+            <img src="../assets/film/history-0.webp?v=e00a6ea0" width="1800" height="1332" loading="lazy" alt="タイムラインにはナレーションだけがあり、プレビューは真っ黒です。">
+            <img src="../assets/film/history-1.webp?v=8bf67e14" width="1800" height="1332" loading="lazy" alt="タイムラインに字幕が10個並んでいます。プレビューの黒い画面に、字幕がひとつ表示されています。">
+            <img src="../assets/film/history-2.webp?v=67daed7f" width="1800" height="1332" loading="lazy" alt="メイントラックが写真6枚で埋まっています。プレビューには、木星の写真と下寄りの字幕が表示されています。">
+            <img src="../assets/film/history-3.webp?v=09b69c85" width="1800" height="1332" loading="lazy" alt="字幕が、木星の写真の中央に移りました。">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two tracks: what the agent does, and where it waits for a person -->
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="pin-stage">
+        <div class="wrap how">
+          <div class="section-head">
+            <h2 id="how-title">作業はエージェント。<br>決めるのはあなた。</h2>
+            <p class="section-desc">ひとつのテーマが、ショート動画として投稿されるまでの流れです。あなたが決める番になると、エージェントは止まって待ちます。</p>
+          </div>
+          <ol class="lanes">
+            <li class="lane-step">
+              <h3>メッセージ</h3>
+              <p class="lane-agent"><span class="lane-who">エージェント</span> テーマを調べ、伝えるメッセージをひとつ提案します。</p>
+              <p class="lane-you"><span class="lane-who">あなた</span> メッセージを選びます。</p>
+            </li>
+            <li class="lane-step">
+              <h3>台本</h3>
+              <p class="lane-agent"><span class="lane-who">エージェント</span> 集めた資料をもとに台本を書きます。</p>
+              <p class="lane-you"><span class="lane-who">あなた</span> 台本を承認します。音声を作るのはその後です。</p>
+            </li>
+            <li class="lane-step">
+              <h3>音声</h3>
+              <p class="lane-agent"><span class="lane-who">エージェント</span> ナレーションを作り、単語ごとのタイミングを測ります。</p>
+              <p class="lane-you"><span class="lane-who">あなた</span> 有料の音声を選んだ場合は、費用を承認します。</p>
+            </li>
+            <li class="lane-step">
+              <h3>編集</h3>
+              <p class="lane-agent"><span class="lane-who">エージェント</span> 映像素材、字幕、音を配置します。</p>
+              <p class="lane-you"><span class="lane-who">あなた</span> キャンバスかタイムラインで直します。</p>
+            </li>
+            <li class="lane-step">
+              <h3>書き出し</h3>
+              <p class="lane-agent"><span class="lane-who">エージェント</span> ファイルを書き出し、映像と音をチェックします。</p>
+              <p class="lane-you"><span class="lane-who">あなた</span> 一度通して見て、承認します。</p>
+            </li>
+            <li class="lane-step">
+              <h3>投稿</h3>
+              <p class="lane-agent"><span class="lane-who">エージェント</span> タイトルと説明の下書きを作ります。</p>
+              <p class="lane-you"><span class="lane-who">あなた</span> 設定を確認し、アップロードボタンを押します。</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- The command line, with real output -->
+    <section class="section cli" id="cli" aria-labelledby="cli-title">
+      <div class="wrap cli-grid">
+        <div class="cli-text">
+          <h2 id="cli-title">コマンドを実行できれば、<br>動画も編集できる</h2>
+          <p class="section-desc">エディタ、CLI、内蔵エージェントは、あなたのMacで動くひとつのプログラムに、同じJSONコマンドを送ります。エージェントは<code>fishcut commands</code>でコマンドの一覧を取得します。</p>
+          <ul class="cli-points">
+            <li>まとめて送ったコマンドは、すべて適用されるか、まったく適用されないかのどちらかです。取り消しも1回で済みます。</li>
+            <li>履歴の1件ごとに、誰の編集かが残ります。</li>
+            <li>エージェントは、読み取ったバージョンを添えて編集を送ります。その後にあなたがプロジェクトを変更していれば、その編集は拒否されます。</li>
+            <li>音声の作成、書き出し、アップロードは、必要な承認が記録されるまで待ちます。</li>
+          </ul>
+        </div>
+        <figure class="term">
+          <pre tabindex="0" aria-label="ターミナルの出力"><code><span class="t-cmd">fishcut undo --json</span>
+{ "ok": true,
+  "undone": [{ "actor": <span class="t-you">"human"</span>,
+    "commands": ["segment.set_transform"] }] }
+
+<span class="t-cmd">fishcut undo --json</span>
+{ "ok": true,
+  "undone": [{ "actor": <span class="t-agent">"ai"</span>,
+    "commands": ["segment.insert", <span class="t-dim">... 全6件</span>] }] }
+
+<span class="t-cmd">fishcut redo</span>
+<span class="t-cmd">fishcut redo</span>
+
+<span class="t-cmd">fishcut export --wait</span>
+blocked export
+  visual_check           <span class="t-dim">not started</span>
+  draft_approval         <span class="t-dim">not started</span></code></pre>
+          <figcaption>同じプロジェクトの出力を短くしたものです。この下書きはまだ誰も承認していないため、書き出しは止まりました。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- The editor itself. The figure uses the word times and cuts of the recorded project. -->
+    <section class="section" id="product" aria-labelledby="product-title">
+      <div class="pin-stage">
+        <div class="wrap words">
+          <div class="section-head">
+            <h2 id="product-title">中身は、本物の動画エディタ</h2>
+            <p class="section-desc">ナレーションは単語ごとにタイミングを測っているので、その単語を話す瞬間にカットを切り替えられます。下は、それぞれの写真が表す単語に合わせてカットを切り替えるよう、エージェントに頼んだ結果です。アンテナは「hello」、ロケットは「Voyager」、木星は「Jupiter」で現れます。</p>
+          </div>
+          <figure class="beat">
+            <div class="beat-scroll" tabindex="0" role="region" aria-label="完成したショート動画の3つのカットと、その下にあるナレーションの単語と波形">
+              <div class="beat-track">
+                <div class="beat-clips">
+                  <img src="../assets/film/beat-model.webp?v=7122f93a" width="540" height="526" loading="lazy" alt="" style="width: 6.99%">
+                  <img src="../assets/film/beat-antenna.webp?v=52068723" width="1080" height="578" loading="lazy" alt="深宇宙通信用のアンテナ" style="width: 36.05%">
+                  <img src="../assets/film/beat-voyager.webp?v=6d1879b2" width="1080" height="520" loading="lazy" alt="ボイジャー1号を打ち上げたロケット" style="width: 40.76%">
+                  <img src="../assets/film/beat-jupiter.webp?v=890d39bc" width="530" height="686" loading="lazy" alt="木星" style="width: 16.19%">
+                </div>
+                <p class="beat-words" lang="en">
+                <span style="left: 3.85%">Say</span>
+                <b style="left: 6.99%">hello</b>
+                <span style="left: 12.09%">today,</span>
+                <span style="left: 21.48%">and</span>
+                <span style="left: 23.85%">it</span>
+                <span style="left: 25.41%">hears</span>
+                <span style="left: 29.73%">you</span>
+                <span style="left: 32.46%">tomorrow.</span>
+                <b style="left: 43.05%">Voyager</b>
+                <span style="left: 50.88%">1</span>
+                <span style="left: 53.63%">left</span>
+                <span style="left: 56.76%">in</span>
+                <span style="left: 59.51%">1977,</span>
+                <span style="left: 75.18%">and</span>
+                <span style="left: 77.54%">showed</span>
+                <span style="left: 81.86%">us</span>
+                <b style="left: 83.81%">Jupiter</b>
+                <span style="left: 90.86%">up</span>
+                <span style="left: 92.83%">close.</span>
+                </p>
+                <img class="beat-wave" src="../assets/film/beat-narration.svg?v=5fbf467a" width="1200" height="48" loading="lazy" alt="">
+                <i style="left: 6.99%"></i><i style="left: 43.05%"></i><i style="left: 83.81%"></i>
+              </div>
+            </div>
+            <figcaption>縦線がカットの位置です。完成したショート動画の5秒間を、実際の時刻どおりに描いています。</figcaption>
+          </figure>
+        </div>
+      </div>
+      <ul class="wrap facts">
+        <li>
+          <h3>CapCutの下書きを開ける</h3>
+          <p>国際版CapCutのプレーンテキストの下書きを開き、同じ見た目でレンダリングすることを目指しています。未知のフィールドはそのまま残し、対応していないリソースについては、理由を知らせます。暗号化された下書きは開きません。</p>
+        </li>
+        <li>
+          <h3>プレビューどおりに書き出せる</h3>
+          <p>プレビューも書き出しも、同じ合成エンジンが描画します。確認した画面が、そのまま投稿される画面です。</p>
+        </li>
+        <li>
+          <h3>アカウントなしで使える音声</h3>
+          <p>ローカルの音声合成は無料で、自分のMacで動きます。有料の音声サービスとモデルは自分で連携し、費用がかかる呼び出しは、毎回あなたの承認を待ちます。</p>
+        </li>
+        <li>
+          <h3>作り変えられるフォーマット</h3>
+          <p>画面テンプレートがレイアウトを、台本スタイルが文章を決めます。どちらもJSONファイルなので、うまくいったフォーマットをコピーして作り変えられます。</p>
+        </li>
+        <li>
+          <h3>参考動画を分析</h3>
+          <p>気に入った動画を、カット割り、文字起こし、音楽、効果音に分け、メモをプロジェクトに残します。</p>
+        </li>
+        <li>
+          <h3>自分のコンピュータで動く</h3>
+          <p>プロジェクトとトークンは、手元のコンピュータに保存します。編集もレンダリングも、外部サービスなしで動きます。</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Real shorts made with fishcut -->
+    <section class="section examples" id="examples" aria-labelledby="examples-title" data-rail>
+      <div class="wrap rail-head">
+        <div class="section-head">
+          <h2 id="examples-title">fishcutの作例</h2>
+          <p class="section-desc">NomaDamasのYouTubeチャンネルとInstagramに投稿したショート動画です。ほとんどが韓国語です。再生を押すと、<span class="nowrap">この場で</span>見られます。</p>
+        </div>
+        <div class="rail-btns" data-rail-ui hidden>
+          <button class="icon-btn" type="button" data-rail-prev aria-label="前のショート動画"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button>
+          <button class="icon-btn" type="button" data-rail-next aria-label="次のショート動画"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button>
+        </div>
+      </div>
+      <ul class="rail" data-rail-track aria-label="ショート動画10本。横にスクロールすると続きがあります。">
+          <li class="short-card" id="short-rea" tabindex="-1" data-short data-src="../assets/shorts/rea-reverse-engineer-en-full.mp4?v=8b3489d9">
+            <div class="short-media">
+              <img src="../assets/shorts/rea-reverse-engineer-en.jpg?v=74e17e52" width="720" height="1280" loading="lazy" alt="サムネイル：ボクセルの部屋に2体のロボットとRのブロックがあり、「like Claude Code, Codex, or Cursor.」という字幕が表示されています。">
+              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/rea-reverse-engineer-en.mp4?v=a531bd58" type="video/mp4"></video>
+              <button class="short-play" type="button" data-short-play hidden><span class="short-dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg></span><span class="sr-only">再生：Reverse Engineer Anything</span></button>
+            </div>
+            <h3 class="short-title">Reverse Engineer Anything</h3>
+            <p class="short-meta"><a href="https://www.instagram.com/reel/Dex9_YAzDcJ/" target="_blank" rel="noopener">Instagram Reels<span class="sr-only">（新しいウインドウで開きます）</span></a></p>
+          </li>
+          <li class="short-card" id="short-browser" tabindex="-1" data-short data-src="../assets/shorts/browser-journey-ko-full.mp4?v=8b11e46f">
+            <div class="short-media">
+              <img src="../assets/shorts/browser-journey-ko.jpg?v=a08e1c69" width="720" height="1280" loading="lazy" alt="サムネイル：3Dモニターのアドレスバーに「https://naver.」まで入力され、質問の出だしにあたる韓国語の字幕が表示されています。">
+              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/browser-journey-ko.mp4?v=4418438c" type="video/mp4"></video>
+              <button class="short-play" type="button" data-short-play hidden><span class="short-dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg></span><span class="sr-only">再生：ブラウザにnaver.comと入力すると、何が起こる？</span></button>
+            </div>
+            <h3 class="short-title">ブラウザにnaver.comと<br>入力すると、何が起こる？</h3>
+            <p class="short-meta"><a href="https://www.instagram.com/reel/Dew5I0KyPaI/" target="_blank" rel="noopener">Instagram Reels<span class="sr-only">（新しいウインドウで開きます）</span></a></p>
+          </li>
+          <li class="short-card" data-short data-yt="ftKgIXApNGs">
+            <div class="short-media">
+              <img src="../assets/shorts/code-video-model.jpg?v=449ec2c4" width="720" height="1280" loading="lazy" alt="サムネイル：コードのウインドウの下に黄色い3Dロボットがあり、韓国語の字幕が表示されています。">
+              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/code-video-model.mp4?v=7aaeb086" type="video/mp4"></video>
+              <button class="short-play" type="button" data-short-play hidden><span class="short-dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg></span><span class="sr-only">再生：3D動画もコードで作る時代</span></button>
+            </div>
+            <h3 class="short-title">3D動画もコードで作る時代</h3>
+            <p class="short-meta"><a href="https://www.youtube.com/shorts/ftKgIXApNGs" target="_blank" rel="noopener">YouTube Shorts<span class="sr-only">（新しいウインドウで開きます）</span></a></p>
+          </li>
+          <li class="short-card" data-short data-yt="aVKhdvOWElU">
+            <div class="short-media">
+              <img src="../assets/shorts/image-blaster-3d.jpg?v=6dbd7797" width="720" height="1280" loading="lazy" alt="サムネイル：「写真1枚で3D空間を作るオープンソース」というタイトルの下に、木造の小屋の室内写真があります。">
+              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/image-blaster-3d.mp4?v=d7a25867" type="video/mp4"></video>
+              <button class="short-play" type="button" data-short-play hidden><span class="short-dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg></span><span class="sr-only">再生：写真1枚が、歩き回れる3D空間に</span></button>
+            </div>
+            <h3 class="short-title">写真1枚が、<br>歩き回れる3D空間に</h3>
+            <p class="short-meta"><a href="https://www.youtube.com/shorts/aVKhdvOWElU" target="_blank" rel="noopener">YouTube Shorts<span class="sr-only">（新しいウインドウで開きます）</span></a></p>
+          </li>
+          <li class="short-card" data-short data-yt="_6vvqPky7mo">
+            <div class="short-media">
+              <img src="../assets/shorts/faceless-paint-channel.jpg?v=2b282e33" width="720" height="1280" loading="lazy" alt="サムネイル：「MSペイントの落書きYouTubeをまねて作る」というタイトルの下に、MSペイントで描いたような照明スイッチの落書きがあります。">
+              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/faceless-paint-channel.mp4?v=a930b1a5" type="video/mp4"></video>
+              <button class="short-play" type="button" data-short-play hidden><span class="short-dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg></span><span class="sr-only">再生：MSペイントの落書きで800万回再生、Claude Codeで再現する</span></button>
+            </div>
+            <h3 class="short-title">MSペイントの落書きで<br>800万回再生、<br>Claude Codeで再現する</h3>
+            <p class="short-meta"><a href="https://www.youtube.com/shorts/_6vvqPky7mo" target="_blank" rel="noopener">YouTube Shorts<span class="sr-only">（新しいウインドウで開きます）</span></a></p>
+          </li>
+          <li class="short-card" data-short data-yt="dE1ti77TYxA">
+            <div class="short-media">
+              <img src="../assets/shorts/hackathon-judge.jpg?v=e8f740ca" width="720" height="1280" loading="lazy" alt="サムネイル：ハッカソンの審査員が見る基準についての韓国語のタイトルの下で、3人がノートパソコンの画面に映ったロボットを見て喜んでいます。">
+              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/hackathon-judge.mp4?v=2700aa16" type="video/mp4"></video>
+              <button class="short-play" type="button" data-short-play hidden><span class="short-dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg></span><span class="sr-only">再生：AIハッカソンの審査員が明かす本当の基準</span></button>
+            </div>
+            <h3 class="short-title">AIハッカソンの審査員が<br>明かす本当の基準</h3>
+            <p class="short-meta"><a href="https://www.youtube.com/shorts/dE1ti77TYxA" target="_blank" rel="noopener">YouTube Shorts<span class="sr-only">（新しいウインドウで開きます）</span></a></p>
+          </li>
+          <li class="short-card" data-short data-yt="jN4AW5hAx-E">
+            <div class="short-media">
+              <img src="../assets/shorts/rea-reverse-engineer-ko.jpg?v=7caf2c2b" width="720" height="1280" loading="lazy" alt="サムネイル：ボクセルの部屋でキャラクターがコンピュータの前に立ち、韓国語の字幕が表示されています。">
+              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/rea-reverse-engineer-ko.mp4?v=a524b247" type="video/mp4"></video>
+              <button class="short-play" type="button" data-short-play hidden><span class="short-dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg></span><span class="sr-only">再生：いま話題のツール、REAを紹介</span></button>
+            </div>
+            <h3 class="short-title">いま話題のツール、<br>REAを紹介</h3>
+            <p class="short-meta"><a href="https://www.youtube.com/shorts/jN4AW5hAx-E" target="_blank" rel="noopener">YouTube Shorts<span class="sr-only">（新しいウインドウで開きます）</span></a></p>
+          </li>
+          <li class="short-card" data-short data-yt="pX1Z54iLcak">
+            <div class="short-media">
+              <img src="../assets/shorts/anthropic-scion.jpg?v=480ab87f" width="720" height="1280" loading="lazy" alt="サムネイル：濃紺の画面にGitのアイコンと書類の束があり、Gitについての韓国語の字幕が表示されています。">
+              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/anthropic-scion.mp4?v=865a0d81" type="video/mp4"></video>
+              <button class="short-play" type="button" data-short-play hidden><span class="short-dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg></span><span class="sr-only">再生：Claudeを作った会社がGitを使わない理由</span></button>
+            </div>
+            <h3 class="short-title">Claudeを作った会社が<br>Gitを使わない理由</h3>
+            <p class="short-meta"><a href="https://www.youtube.com/shorts/pX1Z54iLcak" target="_blank" rel="noopener">YouTube Shorts<span class="sr-only">（新しいウインドウで開きます）</span></a></p>
+          </li>
+          <li class="short-card" data-short data-yt="1OeBL3nfeSs">
+            <div class="short-media">
+              <img src="../assets/shorts/autorag-agent-intro.jpg?v=2876e745" width="720" height="1280" loading="lazy" alt="サムネイル：散らばった仕事の資料を一度に探す方法についての韓国語のタイトルの下に、KakaoTalk、Gmail、Slackのアイコンが並んでいます。">
+              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/autorag-agent-intro.mp4?v=7e90ceb2" type="video/mp4"></video>
+              <button class="short-play" type="button" data-short-play hidden><span class="short-dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg></span><span class="sr-only">再生：作業時間を10分の1にする無料のオープンソース</span></button>
+            </div>
+            <h3 class="short-title">作業時間を10分の1にする<br>無料のオープンソース</h3>
+            <p class="short-meta"><a href="https://www.youtube.com/shorts/1OeBL3nfeSs" target="_blank" rel="noopener">YouTube Shorts<span class="sr-only">（新しいウインドウで開きます）</span></a></p>
+          </li>
+          <li class="short-card" data-short data-yt="82NROXZcumM">
+            <div class="short-media">
+              <img src="../assets/shorts/ollama-local-models.jpg?v=875943d1" width="720" height="1280" loading="lazy" alt="サムネイル：Macで無料で動かせるローカルAIについての韓国語のタイトルの下に、Ollamaのアイコンがあります。">
+              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/ollama-local-models.mp4?v=09b46a19" type="video/mp4"></video>
+              <button class="short-play" type="button" data-short-play hidden><span class="short-dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg></span><span class="sr-only">再生：Macで無料で動かせるローカルAIモデル4選</span></button>
+            </div>
+            <h3 class="short-title">Macで無料で動かせる<br>ローカルAIモデル4選</h3>
+            <p class="short-meta"><a href="https://www.youtube.com/shorts/82NROXZcumM" target="_blank" rel="noopener">YouTube Shorts<span class="sr-only">（新しいウインドウで開きます）</span></a></p>
+          </li>
+      </ul>
+      <p class="wrap channel-line"><a href="https://www.youtube.com/@nomadamas_korea" target="_blank" rel="noopener">YouTube：NomaDamas | AI Hacker House<span class="sr-only">チャンネル（新しいウインドウで開きます）</span></a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="wordmark" href="#top" aria-label="fishcutのホーム">
+          <img class="mark" src="../assets/fishcut-logo.svg?v=c021e1de" width="28" height="28" alt="" decoding="async">
+          <span>fishcut</span>
+        </a>
+        <p>ショート動画を作るオープンソースのハーネス</p>
+        <ul class="footer-langs" aria-label="言語">
+            <li><a href="../" hreflang="ko" lang="ko">한국어</a></li>
+            <li><a href="../en/" hreflang="en" lang="en">English</a></li>
+            <li><a href="../ja/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li>
+            <li><a href="../zh/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+        </ul>
+      </div>
+      <nav class="footer-links" aria-label="フッターのリンク">
+        <ul>
+          <li><a href="data/" data-nav="data">連携とデータ</a></li>
+          <li><a href="privacy/" data-nav="privacy">プライバシーポリシー</a></li>
+          <li><a href="terms/" data-nav="terms">利用規約</a></li>
+          <li><a href="how-it-works/" data-nav="how-it-works">アップロードの仕組み</a></li>
+          <li><a href="https://github.com/NomaDamas/fishcut" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.youtube.com/@nomadamas_korea" target="_blank" rel="noopener">YouTubeチャンネル</a></li>
+        </ul>
+      </nav>
+      <div class="footer-meta">
+        <p>お問い合わせ <a href="mailto:hello@aidenahn.com">hello@aidenahn.com</a></p>
+        <p>商号：에이든 (Aiden) / 代表者：안승원 (Seungwon Ahn) / 個人事業主、大韓民国。Apache-2.0 License。 <a href="https://www.aidenahn.com/business" target="_blank" rel="noopener">運営者情報</a></p>
+      </div>
+    </div>
+    <div class="wrap footer-legal">
+      <p>YouTube、Instagram、TikTokの連携は任意です。連携すると、動画の投稿と指標の確認のためにアカウントのデータを使います。 <a href="data/">要求する権限と保存場所</a></p>
+      <p>CapCutは所有者の商標、TikTokはTikTok Pte. Ltd.の商標です。YouTubeはGoogle LLCの商標、InstagramとMetaはMeta Platforms, Inc.の商標です。fishcutは、CapCut、TikTok、YouTube、Google、Instagram、Metaとは提携しておらず、公認も受けていません。Claude（Anthropic）、Codex（OpenAI）、Cursor（Anysphere）、Gemini（Google）、Pi（Earendil）の名称とロゴは各社のものであり、fishcutはこれらの会社とも提携していません。</p>
+      <p>更新日 2026-12-16</p>
+    </div>
+  </footer>
+</body>
+</html>

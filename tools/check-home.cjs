@@ -135,6 +135,15 @@ async function checkFilm(page, lang) {
   }), "Scene times do not match the recording");
 }
 
+// Wait until the page has noticed whether the lab can be seen: an observer made now reports after the page's own.
+const noticed = (page) =>
+  page.evaluate(() => new Promise((done) => {
+    new IntersectionObserver((_, self) => {
+      self.disconnect();
+      done();
+    }).observe(document.querySelector("[data-lab-screen]"));
+  }));
+
 async function checkLab(page) {
   const lab = page.locator("[data-lab]");
   const undo = lab.locator("[data-lab-undo]");
@@ -147,7 +156,7 @@ async function checkLab(page) {
   assert.equal(await state(), 2);
   assert((await status.textContent()).includes(await lab.locator('[data-state="3"] .what').textContent()));
   await lab.locator("[data-lab-screen]").scrollIntoViewIfNeeded();
-  await page.waitForTimeout(200);
+  await noticed(page);
   await page.keyboard.press("Meta+z");
   assert.equal(await state(), 1);
   await page.keyboard.press("Control+z");
@@ -163,7 +172,7 @@ async function checkLab(page) {
   assert.equal(await lab.locator(".is-current[data-state]").count(), 1);
   // the keys belong to the page again once the lab is out of view
   await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
-  await page.waitForTimeout(200);
+  await noticed(page);
   await page.keyboard.press("Meta+z");
   assert.equal(await state(), 3);
 }
@@ -188,6 +197,9 @@ async function checkShorts(page, embeds, width) {
     return document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2) === frame;
   }), "Something is drawn over the player");
   await page.locator("#short-browser [data-short-play]").click();
+  // Firefox takes the time of a video from its sound. On a busy computer the sound can fail to start, and the video
+  // stands at 0 although it plays. Without sound it runs.
+  await page.locator("#short-browser [data-player]").evaluate((video) => (video.muted = true));
   await page.waitForFunction(() => document.querySelector("#short-browser [data-player]")?.currentTime > 0);
   assert.equal(await page.locator("[data-player]").count(), 1);
   if (width <= 760) return;
@@ -294,14 +306,17 @@ async function checkScenes(browser, base, lang, width, height) {
   const states = [];
   let filled = false;
   let shaded = width <= 760; // the header scrolls away on a phone
-  for (let y = 0; y < (await bottom(page)); y += height * 0.4) {
+  for (let y = 0, step; y < (await bottom(page)); y += step) {
     await scrollTo(page, y);
     const seen = await page.evaluate(() => {
       const photo = document.querySelector(".dive-photo").getBoundingClientRect();
       const lab = document.querySelector("[data-lab]");
       const stage = lab.parentElement;
-      const standing = stage.classList.contains("is-pinned") && lab.getBoundingClientRect().top > stage.getBoundingClientRect().top + 1;
+      const pinned = stage.classList.contains("is-pinned");
+      const box = lab.getBoundingClientRect();
+      const standing = pinned && box.top > stage.getBoundingClientRect().top + 1;
       return {
+        passing: !pinned && box.top < innerHeight && box.bottom > 0,
         noButtons: standing && !!lab.querySelector(".is-below"),
         state: Number(document.querySelector("[data-state].is-current").dataset.state),
         filled: document.querySelector(".is-in") && photo.x <= 1 && photo.y <= 1 && photo.right >= innerWidth - 1 && photo.bottom >= innerHeight - 1,
@@ -313,6 +328,8 @@ async function checkScenes(browser, base, lang, width, height) {
       await checkDarkHeader(page);
       shaded = true;
     }
+    // a lab too high to stand still draws its edits while it passes by: with long steps one of them would be missed
+    step = height * (seen.passing ? 0.08 : 0.4);
     states.push(seen.state);
     filled = filled || seen.filled;
     assert(!seen.wide, `Page overflow at ${y}`);
@@ -325,15 +342,10 @@ async function checkScenes(browser, base, lang, width, height) {
     !document.querySelector(".is-below, .is-stacked, .lanes p:not(.is-lit), .beat-track > i:not(.is-cut), .is-drawing"));
 
   // the finished lab stands still on the screen, and its buttons change the project without moving the page
-  const end = await page.evaluate(() => {
-    const stage = document.querySelector("[data-lab]").parentElement;
-    const box = stage.getBoundingClientRect();
-    return stage.classList.contains("is-pinned") ? box.bottom + scrollY - innerHeight - 20 : box.top + scrollY;
-  });
-  await scrollTo(page, end);
-  await page.waitForFunction(() => !document.querySelector(".is-drawing"));
-  const undo = page.locator("[data-lab-undo]");
   if (await page.locator(".is-pinned > [data-lab]").count()) {
+    const undo = page.locator("[data-lab-undo]");
+    await scrollTo(page, await page.evaluate(() => document.querySelector("[data-lab]").parentElement.getBoundingClientRect().bottom + scrollY - innerHeight - 20));
+    await page.waitForFunction(() => !document.querySelector(".is-drawing"));
     assert(await undo.evaluate((button) => {
       const box = button.getBoundingClientRect();
       return button.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
@@ -398,7 +410,7 @@ async function checkPlain(browser, base, lang) {
   try {
     const sizes = [[320, 568], [390, 844], [568, 320], [820, 1180], [1440, 900]];
     // enough height to pin every scene, too little for some, and one column
-    const scrolled = [[390, 844], [820, 1180], [1024, 700], [1440, 900]];
+    const scrolled = [[390, 664], [390, 844], [820, 1180], [1024, 700], [1440, 900]];
     const jobs = Object.keys(langs).filter((lang) => !langs[lang].draft).flatMap((lang) => [
       ...sizes.map(([width, height]) => () => check(browser, base, lang, width, height)),
       ...scrolled.map(([width, height]) => () => checkScenes(browser, base, lang, width, height)),
