@@ -799,7 +799,7 @@
     });
   }
 
-  // Everything here measures the page, and Safari runs a deferred script before the style sheets have loaded.
+  // Everything here measures the page, and Safari can run a deferred script before the style sheets have loaded.
   const sheets = Array.from(document.querySelectorAll('link[rel="stylesheet"]'), (link) =>
     link.sheet ? null : new Promise((done) => link.addEventListener("load", done, { once: true })),
   );
