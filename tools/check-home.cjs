@@ -1,11 +1,7 @@
 // Optional browser regression check. Run against a local build, without calling YouTube.
 const assert = require("node:assert/strict");
 const playwright = require("playwright");
-
-const TEXT = {
-  ko: { menu: "메뉴", play: "녹화 재생", pause: "녹화 멈춤" },
-  en: { menu: "Menu", play: "Play the recording", pause: "Pause the recording" },
-};
+const { langs } = require("../src/strings.json");
 
 async function open(browser, base, lang, options, hash = "") {
   const page = await browser.newPage(options);
@@ -18,7 +14,7 @@ async function open(browser, base, lang, options, hash = "") {
     embeds.push(route.request().url());
     return route.fulfill({ contentType: "text/html", body: "<title>Player fixture</title>" });
   });
-  await page.goto(new URL((lang === "en" ? "en/" : "./") + hash, base).href);
+  await page.goto(new URL((langs[lang].path || "./") + hash, base).href);
   // with scripts off, Firefox never settles a promise
   if (options.javaScriptEnabled !== false) await page.evaluate(() => document.fonts.ready);
   return { page, errors, embeds };
@@ -26,19 +22,41 @@ async function open(browser, base, lang, options, hash = "") {
 
 const isFocused = (locator) => locator.evaluate((el) => el === document.activeElement);
 
-async function checkFirstScreen(page, lang, width, height) {
+async function checkFirstScreen(page, height) {
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Page overflow");
   for (const target of [page.locator("h1"), page.locator(".hero .btn-primary")]) {
     const box = await target.boundingBox();
     assert(box && box.y >= 0 && box.y + box.height <= height, "Title or first action outside the first screen");
   }
-  if (width > 900) return;
-  const toggle = page.getByRole("button", { name: TEXT[lang].menu, exact: true });
-  await toggle.press("Enter");
-  await page.locator('.nav-pages a[href="privacy/"]').waitFor();
-  await page.keyboard.press("Escape");
-  assert.equal(await toggle.getAttribute("aria-expanded"), "false");
-  assert(await isFocused(toggle));
+  assert(await page.locator(".header-inner").evaluate((row) => {
+    const boxes = [row.querySelector(".wordmark"), ...row.querySelector(".site-nav").children].map((el) => el.getBoundingClientRect()).filter((box) => box.width);
+    return boxes.every((box, n) => !n || (box.left >= boxes[n - 1].right && Math.abs(box.top + box.height / 2 - boxes[0].top - boxes[0].height / 2) < 4));
+  }), "The header is one row, and nothing in it overlaps");
+}
+
+// The menu opens the same page in the other language at the section on the screen. A step back finds the menu as it was.
+async function checkLanguage(browser, base, lang) {
+  const { page, errors } = await open(browser, base, lang, { viewport: { width: 1440, height: 900 } }, "#how");
+  const other = Object.keys(langs).find((code) => code !== lang && !langs[code].draft);
+  const menu = page.locator("[data-lang]");
+  assert.equal(await menu.evaluate((el) => el.selectedOptions[0].lang), lang);
+  await page.waitForTimeout(300);
+  await menu.selectOption(langs[other].name);
+  await page.waitForURL(new URL(`${langs[other].path}#how`, base).href);
+  await page.waitForFunction((code) => document.documentElement.lang === code && Math.abs(document.querySelector("#how").getBoundingClientRect().top) < 120, other);
+  await page.goBack();
+  await page.waitForFunction((code) => document.documentElement.lang === code && document.querySelector("[data-lang]").selectedOptions[0].lang === code, lang);
+  assert.deepEqual(errors, []);
+  console.log(lang, "language menu passed");
+  await page.close();
+}
+
+// The button of the recording. Its words come from TEXT in main.js, which falls back to Korean without a sound.
+const filmButton = (page) => page.locator("[data-film-play]");
+async function filmWords(page, lang) {
+  const words = await filmButton(page).getAttribute("aria-label");
+  assert(words && (lang === "ko" || !/[가-힣]/.test(words)), `main.js has no words in ${lang}`);
+  return words;
 }
 
 async function checkFilm(page, lang) {
@@ -60,9 +78,11 @@ async function checkFilm(page, lang) {
     const box = clip.getBoundingClientRect();
     return head.x >= box.x - 6 && head.x <= box.right + 6;
   }), "Playhead outside the current scene");
-  await film.getByRole("button", { name: TEXT[lang].pause }).click();
+  const pause = await filmWords(page, lang);
+  await filmButton(page).click();
   assert(await video.evaluate((v) => v.paused));
-  await film.getByRole("button", { name: TEXT[lang].play }).waitFor();
+  await page.waitForFunction((was) => document.querySelector("[data-film-play]").getAttribute("aria-label") !== was, pause);
+  await filmWords(page, lang);
   // the scenes on the page are in order and end where the recording ends
   assert(await scenes.evaluateAll((items) => {
     const duration = document.querySelector("[data-film] video").duration;
@@ -139,7 +159,7 @@ async function checkShorts(page, embeds, width) {
 
 async function check(browser, base, lang, width, height) {
   const { page, errors, embeds } = await open(browser, base, lang, { viewport: { width, height }, reducedMotion: "reduce" });
-  await checkFirstScreen(page, lang, width, height);
+  await checkFirstScreen(page, height);
   await checkFilm(page, lang);
   await checkLab(page);
   await checkShorts(page, embeds, width);
@@ -151,10 +171,23 @@ async function check(browser, base, lang, width, height) {
   await page.close();
 }
 
+// The scenes follow the scroll position with a short delay. Wait until they stand still, also on a busy machine.
 const scrollTo = (page, y) =>
   page.evaluate(async (top) => {
+    const frames = () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    const places = () => [...document.querySelectorAll(".dive-photo, .lanes")].map((el) => {
+      const box = el.getBoundingClientRect();
+      return `${box.x} ${box.y} ${box.width}`;
+    }).join();
     scrollTo({ top, behavior: "instant" });
-    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    await frames();
+    let was;
+    let now = places();
+    for (let n = 0; n < 90 && now !== was; n++) {
+      was = now;
+      await frames();
+      now = places();
+    }
   }, y);
 const bottom = (page) => page.evaluate(() => document.documentElement.scrollHeight);
 
@@ -171,7 +204,7 @@ async function checkMotion(browser, base, lang) {
   await running(false);
   await scrollTo(page, atFilm);
   await running(true);
-  await page.getByRole("button", { name: TEXT[lang].pause }).click();
+  await filmButton(page).click();
   await scrollTo(page, await bottom(page));
   await page.waitForTimeout(300);
   await scrollTo(page, atFilm);
@@ -183,6 +216,23 @@ async function checkMotion(browser, base, lang) {
 }
 
 // Scrolls through the page as a visitor does and checks that each scene plays in order and ends finished.
+// Over a dark scene the words of the header stay readable, also under the pointer.
+async function checkDarkHeader(page) {
+  for (const item of await page.locator(".site-nav :is(a, select)").all()) {
+    await item.hover();
+    await page.waitForTimeout(250);
+    assert(await item.evaluate((el) => {
+      const { color, backgroundColor } = getComputedStyle(el);
+      const [word, under] = [color, backgroundColor].map((value) => {
+        const [r, g, b, alpha = 1] = value.match(/[\d.]+/g).map(Number);
+        return { light: (r + g + b) / 3, alpha };
+      });
+      return Math.abs(word.light - (under.alpha > 0.5 ? under.light : 20)) > 120;
+    }), "Header words disappear over a dark scene");
+  }
+  await page.mouse.move(1, 300);
+}
+
 async function checkScenes(browser, base, lang, width, height) {
   const { page, errors } = await open(browser, base, lang, { viewport: { width, height } });
   // the recording can be seen to the end of its caption before the photo covers it
@@ -197,6 +247,7 @@ async function checkScenes(browser, base, lang, width, height) {
     })), "The scenes and the caption of the recording can be reached");
   const states = [];
   let filled = false;
+  let shaded = width <= 760; // the header scrolls away on a phone
   for (let y = 0; y < (await bottom(page)); y += height * 0.4) {
     await scrollTo(page, y);
     const seen = await page.evaluate(() => {
@@ -209,14 +260,20 @@ async function checkScenes(browser, base, lang, width, height) {
         state: Number(document.querySelector("[data-state].is-current").dataset.state),
         filled: document.querySelector(".is-in") && photo.x <= 1 && photo.y <= 1 && photo.right >= innerWidth - 1 && photo.bottom >= innerHeight - 1,
         wide: document.documentElement.scrollWidth > innerWidth,
+        dark: !!document.querySelector(".site-header.is-dark"),
       };
     });
+    if (seen.dark && !shaded) {
+      await checkDarkHeader(page);
+      shaded = true;
+    }
     states.push(seen.state);
     filled = filled || seen.filled;
     assert(!seen.wide, `Page overflow at ${y}`);
     assert(!seen.noButtons, "A lab that stands still shows all its parts");
   }
   assert(filled, "The photo of the preview fills the screen");
+  assert(shaded, "The header turns dark over a dark scene");
   assert.deepEqual([...new Set(states)], [0, 1, 2, 3], "Scrolling adds the edits in order");
   await page.waitForFunction(() =>
     !document.querySelector(".is-below, .is-stacked, .lanes p:not(.is-lit), .beat-track > i:not(.is-cut), .is-drawing"));
@@ -265,13 +322,21 @@ async function checkScenes(browser, base, lang, width, height) {
 }
 
 // Without scripts everything can still be read: the scenes, the history, the last screen and the links to the shorts.
+// The policy, the terms and the other languages are links in the footer that nothing hides, also on the smallest phone.
 async function checkPlain(browser, base, lang) {
+  const small = await open(browser, base, lang, { viewport: { width: 320, height: 568 }, javaScriptEnabled: false });
+  for (const link of await small.page.locator(':is(.footer-links a[href$="/"], .footer-langs a)').all()) {
+    await link.scrollIntoViewIfNeeded();
+    assert(await link.isVisible(), "A footer link is hidden");
+  }
+  assert.equal(await small.page.locator('.footer-links a[href="privacy/"], .footer-links a[href="terms/"]').count(), 2);
+  assert.equal(await small.page.locator("[data-lang]").isVisible(), false);
+  await small.page.close();
   const { page } = await open(browser, base, lang, { viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
   assert.equal(await page.locator("[data-scenes] .scene-name").first().isVisible(), true);
   assert.equal(await page.locator("[data-lab-list] .what").first().isVisible(), true);
   assert.equal(await page.locator("[data-lab-undo]").isVisible(), false);
   assert.equal(await page.locator("[data-lab-screen] img").last().evaluate((img) => getComputedStyle(img).visibility), "visible");
-  assert.equal(await page.locator('.nav-pages a[href="privacy/"]').isVisible(), true);
   assert.equal(await page.locator(".dive-text").isVisible(), true);
   assert.equal(await page.locator(".lane-you").last().isVisible(), true);
   console.log(lang, "without scripts passed");
@@ -287,11 +352,17 @@ async function checkPlain(browser, base, lang) {
     const sizes = [[320, 568], [390, 844], [568, 320], [820, 1180], [1440, 900]];
     // enough height to pin every scene, too little for some, and one column
     const scrolled = [[390, 844], [820, 1180], [1024, 700], [1440, 900]];
-    for (const lang of ["ko", "en"]) {
-      await Promise.all(sizes.map(([width, height]) => check(browser, base, lang, width, height)));
-      await Promise.all(scrolled.map(([width, height]) => checkScenes(browser, base, lang, width, height)));
-      await Promise.all([checkMotion(browser, base, lang), checkPlain(browser, base, lang)]);
-    }
+    const jobs = Object.keys(langs).filter((lang) => !langs[lang].draft).flatMap((lang) => [
+      ...sizes.map(([width, height]) => () => check(browser, base, lang, width, height)),
+      ...scrolled.map(([width, height]) => () => checkScenes(browser, base, lang, width, height)),
+      () => checkMotion(browser, base, lang),
+      () => checkPlain(browser, base, lang),
+      () => checkLanguage(browser, base, lang),
+    ]);
+    // six pages at a time; the recording plays in real time, and more of them make it stutter
+    await Promise.all(Array.from({ length: 6 }, async () => {
+      while (jobs.length) await jobs.shift()();
+    }));
   } finally {
     await browser.close();
   }

@@ -52,12 +52,15 @@ def fill(template: str, values: dict[str, str]) -> str:
     return re.sub(r"\{\{([a-z_.]+)\}\}", lambda m: values.get(m.group(1), m.group(0)), template)
 
 
-def assemble(cfg: dict, code: str, main: str, values: dict[str, str], switch: str, where: str) -> str:
+def assemble(cfg: dict, code: str, main: str, values: dict[str, str], live: list[str], where: str) -> str:
     shell = read("shell.html")
-    shell = shell.replace("{{switch}}\n", switch + "\n" if switch else "")
     lang = cfg["langs"][code]
+    # the same page in every language, for the menu in the header and the links in the footer
+    twins = [(o, values["root"] + url_of(cfg["langs"][o], values["page"] if values["page"] in PAGES else "home"), esc(cfg["langs"][o]["name"])) for o in live]
     values = {
         "lang": code,
+        "lang_options": "\n".join(f'            <option value="{url or "./"}" lang="{o}"{" selected" if o == code else ""}>{name}</option>' for o, url, name in twins),
+        "lang_links": "\n".join(f'          <li><a href="{url or "./"}" hreflang="{o}" lang="{o}"{" aria-current=" + chr(34) + "true" + chr(34) if o == code else ""}>{name}</a></li>' for o, url, name in twins),
         "github": esc(cfg["github"]),
         "youtube": esc(cfg["youtube"]),
         "email": esc(cfg["email"]),
@@ -114,11 +117,6 @@ def page(cfg: dict, code: str, name: str, live: list[str]) -> str:
         f'  <meta name="twitter:description" content="{esc(description)}">',
         f'  <meta name="twitter:image" content="{site}/{lang["og_image"]}">',
     ]
-    switch = "\n".join(
-        f'          <li class="nav-lang"><a href="{root}{url_of(cfg["langs"][o], name)}" hreflang="{o}" lang="{o}">{esc(cfg["langs"][o]["name"])}</a></li>'
-        for o in live
-        if o != code
-    )
     values = {
         "title": esc(title),
         "description": esc(description),
@@ -128,10 +126,10 @@ def page(cfg: dict, code: str, name: str, live: list[str]) -> str:
         "home_link": "#top" if name == "home" else "../",
         "page": name,
     }
-    return assemble(cfg, code, main, values, switch, where)
+    return assemble(cfg, code, main, values, live, where)
 
 
-def not_found(cfg: dict) -> str:
+def not_found(cfg: dict, live: list[str]) -> str:
     lang = cfg["langs"]["ko"]
     values = {
         "title": esc(f"{lang['not_found']} | fishcut"),
@@ -142,7 +140,7 @@ def not_found(cfg: dict) -> str:
         "home_link": "/",
         "page": "404",
     }
-    return assemble(cfg, "ko", read("404.html"), values, "", "src/404.html")
+    return assemble(cfg, "ko", read("404.html"), values, live, "src/404.html")
 
 
 def sitemap(cfg: dict, live: list[str]) -> str:
@@ -169,7 +167,7 @@ def outputs() -> tuple[dict[str, str], list[str]]:
     for code in live:
         for name in PAGES:
             files[url_of(cfg["langs"][code], name) + "index.html"] = page(cfg, code, name, live)
-    files["404.html"] = not_found(cfg)
+    files["404.html"] = not_found(cfg, live)
     files["sitemap.xml"] = sitemap(cfg, live)
     files["robots.txt"] = f"User-agent: *\nAllow: /\nSitemap: {cfg['site']}/sitemap.xml\n"
     return files, [code for code in cfg["langs"] if code not in live]
