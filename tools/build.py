@@ -15,10 +15,16 @@ Placeholders:
     {{s.<key>}}   a string of the page's language from src/strings.json (HTML-escaped)
     and the shell keys set in page() below. Any {{...}} left after the build is an error.
 
+Every address of a file in assets/ gets ?v= and a mark of its content. A browser keeps such a file
+for minutes to hours, and without the mark a new page would run with the old style or script.
+So build again after a change in assets/ too.
+
 Also writes 404.html (Korean shell, links from the site root), sitemap.xml and robots.txt.
 GitHub Pages serves the repository root as is, so the written files are committed.
 """
 
+import functools
+import hashlib
 import html
 import json
 import pathlib
@@ -48,6 +54,11 @@ def url_of(lang: dict, page: str) -> str:
     return lang["path"] + ("" if page == "home" else f"{page}/")
 
 
+@functools.cache
+def mark(asset: str) -> str:
+    return hashlib.sha256((ROOT / asset).read_bytes()).hexdigest()[:8]
+
+
 def fill(template: str, values: dict[str, str]) -> str:
     return re.sub(r"\{\{([a-z_.]+)\}\}", lambda m: values.get(m.group(1), m.group(0)), template)
 
@@ -73,7 +84,7 @@ def assemble(cfg: dict, code: str, main: str, values: dict[str, str], live: list
     left = sorted(set(re.findall(r"\{\{[^}]*\}\}", out)))
     if left:
         raise SystemExit(f"{where}: unfilled {', '.join(left)}")
-    return out
+    return re.sub(r'(="(?:/|(?:\.\./)*))(assets/[^"?#]+)"', lambda m: f'{m.group(1)}{m.group(2)}?v={mark(m.group(2))}"', out)
 
 
 def page(cfg: dict, code: str, name: str, live: list[str]) -> str:

@@ -28,6 +28,7 @@ https://fishcut.aidenahn.com 에서도 아래 경로를 그대로 사용할 수 
 - 스타일과 스크립트는 `assets/style.css`, `assets/main.js` 하나씩입니다. 스크립트가 화면에 쓰는 문구는 `main.js` 맨 위 `TEXT`에 언어별로 있습니다.
 - `python3 -I tools/build.py`가 이것들을 합쳐 `index.html`, `data/`, `privacy/`, `terms/`, `how-it-works/`, `en/`, `404.html`, `sitemap.xml`, `robots.txt`를 만듭니다. Python 3만 있으면 되고 설치할 패키지는 없습니다.
 - 만든 파일도 커밋합니다. GitHub Pages가 빌드 단계 없이 `main` 브랜치 루트를 그대로 배포하기 때문입니다. 만든 파일을 직접 고치면 다음 빌드에서 덮어써집니다.
+- 빌드는 HTML이 부르는 `assets/` 파일의 주소에 내용의 표식(`?v=`)을 붙입니다. 브라우저가 이 파일을 `fishcut.nomadamas.org`에서는 10분, `fishcut.aidenahn.com`에서는 4시간 동안 다시 받지 않아, 표식이 없으면 새 페이지에 옛 스타일이나 스크립트가 붙습니다.
 
 ## 홈의 시연
 
@@ -67,7 +68,7 @@ https://fishcut.aidenahn.com 에서도 아래 경로를 그대로 사용할 수 
 ## 고치는 순서
 
 1. `src/`나 `assets/`를 고칩니다. 한국어와 영어 본문은 같은 구조여야 하므로 한쪽을 고치면 다른 쪽도 함께 고칩니다.
-2. `python3 -I tools/build.py`로 다시 만듭니다.
+2. `python3 -I tools/build.py`로 다시 만듭니다. `assets/`만 고쳤어도 주소의 표식이 바뀌므로 다시 만듭니다.
 3. `python3 -I tools/build.py --check`와 `python3 -I tools/check.py`가 통과하는지 봅니다. CI(`.github/workflows/check.yml`)도 같은 두 명령을 돌립니다.
 
 디자인은 밝은 페이지에 어두운 제품 화면을 놓는 방식입니다. 색은 fishcut 저장소 `apps/web/src/shared/ui/tokens.css`의 밝은 테마를 따르고 `assets/style.css` 맨 위 토큰에 모았습니다(밝은 화면만 있습니다). 편집기처럼 파랑은 고른 것(재생 중인 장면, 지금 기록)과 본문 링크에만 쓰고 단추는 먹색입니다. 글꼴은 Geist와 Pretendard, 로고는 fishcut 프리즘 핀(`assets/fishcut-logo.svg`, 같은 저장소 `apps/web/src/shared/ui/images/fishcut-logo.svg`와 같은 파일)입니다. 파비콘과 홈 화면 아이콘은 TikTok 앱 아이콘과 같아야 하므로(2026-11-13 TikTok 심사 반려 사유) fishcut 앱 아이콘 `tools/og/app-icon-1024.png`(fishcut 저장소 `apps/desktop/build/icon.png`의 사본)를 줄인 `favicon.ico`, `assets/favicon-{32,48,192,512}.png`, `assets/apple-touch-icon.png`(타일 안쪽을 잘라 꽉 채움)입니다. 링크 미리보기 이미지(`assets/og-image.png`, `assets/og-image-ko.png`)는 `python3 -I tools/og.py`가 `tools/og/og.html`에서 Chrome으로 렌더합니다(글꼴을 받으려고 네트워크가 필요하고 결과 PNG를 커밋합니다). 원본을 고칠 때만 다시 돌립니다.
