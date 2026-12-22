@@ -26,36 +26,41 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="../../favicon.ico" sizes="any">
-  <link rel="icon" href="../../assets/favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="icon" href="../../assets/favicon-192.png" type="image/png" sizes="192x192">
-  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="icon" href="../../assets/favicon-32.png?v=d9fb7a75" type="image/png" sizes="32x32">
+  <link rel="icon" href="../../assets/favicon-192.png?v=0a2c7142" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=53c873e0">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap">
-  <link rel="stylesheet" href="../../assets/style.css">
-  <script src="../../assets/main.js" defer></script>
+  <link rel="stylesheet" href="../../assets/style.css?v=a0da51e6">
+  <script src="../../assets/main.js?v=f871cce2" defer></script>
+  <noscript><style>.nav-lang { display: none }</style></noscript>
 </head>
 <body data-page="terms">
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header" id="top">
     <div class="wrap header-inner">
       <a class="wordmark" href="../" aria-label="fishcut home">
-        <img class="mark" src="../../assets/fishcut-logo.svg" width="28" height="28" alt="" decoding="async">
+        <img class="mark" src="../../assets/fishcut-logo.svg?v=c021e1de" width="28" height="28" alt="" decoding="async">
         <span>fishcut</span>
       </a>
       <nav class="site-nav" aria-label="Main menu">
         <ul class="nav-pages">
           <li><a href="../#how">How it works</a></li>
           <li><a href="../#examples">Shorts</a></li>
-          <li><a href="../data/" data-nav="data">Connections and data</a></li>
-          <li><a href="../privacy/" data-nav="privacy">Privacy Policy</a></li>
         </ul>
-        <ul class="nav-tools">
-          <li class="nav-lang"><a href="../../terms/" hreflang="ko" lang="ko">한국어</a></li>
-          <li class="nav-gh"><a href="https://github.com/NomaDamas/fishcut" target="_blank" rel="noopener">GitHub</a></li>
-        </ul>
+        <label class="nav-lang">
+          <span class="sr-only">Language</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M2.75 10h14.5M10 2.75c4 4.4 4 10.1 0 14.5M10 2.75c-4 4.4-4 10.1 0 14.5"/></svg>
+          <select data-lang autocomplete="off">
+            <option value="../../terms/" lang="ko">한국어</option>
+            <option value="../../en/terms/" lang="en" selected>English</option>
+          </select>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
+        </label>
+        <a class="nav-gh" href="https://github.com/NomaDamas/fishcut" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
   </header>
@@ -179,10 +184,14 @@
     <div class="wrap footer-grid">
       <div class="footer-brand">
         <a class="wordmark" href="../" aria-label="fishcut home">
-          <img class="mark" src="../../assets/fishcut-logo.svg" width="28" height="28" alt="" decoding="async">
+          <img class="mark" src="../../assets/fishcut-logo.svg?v=c021e1de" width="28" height="28" alt="" decoding="async">
           <span>fishcut</span>
         </a>
         <p>An open-source harness for short-form video</p>
+        <ul class="footer-langs" aria-label="Language">
+          <li><a href="../../terms/" hreflang="ko" lang="ko">한국어</a></li>
+          <li><a href="../../en/terms/" hreflang="en" lang="en" aria-current="true">English</a></li>
+        </ul>
       </div>
       <nav class="footer-links" aria-label="Footer links">
         <ul>

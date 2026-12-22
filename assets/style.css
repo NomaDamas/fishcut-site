@@ -262,31 +262,26 @@ figcaption {
   background: rgb(18 20 26 / 0.66);
 }
 
-.is-dark :is(.wordmark, .nav-toggle, .nav-tools a) {
+/* .site-header in front: these also win over the hover rules of .site-nav below */
+.site-header.is-dark :is(.wordmark, .nav-pages a, .nav-lang, .nav-lang select) {
   color: rgb(255 255 255 / 0.9);
 }
 
-.is-dark :is(.nav-toggle, .nav-tools a):hover {
+.site-header.is-dark :is(.nav-pages a, .nav-lang select):hover {
   background: rgb(255 255 255 / 0.14);
 }
 
-.is-dark .nav-tools .nav-gh a {
+.site-header.is-dark .site-nav .nav-gh {
   background: #fff;
   color: var(--ink);
 }
 
-.is-dark .nav-lang::before {
-  background: rgb(255 255 255 / 0.28);
+.site-header.is-dark .site-nav .nav-gh:hover {
+  background: rgb(255 255 255 / 0.86);
 }
 
-@media (min-width: 901px) {
-  .is-dark .nav-pages a {
-    color: rgb(255 255 255 / 0.9);
-  }
-
-  .is-dark .nav-pages a:hover {
-    background: rgb(255 255 255 / 0.14);
-  }
+.is-dark .nav-lang::before {
+  background: rgb(255 255 255 / 0.28);
 }
 
 .header-inner {
@@ -322,14 +317,14 @@ figcaption {
   margin-left: auto;
 }
 
-.site-nav ul {
+.nav-pages {
   display: flex;
-  align-items: center;
   gap: 2px;
   list-style: none;
 }
 
-.site-nav a {
+.site-nav a,
+.nav-lang select {
   display: inline-flex;
   align-items: center;
   min-height: 40px;
@@ -339,35 +334,34 @@ figcaption {
   font-size: 14.5px;
   font-weight: 500;
   text-decoration: none;
+  white-space: nowrap;
   transition: background-color 0.12s, color 0.2s;
 }
 
-.site-nav a:hover {
+.site-nav a:hover,
+.nav-lang select:hover {
   color: var(--ink);
   background: var(--bg-1);
 }
 
-.site-nav a[aria-current="page"] {
-  color: var(--ink);
-  background: var(--bg-1);
-}
-
-.nav-gh a {
+.site-nav .nav-gh {
   margin-left: 6px;
   padding-inline: 16px;
   background: var(--btn);
   color: var(--btn-ink);
 }
 
-.nav-gh a:hover {
+.site-nav .nav-gh:hover {
   background: var(--btn-hover);
   color: var(--btn-ink);
 }
 
-/* the language switch stands after a short hairline, apart from the page links */
+/* the language menu stands after a short hairline, apart from the page links */
 .nav-lang {
+  position: relative;
   display: flex;
   align-items: center;
+  color: var(--ink-2);
 }
 
 .nav-lang::before {
@@ -376,6 +370,43 @@ figcaption {
   height: 18px;
   margin: 0 6px;
   background: var(--line-2);
+}
+
+.nav-lang select {
+  field-sizing: content;
+  margin: 0;
+  padding: 0 28px 1px 36px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  appearance: none;
+  cursor: pointer;
+}
+
+.nav-lang option {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.nav-lang svg {
+  position: absolute;
+  left: 24px;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.nav-lang select + svg {
+  right: 8px;
+  left: auto;
+  width: 16px;
+  height: 16px;
 }
 
 /* a row that scrolls sideways fades a cut edge while more of it lies past that edge (main.js) */
@@ -392,10 +423,6 @@ figcaption {
 .fade-start.fade-end {
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
   mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
-}
-
-.nav-toggle {
-  display: none;
 }
 
 /* Buttons */
@@ -1588,6 +1615,25 @@ figcaption {
   font-size: 15px;
 }
 
+.footer-langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  margin-top: 20px;
+  list-style: none;
+}
+
+.footer-langs a {
+  color: var(--ink-3);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.footer-langs a[aria-current] {
+  color: var(--ink);
+  font-weight: 500;
+}
+
 .footer-links ul {
   display: grid;
   gap: 6px;
@@ -1601,6 +1647,7 @@ figcaption {
 }
 
 .footer-links a:hover,
+.footer-langs a:hover,
 .footer-meta a:hover,
 .footer-links a[aria-current="page"] {
   text-decoration: underline;
@@ -1996,15 +2043,6 @@ figcaption {
 /* Responsive */
 
 @media (max-width: 1100px) {
-  /* keeps the one-row header, language switch included, down to 901px */
-  .site-nav a {
-    padding: 0 9px;
-  }
-
-  .nav-gh a {
-    padding-inline: 14px;
-  }
-
   .lanes {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-rows: none;
@@ -2109,57 +2147,6 @@ figcaption {
   .doc-side .doc-back {
     display: none;
   }
-
-  .site-nav:has(.nav-toggle) {
-    width: auto;
-    margin: 0 0 0 auto;
-  }
-
-  .nav-toggle {
-    display: block;
-    min-width: 44px;
-    min-height: 44px;
-    padding: 0 10px;
-    border: 0;
-    border-radius: var(--r-btn);
-    background: transparent;
-    font-size: 14.5px;
-    font-weight: 500;
-    cursor: pointer;
-  }
-
-  .nav-toggle[aria-expanded="true"] {
-    background: var(--bg-1);
-  }
-
-  .nav-toggle[aria-expanded="false"] + .nav-pages {
-    display: none;
-  }
-
-  .nav-toggle[aria-expanded="true"] + .nav-pages {
-    position: absolute;
-    top: calc(100% + 4px);
-    right: 0;
-    display: grid;
-    width: min(100%, 280px);
-    padding: 8px;
-    border: 1px solid var(--line-2);
-    border-radius: var(--r);
-    background: var(--bg);
-    box-shadow: 0 18px 40px -16px rgb(20 20 30 / 0.3);
-    mask-image: none;
-  }
-
-  .nav-toggle + .nav-pages a {
-    justify-content: flex-start;
-    width: 100%;
-    min-height: 44px;
-    white-space: normal;
-  }
-
-  .nav-toggle ~ .nav-tools {
-    position: static;
-  }
 }
 
 @media (max-width: 760px) {
@@ -2171,65 +2158,28 @@ figcaption {
     position: relative;
   }
 
-  /* two rows: the wordmark with the language switch and GitHub, then the page links on one line */
   .header-inner {
-    flex-wrap: wrap;
-    row-gap: 0;
-    padding-block: 6px 4px;
+    min-height: 56px;
   }
 
   .wordmark {
     min-height: 44px;
   }
 
-  .site-nav {
-    width: calc(100% + 6px + var(--gutter));
-    margin: 0 calc(var(--gutter) * -1) 0 -6px;
-  }
-
-  .site-nav ul {
-    gap: 0;
-  }
-
-  /* a longer translation scrolls sideways out to the screen edge instead of adding a row */
-  .nav-pages {
-    min-width: 0;
-    padding-right: calc(var(--gutter) - 6px);
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .nav-pages::-webkit-scrollbar {
-    display: none;
-  }
-
-  .site-nav a {
-    justify-content: center;
-    min-width: 44px;
-    min-height: 44px;
-    padding: 0 6px;
-    font-size: 14px;
-    white-space: nowrap;
-  }
-
-  .nav-pages a:focus-visible {
-    outline-offset: -3px;
-  }
-
-  .nav-tools {
-    position: absolute;
-    top: 6px;
-    right: 0;
-  }
-
+  /* these two only lead down the home page */
+  .nav-pages,
   .nav-lang::before {
     display: none;
   }
 
-  .nav-gh a {
-    min-height: 36px;
-    margin: 4px 0 4px 4px;
-    padding: 0 14px;
+  /* a phone zooms into a menu with smaller letters */
+  .nav-lang select {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .nav-lang svg {
+    left: 12px;
   }
 
   .doc h2 {
@@ -2421,6 +2371,7 @@ figcaption {
 
   .doc .toc a,
   .footer-links a,
+  .footer-langs a,
   .short-meta a,
   .channel-line a {
     display: inline-flex;
@@ -2439,21 +2390,26 @@ figcaption {
 }
 
 @media (max-width: 380px) {
-  [data-page="home"] .header-inner {
-    gap: 0;
+  .header-inner {
+    gap: 8px;
   }
 
-  .nav-toggle {
-    padding: 0 6px;
-  }
-
-  .nav-toggle ~ .nav-tools .nav-gh a {
-    padding: 0 10px;
-  }
-
-  [data-page="home"] .site-header .wordmark {
+  .wordmark {
     gap: 6px;
     font-size: 20px;
+  }
+
+  .nav-lang svg:first-of-type {
+    display: none;
+  }
+
+  .nav-lang select {
+    padding: 0 24px 1px 8px;
+  }
+
+  .site-nav .nav-gh {
+    margin-left: 2px;
+    padding: 0 12px;
   }
 
   h1 {
@@ -2522,7 +2478,8 @@ figcaption {
   .short-dot,
   .short-media video,
   .scenes button,
-  .site-nav a {
+  .site-nav a,
+  .nav-lang select {
     transition: none;
   }
 

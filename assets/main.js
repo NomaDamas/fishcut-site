@@ -6,7 +6,6 @@
   // Text this script writes into the page. The page's lang attribute picks the set.
   const TEXT = {
     ko: {
-      menu: "메뉴",
       play: "재생",
       pause: "멈춤",
       filmPlay: "녹화 재생",
@@ -17,7 +16,6 @@
       videoPlayer: (title) => `영상: ${title}`,
     },
     en: {
-      menu: "Menu",
       play: "Play",
       pause: "Pause",
       filmPlay: "Play the recording",
@@ -728,31 +726,24 @@
     update();
   }
 
-  // Mark the current document in the header, sidebar and footer.
+  // Mark the current document in the sidebar and footer.
   function markCurrent() {
     const page = document.body.dataset.page;
     for (const a of document.querySelectorAll(`[data-nav="${page}"]`)) a.setAttribute("aria-current", "page");
   }
 
-  // Rows that scroll sideways (the phone header links, the word figure, the how-it-works diagram) fade
-  // a cut edge while more lies past it. The current page's link scrolls into view first.
+  // Rows that scroll sideways (the word figure, the how-it-works diagram) fade a cut edge while more lies past it.
   function initScrollFade() {
-    for (const row of document.querySelectorAll(".nav-pages, .beat-scroll, .doc .diagram")) {
+    for (const row of document.querySelectorAll(".beat-scroll, .doc .diagram")) {
       const update = () => {
         const max = row.scrollWidth - row.clientWidth;
         row.classList.toggle("fade-start", max > 1 && row.scrollLeft > 1);
         row.classList.toggle("fade-end", max > 1 && row.scrollLeft < max - 1);
       };
-      // the current link stops clear of the 40px fade, or at the end of the row
-      const showCurrent = () => {
-        const current = row.querySelector("[aria-current]");
-        if (current) row.scrollLeft += Math.max(0, current.getBoundingClientRect().right - row.getBoundingClientRect().right + 40);
-        update();
-      };
       row.addEventListener("scroll", update, { passive: true });
       window.addEventListener("resize", update);
-      showCurrent();
-      if (document.fonts) document.fonts.ready.then(showCurrent);
+      update();
+      if (document.fonts) document.fonts.ready.then(update);
     }
   }
 
@@ -767,35 +758,18 @@
     if (document.fonts) document.fonts.ready.then(update);
   }
 
-  // Keep all header links available without JS. On small screens the home
-  // page can disclose them without pushing the first screen down.
-  function initHomeMenu() {
-    const nav = document.querySelector('[data-page="home"] .site-nav');
-    if (!nav) return;
-    const links = nav.querySelector(".nav-pages");
-    const toggle = document.createElement("button");
-    toggle.type = "button";
-    toggle.className = "nav-toggle";
-    toggle.textContent = t.menu;
-    links.id = "home-menu";
-    toggle.setAttribute("aria-controls", links.id);
-    const expand = (open) => toggle.setAttribute("aria-expanded", String(open));
-    const open = () => toggle.getAttribute("aria-expanded") === "true";
-    expand(false);
-    links.before(toggle);
-    toggle.addEventListener("click", () => expand(!open()));
-    links.addEventListener("click", () => expand(false));
-    nav.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && open()) {
-        expand(false);
-        toggle.focus();
-      }
+  // The language menu opens the same page in the chosen language, at the section that is being read.
+  function initLanguage() {
+    const select = document.querySelector("[data-lang]");
+    const options = Array.from(select.options);
+    select.addEventListener("change", () => {
+      const sections = Array.from(document.querySelectorAll("main section[id], .doc h2[id]"));
+      const reading = sections.filter((el) => el.getBoundingClientRect().top < innerHeight / 2).pop();
+      location.href = select.value + (reading ? `#${reading.id}` : "");
     });
-    nav.addEventListener("focusout", (event) => {
-      if (!nav.contains(event.relatedTarget)) expand(false);
-    });
-    document.addEventListener("click", (event) => {
-      if (!nav.contains(event.target)) expand(false);
+    // a step back brings this page back with the language that was chosen last
+    window.addEventListener("pageshow", () => {
+      select.selectedIndex = options.findIndex((option) => option.defaultSelected);
     });
   }
 
@@ -805,7 +779,7 @@
   );
   Promise.race([Promise.all(sheets), loaded]).then(() => {
     markCurrent();
-    initHomeMenu();
+    initLanguage();
     initScrollFade();
     initScrollFocus();
     initFilm();

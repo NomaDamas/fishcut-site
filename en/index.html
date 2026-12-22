@@ -26,36 +26,41 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="../favicon.ico" sizes="any">
-  <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="icon" href="../assets/favicon-192.png" type="image/png" sizes="192x192">
-  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="icon" href="../assets/favicon-32.png?v=d9fb7a75" type="image/png" sizes="32x32">
+  <link rel="icon" href="../assets/favicon-192.png?v=0a2c7142" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=53c873e0">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap">
-  <link rel="stylesheet" href="../assets/style.css">
-  <script src="../assets/main.js" defer></script>
+  <link rel="stylesheet" href="../assets/style.css?v=a0da51e6">
+  <script src="../assets/main.js?v=f871cce2" defer></script>
+  <noscript><style>.nav-lang { display: none }</style></noscript>
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header" id="top">
     <div class="wrap header-inner">
       <a class="wordmark" href="#top" aria-label="fishcut home">
-        <img class="mark" src="../assets/fishcut-logo.svg" width="28" height="28" alt="" decoding="async">
+        <img class="mark" src="../assets/fishcut-logo.svg?v=c021e1de" width="28" height="28" alt="" decoding="async">
         <span>fishcut</span>
       </a>
       <nav class="site-nav" aria-label="Main menu">
         <ul class="nav-pages">
           <li><a href="#how">How it works</a></li>
           <li><a href="#examples">Shorts</a></li>
-          <li><a href="data/" data-nav="data">Connections and data</a></li>
-          <li><a href="privacy/" data-nav="privacy">Privacy Policy</a></li>
         </ul>
-        <ul class="nav-tools">
-          <li class="nav-lang"><a href="../" hreflang="ko" lang="ko">한국어</a></li>
-          <li class="nav-gh"><a href="https://github.com/NomaDamas/fishcut" target="_blank" rel="noopener">GitHub</a></li>
-        </ul>
+        <label class="nav-lang">
+          <span class="sr-only">Language</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M2.75 10h14.5M10 2.75c4 4.4 4 10.1 0 14.5M10 2.75c-4 4.4-4 10.1 0 14.5"/></svg>
+          <select data-lang autocomplete="off">
+            <option value="../" lang="ko">한국어</option>
+            <option value="../en/" lang="en" selected>English</option>
+          </select>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
+        </label>
+        <a class="nav-gh" href="https://github.com/NomaDamas/fishcut" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
   </header>
@@ -79,8 +84,8 @@
         <figure class="wrap film" data-film>
           <!-- data-preview: where the poster shows the photo (left, top, width, height as shares of the poster) -->
           <div class="film-screen" data-preview="0.4731 0.141 0.26 0.74">
-            <img src="../assets/film/agent-cut-poster.webp" width="1600" height="1000" fetchpriority="high" alt="The fishcut editor. In the chat on the right someone asked the agent for captions and photos. The timeline at the bottom left holds ten captions, six photos and the narration. The tall preview in the middle shows Jupiter with a caption.">
-            <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/film/agent-cut.mp4" type="video/mp4"></video>
+            <img src="../assets/film/agent-cut-poster.webp?v=5c84b9da" width="1600" height="1000" fetchpriority="high" alt="The fishcut editor. In the chat on the right someone asked the agent for captions and photos. The timeline at the bottom left holds ten captions, six photos and the narration. The tall preview in the middle shows Jupiter with a caption.">
+            <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/film/agent-cut.mp4?v=5e8b26d1" type="video/mp4"></video>
             <button class="film-play" type="button" data-film-play hidden aria-label="Play the recording">
               <svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M4.5 2.8v10.4L13 8z"/><rect class="i-pause" x="3.5" y="3" width="3" height="10" rx="1"/><rect class="i-pause" x="9.5" y="3" width="3" height="10" rx="1"/></svg>
               <span>Play</span>
@@ -93,21 +98,21 @@
             <li data-t="8" style="--d: 3.7"><span class="scene-t">0:08</span> <span class="scene-name">Undo either one</span></li>
             <li data-t="11.7" style="--d: 4.4"><span class="scene-t">0:11</span> <span class="scene-name">Cuts land on the words</span></li>
           </ol>
-          <figcaption>One real session. The agent's 22 seconds of work are sped up, and the editor is in Korean. Photos: NASA/JPL-Caltech. <a href="../assets/film/agent-cut.mp4" target="_blank" rel="noopener">Open the recording</a></figcaption>
+          <figcaption>One real session. The agent's 22 seconds of work are sped up, and the editor is in Korean. Photos: NASA/JPL-Caltech. <a href="../assets/film/agent-cut.mp4?v=5e8b26d1" target="_blank" rel="noopener">Open the recording</a></figcaption>
         </figure>
         <div class="dive-view">
-          <img class="dive-photo" src="../assets/film/jupiter.webp" width="1080" height="1920" alt="">
+          <img class="dive-photo" src="../assets/film/jupiter.webp?v=a8c87427" width="1080" height="1920" alt="">
           <p class="wrap dive-text">The agent made that cut in 22 seconds.<br>The last details still take a person.<br>So you both work in one document.</p>
         </div>
       </div>
       <div class="wrap agent-strip">
         <p>Works with</p>
         <ul>
-          <li><img src="../assets/agents/claude.svg" width="18" height="18" alt="">Claude Code</li>
-          <li><img src="../assets/agents/openai.svg" width="18" height="18" alt="">Codex</li>
-          <li><img src="../assets/agents/cursor.svg" width="18" height="18" alt="">Cursor</li>
-          <li><img src="../assets/agents/gemini.svg" width="18" height="18" alt="">Gemini</li>
-          <li><img src="../assets/agents/pi.svg" width="18" height="18" alt="">Pi</li>
+          <li><img src="../assets/agents/claude.svg?v=ed1304e4" width="18" height="18" alt="">Claude Code</li>
+          <li><img src="../assets/agents/openai.svg?v=5af1c3da" width="18" height="18" alt="">Codex</li>
+          <li><img src="../assets/agents/cursor.svg?v=82d9792e" width="18" height="18" alt="">Cursor</li>
+          <li><img src="../assets/agents/gemini.svg?v=a4ba2fa5" width="18" height="18" alt="">Gemini</li>
+          <li><img src="../assets/agents/pi.svg?v=438a0e58" width="18" height="18" alt="">Pi</li>
         </ul>
       </div>
     </section>
@@ -133,10 +138,10 @@
             <p class="sr-only" aria-live="polite" data-lab-status></p>
           </div>
           <div class="lab-screen" data-lab-screen>
-            <img src="../assets/film/history-0.webp" width="1800" height="1332" loading="lazy" alt="The timeline holds only the narration, and the preview is black.">
-            <img src="../assets/film/history-1.webp" width="1800" height="1332" loading="lazy" alt="Ten captions are on the timeline. The preview shows one of them on black.">
-            <img src="../assets/film/history-2.webp" width="1800" height="1332" loading="lazy" alt="Six photos fill the main track. The preview shows Jupiter with a caption near the bottom.">
-            <img src="../assets/film/history-3.webp" width="1800" height="1332" loading="lazy" alt="The caption now sits in the middle of the picture of Jupiter.">
+            <img src="../assets/film/history-0.webp?v=e00a6ea0" width="1800" height="1332" loading="lazy" alt="The timeline holds only the narration, and the preview is black.">
+            <img src="../assets/film/history-1.webp?v=8bf67e14" width="1800" height="1332" loading="lazy" alt="Ten captions are on the timeline. The preview shows one of them on black.">
+            <img src="../assets/film/history-2.webp?v=67daed7f" width="1800" height="1332" loading="lazy" alt="Six photos fill the main track. The preview shows Jupiter with a caption near the bottom.">
+            <img src="../assets/film/history-3.webp?v=09b69c85" width="1800" height="1332" loading="lazy" alt="The caption now sits in the middle of the picture of Jupiter.">
           </div>
         </div>
       </div>
@@ -234,10 +239,10 @@ blocked export
             <div class="beat-scroll" tabindex="0" role="region" aria-label="Three cuts of the finished short above the words and the sound of its narration">
               <div class="beat-track">
                 <div class="beat-clips">
-                  <img src="../assets/film/beat-model.webp" width="540" height="526" loading="lazy" alt="" style="width: 6.99%">
-                  <img src="../assets/film/beat-antenna.webp" width="1080" height="578" loading="lazy" alt="A deep space antenna" style="width: 36.05%">
-                  <img src="../assets/film/beat-voyager.webp" width="1080" height="520" loading="lazy" alt="The rocket that launched Voyager 1" style="width: 40.76%">
-                  <img src="../assets/film/beat-jupiter.webp" width="530" height="686" loading="lazy" alt="Jupiter" style="width: 16.19%">
+                  <img src="../assets/film/beat-model.webp?v=7122f93a" width="540" height="526" loading="lazy" alt="" style="width: 6.99%">
+                  <img src="../assets/film/beat-antenna.webp?v=52068723" width="1080" height="578" loading="lazy" alt="A deep space antenna" style="width: 36.05%">
+                  <img src="../assets/film/beat-voyager.webp?v=6d1879b2" width="1080" height="520" loading="lazy" alt="The rocket that launched Voyager 1" style="width: 40.76%">
+                  <img src="../assets/film/beat-jupiter.webp?v=890d39bc" width="530" height="686" loading="lazy" alt="Jupiter" style="width: 16.19%">
                 </div>
                 <p class="beat-words" lang="en">
                 <span style="left: 3.85%">Say</span>
@@ -260,7 +265,7 @@ blocked export
                 <span style="left: 90.86%">up</span>
                 <span style="left: 92.83%">close.</span>
                 </p>
-                <img class="beat-wave" src="../assets/film/beat-narration.svg" width="1200" height="48" loading="lazy" alt="">
+                <img class="beat-wave" src="../assets/film/beat-narration.svg?v=5fbf467a" width="1200" height="48" loading="lazy" alt="">
                 <i style="left: 6.99%"></i><i style="left: 43.05%"></i><i style="left: 83.81%"></i>
               </div>
             </div>
@@ -309,19 +314,19 @@ blocked export
         </div>
       </div>
       <ul class="rail" data-rail-track aria-label="Ten shorts. Scroll sideways to see more.">
-          <li class="short-card" id="short-rea" tabindex="-1" data-short data-src="../assets/shorts/rea-reverse-engineer-en-full.mp4">
+          <li class="short-card" id="short-rea" tabindex="-1" data-short data-src="../assets/shorts/rea-reverse-engineer-en-full.mp4?v=8b3489d9">
             <div class="short-media">
-              <img src="../assets/shorts/rea-reverse-engineer-en.jpg" width="720" height="1280" loading="lazy" alt="Poster: two voxel robots and an R block in a voxel room, with the caption &quot;like Claude Code, Codex, or Cursor.&quot;">
-              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/rea-reverse-engineer-en.mp4" type="video/mp4"></video>
+              <img src="../assets/shorts/rea-reverse-engineer-en.jpg?v=74e17e52" width="720" height="1280" loading="lazy" alt="Poster: two voxel robots and an R block in a voxel room, with the caption &quot;like Claude Code, Codex, or Cursor.&quot;">
+              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/rea-reverse-engineer-en.mp4?v=a531bd58" type="video/mp4"></video>
               <button class="short-play" type="button" data-short-play hidden><span class="short-dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg></span><span class="sr-only">Play: Reverse Engineer Anything</span></button>
             </div>
             <h3 class="short-title">Reverse Engineer Anything</h3>
             <p class="short-meta"><a href="https://www.instagram.com/reel/Dex9_YAzDcJ/" target="_blank" rel="noopener">Instagram Reels<span class="sr-only"> (opens in a new window)</span></a></p>
           </li>
-          <li class="short-card" id="short-browser" tabindex="-1" data-short data-src="../assets/shorts/browser-journey-ko-full.mp4">
+          <li class="short-card" id="short-browser" tabindex="-1" data-short data-src="../assets/shorts/browser-journey-ko-full.mp4?v=8b11e46f">
             <div class="short-media">
-              <img src="../assets/shorts/browser-journey-ko.jpg" width="720" height="1280" loading="lazy" alt="Poster: 'https://naver.' being typed into the address bar of a 3D monitor, with a Korean caption that starts the question.">
-              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/browser-journey-ko.mp4" type="video/mp4"></video>
+              <img src="../assets/shorts/browser-journey-ko.jpg?v=a08e1c69" width="720" height="1280" loading="lazy" alt="Poster: 'https://naver.' being typed into the address bar of a 3D monitor, with a Korean caption that starts the question.">
+              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/browser-journey-ko.mp4?v=4418438c" type="video/mp4"></video>
               <button class="short-play" type="button" data-short-play hidden><span class="short-dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg></span><span class="sr-only">Play: What happens when you type naver.com into a browser?</span></button>
             </div>
             <h3 class="short-title">What happens when you type naver.com into a browser?</h3>
@@ -329,8 +334,8 @@ blocked export
           </li>
           <li class="short-card" data-short data-yt="ftKgIXApNGs">
             <div class="short-media">
-              <img src="../assets/shorts/code-video-model.jpg" width="720" height="1280" loading="lazy" alt="Poster: a yellow 3D robot under a code window, with a Korean caption.">
-              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/code-video-model.mp4" type="video/mp4"></video>
+              <img src="../assets/shorts/code-video-model.jpg?v=449ec2c4" width="720" height="1280" loading="lazy" alt="Poster: a yellow 3D robot under a code window, with a Korean caption.">
+              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/code-video-model.mp4?v=7aaeb086" type="video/mp4"></video>
               <button class="short-play" type="button" data-short-play hidden><span class="short-dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg></span><span class="sr-only">Play: 3D videos are now made with code</span></button>
             </div>
             <h3 class="short-title">3D videos are now made with code</h3>
@@ -338,8 +343,8 @@ blocked export
           </li>
           <li class="short-card" data-short data-yt="aVKhdvOWElU">
             <div class="short-media">
-              <img src="../assets/shorts/image-blaster-3d.jpg" width="720" height="1280" loading="lazy" alt="Poster: under the title 'Open source that turns one photo into a 3D space', a photo of the inside of a wooden cabin.">
-              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/image-blaster-3d.mp4" type="video/mp4"></video>
+              <img src="../assets/shorts/image-blaster-3d.jpg?v=6dbd7797" width="720" height="1280" loading="lazy" alt="Poster: under the title 'Open source that turns one photo into a 3D space', a photo of the inside of a wooden cabin.">
+              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/image-blaster-3d.mp4?v=d7a25867" type="video/mp4"></video>
               <button class="short-play" type="button" data-short-play hidden><span class="short-dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg></span><span class="sr-only">Play: One photo becomes a 3D space you can walk through</span></button>
             </div>
             <h3 class="short-title">One photo becomes a 3D space you can walk through</h3>
@@ -347,8 +352,8 @@ blocked export
           </li>
           <li class="short-card" data-short data-yt="_6vvqPky7mo">
             <div class="short-media">
-              <img src="../assets/shorts/faceless-paint-channel.jpg" width="720" height="1280" loading="lazy" alt="Poster: under the title 'Make your own MS Paint doodle YouTube channel', a doodle of a light switch that looks drawn in MS Paint.">
-              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/faceless-paint-channel.mp4" type="video/mp4"></video>
+              <img src="../assets/shorts/faceless-paint-channel.jpg?v=2b282e33" width="720" height="1280" loading="lazy" alt="Poster: under the title 'Make your own MS Paint doodle YouTube channel', a doodle of a light switch that looks drawn in MS Paint.">
+              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/faceless-paint-channel.mp4?v=a930b1a5" type="video/mp4"></video>
               <button class="short-play" type="button" data-short-play hidden><span class="short-dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg></span><span class="sr-only">Play: 8 million views with MS Paint doodles, and how to copy it with Claude Code</span></button>
             </div>
             <h3 class="short-title">8 million views with MS Paint doodles, and how to copy it with Claude Code</h3>
@@ -356,8 +361,8 @@ blocked export
           </li>
           <li class="short-card" data-short data-yt="dE1ti77TYxA">
             <div class="short-media">
-              <img src="../assets/shorts/hackathon-judge.jpg" width="720" height="1280" loading="lazy" alt="Poster: three people cheer at a robot on a laptop screen under a Korean title about what hackathon judges look for.">
-              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/hackathon-judge.mp4" type="video/mp4"></video>
+              <img src="../assets/shorts/hackathon-judge.jpg?v=e8f740ca" width="720" height="1280" loading="lazy" alt="Poster: three people cheer at a robot on a laptop screen under a Korean title about what hackathon judges look for.">
+              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/hackathon-judge.mp4?v=2700aa16" type="video/mp4"></video>
               <button class="short-play" type="button" data-short-play hidden><span class="short-dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg></span><span class="sr-only">Play: What AI hackathon judges really look for</span></button>
             </div>
             <h3 class="short-title">What AI hackathon judges really look for</h3>
@@ -365,8 +370,8 @@ blocked export
           </li>
           <li class="short-card" data-short data-yt="jN4AW5hAx-E">
             <div class="short-media">
-              <img src="../assets/shorts/rea-reverse-engineer-ko.jpg" width="720" height="1280" loading="lazy" alt="Poster: a voxel character standing at a computer in a voxel room, with a Korean caption.">
-              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/rea-reverse-engineer-ko.mp4" type="video/mp4"></video>
+              <img src="../assets/shorts/rea-reverse-engineer-ko.jpg?v=7caf2c2b" width="720" height="1280" loading="lazy" alt="Poster: a voxel character standing at a computer in a voxel room, with a Korean caption.">
+              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/rea-reverse-engineer-ko.mp4?v=a524b247" type="video/mp4"></video>
               <button class="short-play" type="button" data-short-play hidden><span class="short-dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg></span><span class="sr-only">Play: Meet REA, the tool everyone's talking about</span></button>
             </div>
             <h3 class="short-title">Meet REA, the tool everyone's talking about</h3>
@@ -374,8 +379,8 @@ blocked export
           </li>
           <li class="short-card" data-short data-yt="pX1Z54iLcak">
             <div class="short-media">
-              <img src="../assets/shorts/anthropic-scion.jpg" width="720" height="1280" loading="lazy" alt="Poster: a Git icon and a stack of documents on a dark navy screen, with a Korean caption about Git.">
-              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/anthropic-scion.mp4" type="video/mp4"></video>
+              <img src="../assets/shorts/anthropic-scion.jpg?v=480ab87f" width="720" height="1280" loading="lazy" alt="Poster: a Git icon and a stack of documents on a dark navy screen, with a Korean caption about Git.">
+              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/anthropic-scion.mp4?v=865a0d81" type="video/mp4"></video>
               <button class="short-play" type="button" data-short-play hidden><span class="short-dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg></span><span class="sr-only">Play: Why the company that made Claude doesn't use Git</span></button>
             </div>
             <h3 class="short-title">Why the company that made Claude doesn't use Git</h3>
@@ -383,8 +388,8 @@ blocked export
           </li>
           <li class="short-card" data-short data-yt="1OeBL3nfeSs">
             <div class="short-media">
-              <img src="../assets/shorts/autorag-agent-intro.jpg" width="720" height="1280" loading="lazy" alt="Poster: KakaoTalk, Gmail, and Slack icons under a Korean title about finding scattered work files at once.">
-              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/autorag-agent-intro.mp4" type="video/mp4"></video>
+              <img src="../assets/shorts/autorag-agent-intro.jpg?v=2876e745" width="720" height="1280" loading="lazy" alt="Poster: KakaoTalk, Gmail, and Slack icons under a Korean title about finding scattered work files at once.">
+              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/autorag-agent-intro.mp4?v=7e90ceb2" type="video/mp4"></video>
               <button class="short-play" type="button" data-short-play hidden><span class="short-dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg></span><span class="sr-only">Play: A free open source program that cuts work time by 10x</span></button>
             </div>
             <h3 class="short-title">A free open source program that cuts work time by 10x</h3>
@@ -392,8 +397,8 @@ blocked export
           </li>
           <li class="short-card" data-short data-yt="82NROXZcumM">
             <div class="short-media">
-              <img src="../assets/shorts/ollama-local-models.jpg" width="720" height="1280" loading="lazy" alt="Poster: the Ollama icon under a Korean title about free local AI on a Mac.">
-              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/ollama-local-models.mp4" type="video/mp4"></video>
+              <img src="../assets/shorts/ollama-local-models.jpg?v=875943d1" width="720" height="1280" loading="lazy" alt="Poster: the Ollama icon under a Korean title about free local AI on a Mac.">
+              <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/shorts/ollama-local-models.mp4?v=09b46a19" type="video/mp4"></video>
               <button class="short-play" type="button" data-short-play hidden><span class="short-dot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg></span><span class="sr-only">Play: 4 local AI models you can run free on a Mac</span></button>
             </div>
             <h3 class="short-title">4 local AI models you can run free on a Mac</h3>
@@ -408,10 +413,14 @@ blocked export
     <div class="wrap footer-grid">
       <div class="footer-brand">
         <a class="wordmark" href="#top" aria-label="fishcut home">
-          <img class="mark" src="../assets/fishcut-logo.svg" width="28" height="28" alt="" decoding="async">
+          <img class="mark" src="../assets/fishcut-logo.svg?v=c021e1de" width="28" height="28" alt="" decoding="async">
           <span>fishcut</span>
         </a>
         <p>An open-source harness for short-form video</p>
+        <ul class="footer-langs" aria-label="Language">
+          <li><a href="../" hreflang="ko" lang="ko">한국어</a></li>
+          <li><a href="../en/" hreflang="en" lang="en" aria-current="true">English</a></li>
+        </ul>
       </div>
       <nav class="footer-links" aria-label="Footer links">
         <ul>

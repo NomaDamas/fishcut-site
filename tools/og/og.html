@@ -40,7 +40,7 @@
     en: { h1: "Give your agent\na video editor.", p: "An open-source harness\nfor short-form video" },
     ko: { h1: "에이전트에게\n영상 편집을\n맡기세요.", p: "숏폼 영상을 만드는 오픈소스 하네스" },
   };
-  const lang = new URLSearchParams(location.search).get("lang") === "ko" ? "ko" : "en";
+  const lang = new URLSearchParams(location.search).get("lang");
   document.documentElement.lang = lang;
   document.querySelector("h1").textContent = T[lang].h1;
   document.querySelector("p").textContent = T[lang].p;
