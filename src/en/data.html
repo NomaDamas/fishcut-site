@@ -1,0 +1,37 @@
+<h1>Connections and data</h1>
+<p class="lede">Connect your YouTube, Instagram or TikTok account to publish and check performance. Connecting is optional, and you can use all production and editing features without it.</p>
+
+<h2 id="scopes">Permissions fishcut requests</h2>
+<table>
+	<thead>
+		<tr><th scope="col">Connection</th><th scope="col">Used for</th></tr>
+	</thead>
+	<tbody>
+		<tr><th scope="row">YouTube</th><td>Upload videos and set thumbnails (<code>youtube.upload</code>), read channel and video details, visibility and schedules (<code>youtube.readonly</code>), and read watch time, retention and reach reports (<code>yt-analytics.readonly</code>)</td></tr>
+		<tr><th scope="row">YouTube, if you opt in</th><td>Revenue reports (<code>yt-analytics-monetary.readonly</code>), and video and schedule changes, caption uploads and comment management (<code>youtube.force-ssl</code>)</td></tr>
+		<tr><th scope="row">Instagram</th><td>Publish videos and read likes, comments, views, reach, watch time and account insights. With permission, you can read, reply to and moderate comments.</td></tr>
+		<tr><th scope="row">TikTok</th><td>Send videos, to inbox drafts by default, and read profile and video metrics for the connected account</td></tr>
+		<tr><th scope="row">Google Drive, if connected</th><td>Create a copy of each Instagram delivery that anyone with the link can view (<code>drive.file</code>)</td></tr>
+	</tbody>
+</table>
+<p>In the app, you review visibility, audience, synthetic content and the scheduled time, and a person presses the final upload button. Availability depends on the installed version, platform review and account permissions.</p>
+
+<h2 id="storage">Where data is stored</h2>
+<ul>
+	<li>Account tokens stay in macOS Keychain. Metrics and publishing records stay in a local folder on this computer.</li>
+	<li>YouTube upload and channel check requests go directly from this computer to Google and YouTube. There is no server in between.</li>
+	<li>For built-in Instagram and TikTok connections, a relay processes tokens without storing them. Videos and metrics bypass the relay.</li>
+	<li>Account metrics are never sold or pooled across users.</li>
+</ul>
+
+<h2 id="revoke">Disconnecting</h2>
+<ul>
+	<li>Disconnecting YouTube removes its token and requests revocation from Google. You can also revoke access under <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener">Google Account permissions</a>.</li>
+	<li>Disconnecting TikTok removes the publishing token and requests TikTok revocation. Check your access in <a href="https://www.tiktok.com/setting" target="_blank" rel="noopener">TikTok settings</a>.</li>
+	<li>Disconnecting Drive leaves shared copies in place.</li>
+</ul>
+
+<h2 id="google">Google data</h2>
+<p>fishcut uses YouTube API Services. It is not affiliated with or endorsed by YouTube or Google. When fishcut uses information it receives from Google APIs, or transfers that information to another app, it follows the Google API Services User Data Policy, including the Limited Use requirements.</p>
+<p lang="en">fishcut's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+<p>The connection steps and every stored item are in <a href="{{home}}how-it-works/">How uploads work</a>, and retention periods are in the <a href="{{home}}privacy/#retention">Privacy Policy</a>.</p>

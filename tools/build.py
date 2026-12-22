@@ -5,7 +5,7 @@ Usage (from anywhere; paths resolve from this file):
     python3 -I tools/build.py --check   write nothing, exit 1 when a committed page differs from src/
 
 Korean is the site root (/) and English lives under /en/ (the "path" of each language in
-src/strings.json). Each language gets four pages: home, privacy, terms and how-it-works.
+src/strings.json). Each language gets five pages: home, data, privacy, terms and how-it-works.
 A page is src/shell.html around src/layout-home.html or src/layout-doc.html around the
 content in src/<lang>/<page>.html. A language marked "draft": true is not built.
 
@@ -27,7 +27,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
-DOCS = ("privacy", "terms", "how-it-works")
+DOCS = ("data", "privacy", "terms", "how-it-works")
 PAGES = ("home", *DOCS)
 
 

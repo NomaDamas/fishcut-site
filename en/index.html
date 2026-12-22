@@ -48,9 +48,8 @@
       <nav class="site-nav" aria-label="Main menu">
         <ul class="nav-pages">
           <li><a href="#how">How it works</a></li>
-          <li><a href="#publish">Publishing and metrics</a></li>
-          <li><a href="#data">Your data</a></li>
-          <li><a href="#install">Install</a></li>
+          <li><a href="#examples">Shorts</a></li>
+          <li><a href="data/" data-nav="data">Connections and data</a></li>
           <li><a href="privacy/" data-nav="privacy">Privacy Policy</a></li>
         </ul>
         <ul class="nav-tools">
@@ -62,9 +61,10 @@
   </header>
 
   <main id="main">
-    <!-- One recorded session, with its scenes as clips under it. -->
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-top">
+    <!-- One recorded session, with its scenes as clips under it. Scrolling on goes into the preview: the photo on it
+         fills the screen and carries one sentence (main.js). -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-top">
         <h1 id="hero-title">Give your agent a video editor.</h1>
         <div class="hero-side">
           <p class="hero-body">fishcut is an open-source harness for <span class="nowrap">short-form</span> video. Your agent cuts from the command line, you fix it on the timeline, and both of you share one undo history.</p>
@@ -75,25 +75,32 @@
           <p class="fine">For macOS on Apple Silicon. Apache-2.0.</p>
         </div>
       </div>
-      <figure class="film" data-film>
-        <div class="film-screen">
-          <img src="../assets/film/agent-cut-poster.webp" width="1600" height="1000" fetchpriority="high" alt="The fishcut editor. A chat with the agent sits above the timeline, which holds ten captions, six photos and the narration. The tall preview on the right shows Jupiter with a caption.">
-          <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/film/agent-cut.mp4" type="video/mp4"></video>
-          <button class="film-play" type="button" data-film-play hidden aria-label="Play the recording">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M4.5 2.8v10.4L13 8z"/><rect class="i-pause" x="3.5" y="3" width="3" height="10" rx="1"/><rect class="i-pause" x="9.5" y="3" width="3" height="10" rx="1"/></svg>
-            <span>Play</span>
-          </button>
+      <div class="dive" data-dive>
+        <figure class="wrap film" data-film>
+          <!-- data-preview: where the poster shows the photo (left, top, width, height as shares of the poster) -->
+          <div class="film-screen" data-preview="0.4731 0.141 0.26 0.74">
+            <img src="../assets/film/agent-cut-poster.webp" width="1600" height="1000" fetchpriority="high" alt="The fishcut editor. In the chat on the right someone asked the agent for captions and photos. The timeline at the bottom left holds ten captions, six photos and the narration. The tall preview in the middle shows Jupiter with a caption.">
+            <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../assets/film/agent-cut.mp4" type="video/mp4"></video>
+            <button class="film-play" type="button" data-film-play hidden aria-label="Play the recording">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M4.5 2.8v10.4L13 8z"/><rect class="i-pause" x="3.5" y="3" width="3" height="10" rx="1"/><rect class="i-pause" x="9.5" y="3" width="3" height="10" rx="1"/></svg>
+              <span>Play</span>
+            </button>
+          </div>
+          <ol class="scenes" data-scenes>
+            <li data-t="0" style="--d: 2.4"><span class="scene-t">0:00</span> <span class="scene-name">Ask for a cut</span></li>
+            <li data-t="2.4" style="--d: 3.2"><span class="scene-t">0:02</span> <span class="scene-name">The agent edits</span></li>
+            <li data-t="5.6" style="--d: 2.4"><span class="scene-t">0:05</span> <span class="scene-name">Fix it by hand</span></li>
+            <li data-t="8" style="--d: 3.7"><span class="scene-t">0:08</span> <span class="scene-name">Undo either one</span></li>
+            <li data-t="11.7" style="--d: 4.4"><span class="scene-t">0:11</span> <span class="scene-name">Cuts land on the words</span></li>
+          </ol>
+          <figcaption>One real session. The agent's 22 seconds of work are sped up, and the editor is in Korean. Photos: NASA/JPL-Caltech. <a href="../assets/film/agent-cut.mp4" target="_blank" rel="noopener">Open the recording</a></figcaption>
+        </figure>
+        <div class="dive-view">
+          <img class="dive-photo" src="../assets/film/jupiter.webp" width="1080" height="1920" alt="">
+          <p class="wrap dive-text">The agent made that cut in 22 seconds.<br>The last details still take a person.<br>So you both work in one document.</p>
         </div>
-        <ol class="scenes" data-scenes>
-          <li data-t="0" style="--d: 2.4"><span class="scene-t">0:00</span> <span class="scene-name">Ask for a cut</span></li>
-          <li data-t="2.4" style="--d: 3.2"><span class="scene-t">0:02</span> <span class="scene-name">The agent edits</span></li>
-          <li data-t="5.6" style="--d: 2.4"><span class="scene-t">0:05</span> <span class="scene-name">Fix it by hand</span></li>
-          <li data-t="8" style="--d: 3.7"><span class="scene-t">0:08</span> <span class="scene-name">Undo either one</span></li>
-          <li data-t="11.7" style="--d: 4.4"><span class="scene-t">0:11</span> <span class="scene-name">Cuts land on the words</span></li>
-        </ol>
-        <figcaption>One real session. The agent's 17 seconds of work are sped up, and the editor is in Korean. Photos: NASA/JPL-Caltech. <a href="../assets/film/agent-cut.mp4" target="_blank" rel="noopener">Open the recording</a></figcaption>
-      </figure>
-      <div class="agent-strip">
+      </div>
+      <div class="wrap agent-strip">
         <p>Works with</p>
         <ul>
           <li><img src="../assets/agents/claude.svg" width="18" height="18" alt="">Claude Code</li>
@@ -107,71 +114,75 @@
 
     <!-- The project of the recording in four states. The visitor steps through its undo history. -->
     <section class="section" id="history" aria-labelledby="history-title">
-      <div class="wrap lab" data-lab>
-        <div class="lab-side">
-          <h2 id="history-title">One history for you and the agent</h2>
-          <p class="section-desc">The agent made that cut in 17 seconds. Getting the details right still takes a person, so the two of you work in one document. An agent's edit is an ordinary editor command. Open it, change it, or take it back with the same key.</p>
-          <p class="lab-try" data-lab-ui hidden>Try it on the project from the recording.</p>
-          <ol class="history" data-lab-list>
-            <li data-state="3"><span class="who">You</span> <span class="what">Moved a caption</span></li>
-            <li data-state="2"><span class="who">Agent</span> <span class="what">Placed six photos</span></li>
-            <li data-state="1"><span class="who">Agent</span> <span class="what">Added the captions</span></li>
-            <li data-state="0"><span class="who">Start</span> <span class="what">Only the narration</span></li>
-          </ol>
-          <div class="lab-ctrl" data-lab-ui hidden>
-            <button class="btn btn-primary" type="button" data-lab-undo>Undo <kbd>⌘Z</kbd></button>
-            <button class="btn btn-ghost" type="button" data-lab-redo>Redo <kbd>Shift ⌘Z</kbd></button>
+      <div class="pin-stage">
+        <div class="wrap lab" data-lab>
+          <div class="lab-side">
+            <h2 id="history-title">One history for you and the agent</h2>
+            <p class="section-desc">An agent's edit is an ordinary editor command. Open it, change it, or take it back with the same key.</p>
+            <p class="lab-try" data-lab-ui hidden>Try it on the project from the recording.</p>
+            <ol class="history" data-lab-list>
+              <li data-state="3"><span class="who">You</span> <span class="what">Moved a caption</span></li>
+              <li data-state="2"><span class="who">Agent</span> <span class="what">Placed six photos</span></li>
+              <li data-state="1"><span class="who">Agent</span> <span class="what">Added the captions</span></li>
+              <li data-state="0"><span class="who">Start</span> <span class="what">Only the narration</span></li>
+            </ol>
+            <div class="lab-ctrl" data-lab-ui hidden>
+              <button class="btn btn-primary" type="button" data-lab-undo>Undo <kbd>⌘Z</kbd></button>
+              <button class="btn btn-ghost" type="button" data-lab-redo>Redo <kbd>Shift ⌘Z</kbd></button>
+            </div>
+            <p class="sr-only" aria-live="polite" data-lab-status></p>
           </div>
-          <p class="sr-only" aria-live="polite" data-lab-status></p>
-        </div>
-        <div class="lab-screen" data-lab-screen>
-          <img src="../assets/film/history-0.webp" width="1800" height="1332" loading="lazy" alt="The timeline holds only the narration, and the preview is black.">
-          <img src="../assets/film/history-1.webp" width="1800" height="1332" loading="lazy" alt="Ten captions are on the timeline. The preview shows one of them on black.">
-          <img src="../assets/film/history-2.webp" width="1800" height="1332" loading="lazy" alt="Six photos fill the main track. The preview shows Jupiter with a caption near the bottom.">
-          <img src="../assets/film/history-3.webp" width="1800" height="1332" loading="lazy" alt="The caption now sits in the middle of the picture of Jupiter.">
+          <div class="lab-screen" data-lab-screen>
+            <img src="../assets/film/history-0.webp" width="1800" height="1332" loading="lazy" alt="The timeline holds only the narration, and the preview is black.">
+            <img src="../assets/film/history-1.webp" width="1800" height="1332" loading="lazy" alt="Ten captions are on the timeline. The preview shows one of them on black.">
+            <img src="../assets/film/history-2.webp" width="1800" height="1332" loading="lazy" alt="Six photos fill the main track. The preview shows Jupiter with a caption near the bottom.">
+            <img src="../assets/film/history-3.webp" width="1800" height="1332" loading="lazy" alt="The caption now sits in the middle of the picture of Jupiter.">
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Two tracks: what the agent does, and where it waits for a person -->
     <section class="section" id="how" aria-labelledby="how-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="how-title">The agent does the work.<br>You make the calls.</h2>
-          <p class="section-desc">This is how a topic becomes a posted short. The agent stops wherever the decision is yours.</p>
+      <div class="pin-stage">
+        <div class="wrap how">
+          <div class="section-head">
+            <h2 id="how-title">The agent does the work.<br>You make the calls.</h2>
+            <p class="section-desc">This is how a topic becomes a posted short. The agent stops wherever the decision is yours.</p>
+          </div>
+          <ol class="lanes">
+            <li class="lane-step">
+              <h3>Message</h3>
+              <p class="lane-agent"><span class="lane-who">Agent</span> Researches the topic and proposes one message.</p>
+              <p class="lane-you"><span class="lane-who">You</span> Choose the message.</p>
+            </li>
+            <li class="lane-step">
+              <h3>Script</h3>
+              <p class="lane-agent"><span class="lane-who">Agent</span> Writes the script from the sources it found.</p>
+              <p class="lane-you"><span class="lane-who">You</span> Approve the script. The voice waits for this.</p>
+            </li>
+            <li class="lane-step">
+              <h3>Voice</h3>
+              <p class="lane-agent"><span class="lane-who">Agent</span> Makes the narration and times every word.</p>
+              <p class="lane-you"><span class="lane-who">You</span> Approve the cost if you picked a paid voice.</p>
+            </li>
+            <li class="lane-step">
+              <h3>Cut</h3>
+              <p class="lane-agent"><span class="lane-who">Agent</span> Places pictures, captions and sound.</p>
+              <p class="lane-you"><span class="lane-who">You</span> Fix anything on the canvas or the timeline.</p>
+            </li>
+            <li class="lane-step">
+              <h3>Export</h3>
+              <p class="lane-agent"><span class="lane-who">Agent</span> Renders the file and checks picture and sound.</p>
+              <p class="lane-you"><span class="lane-who">You</span> Watch it once and approve it.</p>
+            </li>
+            <li class="lane-step">
+              <h3>Post</h3>
+              <p class="lane-agent"><span class="lane-who">Agent</span> Drafts the title and the description.</p>
+              <p class="lane-you"><span class="lane-who">You</span> Check the settings and press upload.</p>
+            </li>
+          </ol>
         </div>
-        <ol class="lanes">
-          <li class="lane-step">
-            <h3>Message</h3>
-            <p class="lane-agent"><span class="lane-who">Agent</span> Researches the topic and proposes one message.</p>
-            <p class="lane-you"><span class="lane-who">You</span> Choose the message.</p>
-          </li>
-          <li class="lane-step">
-            <h3>Script</h3>
-            <p class="lane-agent"><span class="lane-who">Agent</span> Writes the script from the sources it found.</p>
-            <p class="lane-you"><span class="lane-who">You</span> Approve the script. The voice waits for this.</p>
-          </li>
-          <li class="lane-step">
-            <h3>Voice</h3>
-            <p class="lane-agent"><span class="lane-who">Agent</span> Makes the narration and times every word.</p>
-            <p class="lane-you"><span class="lane-who">You</span> Approve the cost if you picked a paid voice.</p>
-          </li>
-          <li class="lane-step">
-            <h3>Cut</h3>
-            <p class="lane-agent"><span class="lane-who">Agent</span> Places pictures, captions and sound.</p>
-            <p class="lane-you"><span class="lane-who">You</span> Fix anything on the canvas or the timeline.</p>
-          </li>
-          <li class="lane-step">
-            <h3>Export</h3>
-            <p class="lane-agent"><span class="lane-who">Agent</span> Renders the file and checks picture and sound.</p>
-            <p class="lane-you"><span class="lane-who">You</span> Watch it once and approve it.</p>
-          </li>
-          <li class="lane-step">
-            <h3>Post</h3>
-            <p class="lane-agent"><span class="lane-who">Agent</span> Drafts the title and the description.</p>
-            <p class="lane-you"><span class="lane-who">You</span> Check the settings and press upload.</p>
-          </li>
-        </ol>
       </div>
     </section>
 
@@ -213,74 +224,76 @@ blocked export
 
     <!-- The editor itself. The figure uses the word times and cuts of the recorded project. -->
     <section class="section" id="product" aria-labelledby="product-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="product-title">A real editor underneath</h2>
-          <p class="section-desc">Narration is timed word by word, so a cut can start on the word it belongs to. Here the agent was asked to cut to each photo on the word it shows. The antenna comes in on "hello", the rocket on "Voyager", and Jupiter on its own name.</p>
-        </div>
-        <figure class="beat">
-          <div class="beat-scroll" tabindex="0" role="region" aria-label="Three cuts of the finished short above the words and the sound of its narration">
-            <div class="beat-track">
-              <div class="beat-clips">
-                <img src="../assets/film/beat-model.webp" width="540" height="526" loading="lazy" alt="" style="width: 6.99%">
-                <img src="../assets/film/beat-antenna.webp" width="1080" height="578" loading="lazy" alt="A deep space antenna" style="width: 36.05%">
-                <img src="../assets/film/beat-voyager.webp" width="1080" height="520" loading="lazy" alt="The rocket that launched Voyager 1" style="width: 40.76%">
-                <img src="../assets/film/beat-jupiter.webp" width="530" height="686" loading="lazy" alt="Jupiter" style="width: 16.19%">
-              </div>
-              <p class="beat-words" lang="en">
-              <span style="left: 3.85%">Say</span>
-              <b style="left: 6.99%">hello</b>
-              <span style="left: 12.09%">today,</span>
-              <span style="left: 21.48%">and</span>
-              <span style="left: 23.85%">it</span>
-              <span style="left: 25.41%">hears</span>
-              <span style="left: 29.73%">you</span>
-              <span style="left: 32.46%">tomorrow.</span>
-              <b style="left: 43.05%">Voyager</b>
-              <span style="left: 50.88%">1</span>
-              <span style="left: 53.63%">left</span>
-              <span style="left: 56.76%">in</span>
-              <span style="left: 59.51%">1977,</span>
-              <span style="left: 75.18%">and</span>
-              <span style="left: 77.54%">showed</span>
-              <span style="left: 81.86%">us</span>
-              <b style="left: 83.81%">Jupiter</b>
-              <span style="left: 90.86%">up</span>
-              <span style="left: 92.83%">close.</span>
-              </p>
-              <img class="beat-wave" src="../assets/film/beat-narration.svg" width="1200" height="48" loading="lazy" alt="">
-              <i style="left: 6.99%"></i><i style="left: 43.05%"></i><i style="left: 83.81%"></i>
-            </div>
+      <div class="pin-stage">
+        <div class="wrap words">
+          <div class="section-head">
+            <h2 id="product-title">A real editor underneath</h2>
+            <p class="section-desc">Narration is timed word by word, so a cut can start on the word it belongs to. Here the agent was asked to cut to each photo on the word it shows. The antenna comes in on "hello", the rocket on "Voyager", and Jupiter on its own name.</p>
           </div>
-          <figcaption>Each line is a cut. Five seconds of the finished short, drawn at their real times.</figcaption>
-        </figure>
-        <ul class="facts">
-          <li>
-            <h3>CapCut drafts open here</h3>
-            <p>fishcut opens the plain-text drafts of CapCut (international) and aims to render them the same way. It keeps fields it does not know and says why a resource is not supported. Encrypted drafts are not opened.</p>
-          </li>
-          <li>
-            <h3>The preview is the export</h3>
-            <p>One compositor draws both, so the picture you approve is the picture you post.</p>
-          </li>
-          <li>
-            <h3>Voices without an account</h3>
-            <p>Local voices are free and run on your Mac. Paid voices and models are ones you connect, and each paid call waits for your approval.</p>
-          </li>
-          <li>
-            <h3>Formats you can edit</h3>
-            <p>A frame sets the layout and a script style sets the writing. Both are JSON files, so you can copy a format that works and change it.</p>
-          </li>
-          <li>
-            <h3>Learn from a reference</h3>
-            <p>Break a video you like into cuts, transcript, music and sound effects, and keep the notes in your project.</p>
-          </li>
-          <li>
-            <h3>Runs on your computer</h3>
-            <p>Projects and tokens are stored on this computer. Editing and rendering work without any outside service.</p>
-          </li>
-        </ul>
+          <figure class="beat">
+            <div class="beat-scroll" tabindex="0" role="region" aria-label="Three cuts of the finished short above the words and the sound of its narration">
+              <div class="beat-track">
+                <div class="beat-clips">
+                  <img src="../assets/film/beat-model.webp" width="540" height="526" loading="lazy" alt="" style="width: 6.99%">
+                  <img src="../assets/film/beat-antenna.webp" width="1080" height="578" loading="lazy" alt="A deep space antenna" style="width: 36.05%">
+                  <img src="../assets/film/beat-voyager.webp" width="1080" height="520" loading="lazy" alt="The rocket that launched Voyager 1" style="width: 40.76%">
+                  <img src="../assets/film/beat-jupiter.webp" width="530" height="686" loading="lazy" alt="Jupiter" style="width: 16.19%">
+                </div>
+                <p class="beat-words" lang="en">
+                <span style="left: 3.85%">Say</span>
+                <b style="left: 6.99%">hello</b>
+                <span style="left: 12.09%">today,</span>
+                <span style="left: 21.48%">and</span>
+                <span style="left: 23.85%">it</span>
+                <span style="left: 25.41%">hears</span>
+                <span style="left: 29.73%">you</span>
+                <span style="left: 32.46%">tomorrow.</span>
+                <b style="left: 43.05%">Voyager</b>
+                <span style="left: 50.88%">1</span>
+                <span style="left: 53.63%">left</span>
+                <span style="left: 56.76%">in</span>
+                <span style="left: 59.51%">1977,</span>
+                <span style="left: 75.18%">and</span>
+                <span style="left: 77.54%">showed</span>
+                <span style="left: 81.86%">us</span>
+                <b style="left: 83.81%">Jupiter</b>
+                <span style="left: 90.86%">up</span>
+                <span style="left: 92.83%">close.</span>
+                </p>
+                <img class="beat-wave" src="../assets/film/beat-narration.svg" width="1200" height="48" loading="lazy" alt="">
+                <i style="left: 6.99%"></i><i style="left: 43.05%"></i><i style="left: 83.81%"></i>
+              </div>
+            </div>
+            <figcaption>Each line is a cut. Five seconds of the finished short, drawn at their real times.</figcaption>
+          </figure>
+        </div>
       </div>
+      <ul class="wrap facts">
+        <li>
+          <h3>CapCut drafts open here</h3>
+          <p>fishcut opens the plain-text drafts of CapCut (international) and aims to render them the same way. It keeps fields it does not know and says why a resource is not supported. Encrypted drafts are not opened.</p>
+        </li>
+        <li>
+          <h3>The preview is the export</h3>
+          <p>One compositor draws both, so the picture you approve is the picture you post.</p>
+        </li>
+        <li>
+          <h3>Voices without an account</h3>
+          <p>Local voices are free and run on your Mac. Paid voices and models are ones you connect, and each paid call waits for your approval.</p>
+        </li>
+        <li>
+          <h3>Formats you can edit</h3>
+          <p>A frame sets the layout and a script style sets the writing. Both are JSON files, so you can copy a format that works and change it.</p>
+        </li>
+        <li>
+          <h3>Learn from a reference</h3>
+          <p>Break a video you like into cuts, transcript, music and sound effects, and keep the notes in your project.</p>
+        </li>
+        <li>
+          <h3>Runs on your computer</h3>
+          <p>Projects and tokens are stored on this computer. Editing and rendering work without any outside service.</p>
+        </li>
+      </ul>
     </section>
 
     <!-- Real shorts made with fishcut -->
@@ -389,164 +402,6 @@ blocked export
       </ul>
       <p class="wrap channel-line"><a href="https://www.youtube.com/@nomadamas_korea" target="_blank" rel="noopener">YouTube: NomaDamas | AI Hacker House<span class="sr-only"> channel (opens in a new window)</span></a></p>
     </section>
-
-    <!-- Install -->
-    <section class="section end" id="install" aria-labelledby="install-title">
-      <div class="wrap">
-        <h2 id="install-title">Let your agent make the first cut</h2>
-        <p class="section-desc">fishcut is a macOS editor for Apple Silicon. See GitHub for the project overview and release news. Contact <a href="mailto:hello@aidenahn.com">hello@aidenahn.com</a> for installation and usage questions.</p>
-        <a class="btn btn-primary" href="https://github.com/NomaDamas/fishcut" target="_blank" rel="noopener">View on GitHub</a>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="section calm" id="faq" aria-labelledby="faq-title">
-      <div class="wrap split">
-        <div class="split-head">
-          <h2 id="faq-title">Questions people ask</h2>
-        </div>
-        <ul class="faq split-body">
-          <li>
-            <h3>Where do my videos and tokens go?</h3>
-            <p>Videos and metrics bypass the auth relay. For built-in Instagram and TikTok connections, the relay processes tokens without storing them. With Drive connected, each Instagram delivery leaves a copy shared with anyone who has the link.</p>
-          </li>
-          <li>
-            <h3>Will the agent upload on its own?</h3>
-            <p>In the app, a person presses the final upload button. An agent using the CLI can publish only with an approval hash that matches the reviewed video and settings.</p>
-          </li>
-          <li>
-            <h3>Is it free?</h3>
-            <p>fishcut is open source under the Apache-2.0 license. You can make a short from start to finish with free local voices, and paid voice APIs are used only when you add your own key and approve.</p>
-          </li>
-          <li>
-            <h3>Which agents does it work with?</h3>
-            <p>Any agent that can run commands and read skills, such as Claude Code, Codex, Cursor, Gemini, or Pi. fishcut is called through its CLI and skills, and an agent's edits land in the same undo history as the edits a person makes in the app.</p>
-          </li>
-          <li>
-            <h3>How is TikTok data used?</h3>
-            <p>fishcut displays the connected profile, posts and metrics. It can also look up the title and author of a public link you choose. Trending searches require a separately authorized advertiser Discovery token.</p>
-          </li>
-          <li>
-            <h3>Who operates it?</h3>
-            <p>It is operated by 에이든 (Aiden), a sole proprietorship represented by 안승원 (Seungwon Ahn). Business details are on the <a href="https://www.aidenahn.com/business" target="_blank" rel="noopener">operator page</a>, and questions are welcome at <a href="mailto:hello@aidenahn.com">hello@aidenahn.com</a>.</p>
-          </li>
-          <li>
-            <h3>What computers does it run on?</h3>
-            <p>It runs on macOS with Apple Silicon.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Publishing and metrics -->
-    <section class="section calm" id="publish" aria-labelledby="publish-title">
-      <div class="wrap split">
-        <div class="split-head">
-          <h2 id="publish-title">Publish, then see how it performed</h2>
-          <p class="section-desc">Connect your YouTube, Instagram or TikTok account to publish and check performance. Schedule a send for Instagram or TikTok, or upload privately to YouTube and choose a release time.</p>
-          <p class="fine">Availability depends on the installed version, platform review and account permissions. fishcut is not affiliated with or endorsed by TikTok, Instagram, Meta, YouTube or Google.</p>
-        </div>
-        <div class="split-body">
-          <table class="scope-table">
-            <caption>What the Metrics screen reads</caption>
-            <thead>
-              <tr><th scope="col">Service</th><th scope="col">Metrics read</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">TikTok</th><td>Profile and video metrics for the connected account. Separately authorized Business analytics add watch time, completion rate and traffic sources for matching videos.</td></tr>
-              <tr><th scope="row">YouTube</th><td>The connected channel's list of videos with views, likes, comment counts, average watch time and audience retention.</td></tr>
-              <tr><th scope="row">Instagram</th><td>Likes, comments, views, reach, watch time and account insights. With permission, you can read, reply to and moderate comments.</td></tr>
-            </tbody>
-          </table>
-          <ul class="notes">
-            <li>
-              <h3>Publishing to TikTok</h3>
-              <p>TikTok defaults to inbox drafts. Direct Post requires app and account permissions. Review visibility, commercial disclosures and music terms before sending.</p>
-            </li>
-            <li>
-              <h3>Stored only on this computer</h3>
-              <p>Account tokens stay in macOS Keychain and metrics in a local folder. Opting into Instagram audio or hashtag search also saves a Facebook user token.</p>
-            </li>
-            <li>
-              <h3>Analytics and public discovery</h3>
-              <p>Account metrics are never sold or pooled across users. Find public Reels by hashtag or professional account, or search TikTok trends with separate advertiser authorization.</p>
-            </li>
-            <li>
-              <h3>Revoke at any time</h3>
-              <p>Disconnecting removes the publishing token and requests TikTok revocation. Check <a href="https://www.tiktok.com/setting" target="_blank" rel="noopener">TikTok settings</a>. Remove Business analytics and Discovery tokens separately.</p>
-            </li>
-          </ul>
-          <p class="publish-more"><a href="how-it-works/#tiktok">See how TikTok and Instagram connection and metrics work</a>, <a href="privacy/#meta-tiktok">see the TikTok section of the Privacy Policy</a></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- YouTube connection and data -->
-    <section class="section calm" id="data" aria-labelledby="data-title">
-      <div class="wrap split">
-        <div class="split-head">
-          <h2 id="data-title">YouTube connection and data</h2>
-          <p class="section-desc">fishcut uses YouTube API Services. YouTube upload is optional, and you can use all production and editing features without connecting.</p>
-          <p class="fine">fishcut is a tool that can upload videos to YouTube. It is not affiliated with or endorsed by YouTube or Google.</p>
-        </div>
-        <div class="split-body">
-          <table class="scope-table">
-            <caption>Permissions fishcut requests</caption>
-            <thead>
-              <tr><th scope="col">Permission</th><th scope="col">Used for</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row"><code>youtube.upload</code></th><td>Upload videos and set thumbnails.</td></tr>
-              <tr><th scope="row"><code>youtube.readonly</code></th><td>Read channel and video details, visibility and schedules.</td></tr>
-              <tr><th scope="row"><code>yt-analytics.readonly</code></th><td>Read watch time, retention and reach reports.</td></tr>
-              <tr><th scope="row"><code>yt-analytics-monetary.readonly</code></th><td>Optional revenue reports.</td></tr>
-              <tr><th scope="row"><code>youtube.force-ssl</code></th><td>Optional video and schedule changes, caption uploads and comment management.</td></tr>
-              <tr><th scope="row"><code>drive.file</code></th><td>When Drive is connected, each Instagram delivery creates a copy viewable by anyone with the link.</td></tr>
-            </tbody>
-          </table>
-          <ul class="notes">
-            <li>
-              <h3>Stored only on this computer</h3>
-              <p>Connection tokens stay in macOS Keychain. The channel name, ID and publishing records are stored in the local state folder.</p>
-            </li>
-            <li>
-              <h3>Direct to YouTube</h3>
-              <p>Upload and channel check requests go directly from this computer to Google and YouTube. There is no server in between.</p>
-            </li>
-            <li>
-              <h3>Review before publishing</h3>
-              <p>In the app, you review visibility, audience, synthetic content and the scheduled time before pressing the upload button.</p>
-            </li>
-            <li>
-              <h3>Disconnect anytime</h3>
-              <p>Disconnecting YouTube removes its token and requests revocation from Google. You can also revoke access under <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener">Google Account permissions</a>. Disconnecting Drive leaves shared copies in place.</p>
-            </li>
-          </ul>
-          <div class="yt-steps">
-            <h3>To use YouTube upload</h3>
-            <ol>
-              <li>Choose YouTube in the publishing panel to connect a channel.</li>
-              <li>Select your Google account in the browser and review the requested permissions.</li>
-              <li>Check the channel, video and visibility before publishing.</li>
-            </ol>
-          </div>
-          <div class="limited">
-            <div class="limited-text">
-              <p>When fishcut uses information it receives from Google APIs, or transfers that information to another app, it follows the Google API Services User Data Policy, including the Limited Use requirements.</p>
-              <p lang="en">fishcut's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
-            </div>
-            <nav class="doc-links" aria-label="Detailed documents">
-              <p>Details</p>
-              <ul>
-                <li><a href="privacy/">Privacy Policy</a></li>
-                <li><a href="terms/">Terms of Service</a></li>
-                <li><a href="how-it-works/">How uploads work</a></li>
-              </ul>
-            </nav>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
@@ -560,6 +415,7 @@ blocked export
       </div>
       <nav class="footer-links" aria-label="Footer links">
         <ul>
+          <li><a href="data/" data-nav="data">Connections and data</a></li>
           <li><a href="privacy/" data-nav="privacy">Privacy Policy</a></li>
           <li><a href="terms/" data-nav="terms">Terms of Service</a></li>
           <li><a href="how-it-works/" data-nav="how-it-works">How uploads work</a></li>
@@ -573,6 +429,7 @@ blocked export
       </div>
     </div>
     <div class="wrap footer-legal">
+      <p>Connecting YouTube, Instagram or TikTok is optional. When you connect an account, fishcut uses its data to publish your videos and show their metrics. <a href="data/">What it asks for and where data is stored</a></p>
       <p>CapCut is a trademark of its owner, and TikTok is a trademark of TikTok Pte. Ltd. YouTube is a trademark of Google LLC, and Instagram and Meta are trademarks of Meta Platforms, Inc. fishcut is not affiliated with or endorsed by CapCut, TikTok, YouTube, Google, Instagram or Meta. The names and logos of Claude (Anthropic), Codex (OpenAI), Cursor (Anysphere), Gemini (Google), and Pi (Earendil) belong to their owners, and fishcut is not affiliated with them either.</p>
       <p>Updated 2026-12-16</p>
     </div>

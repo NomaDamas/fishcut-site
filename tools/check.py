@@ -22,7 +22,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 FONT_HOSTS = ("fonts.googleapis.com", "fonts.gstatic.com", "cdn.jsdelivr.net")
 # arrows, em dash, middle dots, section sign, circled numbers, emoji and dingbats
 FORBIDDEN = re.compile("[←-⇿—·・§①-⓿\U0001f300-\U0001faff☀-➿]")
-DOCS = ("privacy", "terms", "how-it-works")
+DOCS = ("data", "privacy", "terms", "how-it-works")
 PAGES = ("home", *DOCS)
 REVOKE = r"security\.google\.com/settings/security/permissions|myaccount\.google\.com/connections"
 
@@ -30,6 +30,7 @@ REVOKE = r"security\.google\.com/settings/security/permissions|myaccount\.google
 PHRASES = {
     "ko": {
         "trademark": "Google LLC의 상표",
+        "data_purpose": "연결하면 영상을 게시하고 지표를 확인하는 데 계정 데이터를 씁니다",
         "no_affiliation": "제휴하거나",
         "limited_use": "제한적 사용",
         "human_upload": "사람이 누릅니다",
@@ -42,6 +43,7 @@ PHRASES = {
     },
     "en": {
         "trademark": "a trademark of Google LLC",
+        "data_purpose": "uses its data to publish your videos and show their metrics",
         "no_affiliation": "not affiliated with",
         "limited_use": "including the Limited Use requirements",
         "human_upload": "person presses the final upload button",
@@ -204,7 +206,7 @@ def check_site(publish: bool) -> list[tuple[str, str, bool]]:
                 and bool(page.meta.get("og:image:alt")) and page.meta.get("twitter:card") == "summary_large_image" and page.meta.get("twitter:image") == share)
             add("app name fishcut, no other casing", "fishcut" in text and not re.search(r"Fishcut|FishCut|FISHCUT", text))
             add("privacy link in header (III.A.2.a)", has_link(page, r"(^|/)privacy/$", "header"))
-            add("privacy, terms, how-it-works links in footer", all(has_link(page, rf"(^|/){d}/$", "footer") for d in DOCS))
+            add("data, privacy, terms, how-it-works links in footer", all(has_link(page, rf"(^|/){d}/$", "footer") for d in DOCS))
             add("contact mailto in footer (III.A.2.i)", has_link(page, r"^mailto:", "footer"))
             add("trademark line (brand guidance)", words.get("trademark", "\0") in text)
             add("only font hosts outside (no tracking)", all(any(h in u for h in FONT_HOSTS) for u in page.external))
@@ -227,14 +229,20 @@ def check_site(publish: bool) -> list[tuple[str, str, bool]]:
         if "home" in pages:
             page, text = pages["home"]
             add = lambda label, value: results.append((f"{code}/home", label, bool(value)))
+            # Google asks the home page itself for the purpose of the data and the privacy link; the rest is on data/
+            add("says why it asks for account data (Google app homepage)", words.get("data_purpose", "\0") in text)
+            add("no affiliation statement (ToS 13)", words.get("no_affiliation", "\0") in text)
+            add("GitHub link", has_link(page, r"github\.com/NomaDamas"))
+            add("published shorts linked", sum(1 for h, _ in page.links if "youtube.com/shorts/" in h) >= 3)
+        if "data" in pages:
+            page, text = pages["data"]
+            add = lambda label, value: results.append((f"{code}/data", label, bool(value)))
             add("says it uses YouTube API Services (III.A.2.b)", "YouTube API Services" in text)
             add("both scopes named with purpose", "youtube.upload" in text and "youtube.readonly" in text)
             add("Limited Use statement", "Limited Use" in text and words.get("limited_use", "Limited Use") in text)
             add("no affiliation statement (ToS 13)", words.get("no_affiliation", "\0") in text)
             add("revoke link (III.A.2.h)", has_link(page, REVOKE))
             add("a person presses the final upload", words.get("human_upload", "\0") in text)
-            add("GitHub link", has_link(page, r"github\.com/NomaDamas"))
-            add("published shorts linked", sum(1 for h, _ in page.links if "youtube.com/shorts/" in h) >= 3)
         if "privacy" in pages:
             page, text = pages["privacy"]
             add = lambda label, value: results.append((f"{code}/privacy", label, bool(value)))

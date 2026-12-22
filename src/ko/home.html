@@ -1,6 +1,7 @@
-    <!-- One recorded session, with its scenes as clips under it. -->
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-top">
+    <!-- One recorded session, with its scenes as clips under it. Scrolling on goes into the preview: the photo on it
+         fills the screen and carries one sentence (main.js). -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-top">
         <h1 id="hero-title">에이전트에게<br>영상 편집을 맡기세요.</h1>
         <div class="hero-side">
           <p class="hero-body">fishcut은 숏폼 영상을 만드는 오픈소스 하네스입니다. 에이전트는 명령줄에서 자르고, 사람은 타임라인에서 고치고, 실행 취소 기록은 하나로 이어집니다.</p>
@@ -11,25 +12,32 @@
           <p class="fine">Apple Silicon Mac에서 씁니다. Apache-2.0.</p>
         </div>
       </div>
-      <figure class="film" data-film>
-        <div class="film-screen">
-          <img src="{{root}}assets/film/agent-cut-poster.webp" width="1600" height="1000" fetchpriority="high" alt="fishcut 편집기. 에이전트와 나눈 대화 아래 타임라인에 자막 열 개, 사진 여섯 장, 나레이션이 놓여 있고, 오른쪽의 긴 미리보기에는 목성 사진과 자막이 보입니다.">
-          <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="{{root}}assets/film/agent-cut.mp4" type="video/mp4"></video>
-          <button class="film-play" type="button" data-film-play hidden aria-label="녹화 재생">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M4.5 2.8v10.4L13 8z"/><rect class="i-pause" x="3.5" y="3" width="3" height="10" rx="1"/><rect class="i-pause" x="9.5" y="3" width="3" height="10" rx="1"/></svg>
-            <span>재생</span>
-          </button>
+      <div class="dive" data-dive>
+        <figure class="wrap film" data-film>
+          <!-- data-preview: where the poster shows the photo (left, top, width, height as shares of the poster) -->
+          <div class="film-screen" data-preview="0.4731 0.141 0.26 0.74">
+            <img src="{{root}}assets/film/agent-cut-poster.webp" width="1600" height="1000" fetchpriority="high" alt="fishcut 편집기. 오른쪽 대화에서 에이전트에게 자막과 사진을 부탁했고, 왼쪽 아래 타임라인에 자막 열 개, 사진 여섯 장, 나레이션이 놓여 있습니다. 가운데 긴 미리보기에는 목성 사진과 자막이 보입니다.">
+            <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="{{root}}assets/film/agent-cut.mp4" type="video/mp4"></video>
+            <button class="film-play" type="button" data-film-play hidden aria-label="녹화 재생">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M4.5 2.8v10.4L13 8z"/><rect class="i-pause" x="3.5" y="3" width="3" height="10" rx="1"/><rect class="i-pause" x="9.5" y="3" width="3" height="10" rx="1"/></svg>
+              <span>재생</span>
+            </button>
+          </div>
+          <ol class="scenes" data-scenes>
+            <li data-t="0" style="--d: 2.4"><span class="scene-t">0:00</span> <span class="scene-name">편집을 부탁합니다</span></li>
+            <li data-t="2.4" style="--d: 3.2"><span class="scene-t">0:02</span> <span class="scene-name">에이전트가 편집합니다</span></li>
+            <li data-t="5.6" style="--d: 2.4"><span class="scene-t">0:05</span> <span class="scene-name">손으로 고칩니다</span></li>
+            <li data-t="8" style="--d: 3.7"><span class="scene-t">0:08</span> <span class="scene-name">누구 편집이든 취소합니다</span></li>
+            <li data-t="11.7" style="--d: 4.4"><span class="scene-t">0:11</span> <span class="scene-name">말하는 단어에서 화면이 바뀝니다</span></li>
+          </ol>
+          <figcaption>실제로 한 번에 찍은 화면입니다. 에이전트가 일한 22초는 빨리 감았습니다. 사진: NASA/JPL-Caltech. <a href="{{root}}assets/film/agent-cut.mp4" target="_blank" rel="noopener">녹화 크게 보기</a></figcaption>
+        </figure>
+        <div class="dive-view">
+          <img class="dive-photo" src="{{root}}assets/film/jupiter.webp" width="1080" height="1920" alt="">
+          <p class="wrap dive-text">이 편집은 에이전트가 22초 만에 했습니다.<br>마지막 손질은 아직 사람의 일입니다.<br>그래서 둘이 한 문서에서 작업합니다.</p>
         </div>
-        <ol class="scenes" data-scenes>
-          <li data-t="0" style="--d: 2.4"><span class="scene-t">0:00</span> <span class="scene-name">편집을 부탁합니다</span></li>
-          <li data-t="2.4" style="--d: 3.2"><span class="scene-t">0:02</span> <span class="scene-name">에이전트가 편집합니다</span></li>
-          <li data-t="5.6" style="--d: 2.4"><span class="scene-t">0:05</span> <span class="scene-name">손으로 고칩니다</span></li>
-          <li data-t="8" style="--d: 3.7"><span class="scene-t">0:08</span> <span class="scene-name">누구 편집이든 취소합니다</span></li>
-          <li data-t="11.7" style="--d: 4.4"><span class="scene-t">0:11</span> <span class="scene-name">말하는 단어에서 화면이 바뀝니다</span></li>
-        </ol>
-        <figcaption>실제로 한 번에 찍은 화면입니다. 에이전트가 일한 17초는 빨리 감았습니다. 사진: NASA/JPL-Caltech. <a href="{{root}}assets/film/agent-cut.mp4" target="_blank" rel="noopener">녹화 크게 보기</a></figcaption>
-      </figure>
-      <div class="agent-strip">
+      </div>
+      <div class="wrap agent-strip">
         <p>함께 쓰는 에이전트</p>
         <ul>
           <li><img src="{{root}}assets/agents/claude.svg" width="18" height="18" alt="">Claude Code</li>
@@ -43,71 +51,75 @@
 
     <!-- The project of the recording in four states. The visitor steps through its undo history. -->
     <section class="section" id="history" aria-labelledby="history-title">
-      <div class="wrap lab" data-lab>
-        <div class="lab-side">
-          <h2 id="history-title">나와 에이전트가<br>같은 기록을 씁니다</h2>
-          <p class="section-desc">위 편집은 에이전트가 17초 만에 했습니다. 마지막 손질은 아직 사람의 일이라, 둘이 한 문서에서 작업합니다. 에이전트의 편집도 편집기의 명령입니다. 열어서 고치고, 같은 키로 취소할 수 있습니다.</p>
-          <p class="lab-try" data-lab-ui hidden>녹화에 나온 프로젝트로 직접 해 보세요.</p>
-          <ol class="history" data-lab-list>
-            <li data-state="3"><span class="who">나</span> <span class="what">자막 하나를 옮김</span></li>
-            <li data-state="2"><span class="who">에이전트</span> <span class="what">사진 여섯 장을 놓음</span></li>
-            <li data-state="1"><span class="who">에이전트</span> <span class="what">자막을 넣음</span></li>
-            <li data-state="0"><span class="who">시작</span> <span class="what">나레이션만 있음</span></li>
-          </ol>
-          <div class="lab-ctrl" data-lab-ui hidden>
-            <button class="btn btn-primary" type="button" data-lab-undo>실행 취소 <kbd>⌘Z</kbd></button>
-            <button class="btn btn-ghost" type="button" data-lab-redo>다시 실행 <kbd>Shift ⌘Z</kbd></button>
+      <div class="pin-stage">
+        <div class="wrap lab" data-lab>
+          <div class="lab-side">
+            <h2 id="history-title">나와 에이전트가<br>같은 기록을 씁니다</h2>
+            <p class="section-desc">에이전트의 편집도 편집기의 명령입니다. 열어서 고치고, 같은 키로 취소할 수 있습니다.</p>
+            <p class="lab-try" data-lab-ui hidden>녹화에 나온 프로젝트로 직접 해 보세요.</p>
+            <ol class="history" data-lab-list>
+              <li data-state="3"><span class="who">나</span> <span class="what">자막 하나를 옮김</span></li>
+              <li data-state="2"><span class="who">에이전트</span> <span class="what">사진 여섯 장을 놓음</span></li>
+              <li data-state="1"><span class="who">에이전트</span> <span class="what">자막을 넣음</span></li>
+              <li data-state="0"><span class="who">시작</span> <span class="what">나레이션만 있음</span></li>
+            </ol>
+            <div class="lab-ctrl" data-lab-ui hidden>
+              <button class="btn btn-primary" type="button" data-lab-undo>실행 취소 <kbd>⌘Z</kbd></button>
+              <button class="btn btn-ghost" type="button" data-lab-redo>다시 실행 <kbd>Shift ⌘Z</kbd></button>
+            </div>
+            <p class="sr-only" aria-live="polite" data-lab-status></p>
           </div>
-          <p class="sr-only" aria-live="polite" data-lab-status></p>
-        </div>
-        <div class="lab-screen" data-lab-screen>
-          <img src="{{root}}assets/film/history-0.webp" width="1800" height="1332" loading="lazy" alt="타임라인에 나레이션만 있고 미리보기는 검은 화면입니다.">
-          <img src="{{root}}assets/film/history-1.webp" width="1800" height="1332" loading="lazy" alt="타임라인에 자막 열 개가 놓였습니다. 미리보기의 검은 화면에 자막 하나가 보입니다.">
-          <img src="{{root}}assets/film/history-2.webp" width="1800" height="1332" loading="lazy" alt="메인 트랙이 사진 여섯 장으로 찼습니다. 미리보기에는 목성 사진과 아래쪽 자막이 보입니다.">
-          <img src="{{root}}assets/film/history-3.webp" width="1800" height="1332" loading="lazy" alt="자막이 목성 사진 가운데로 올라갔습니다.">
+          <div class="lab-screen" data-lab-screen>
+            <img src="{{root}}assets/film/history-0.webp" width="1800" height="1332" loading="lazy" alt="타임라인에 나레이션만 있고 미리보기는 검은 화면입니다.">
+            <img src="{{root}}assets/film/history-1.webp" width="1800" height="1332" loading="lazy" alt="타임라인에 자막 열 개가 놓였습니다. 미리보기의 검은 화면에 자막 하나가 보입니다.">
+            <img src="{{root}}assets/film/history-2.webp" width="1800" height="1332" loading="lazy" alt="메인 트랙이 사진 여섯 장으로 찼습니다. 미리보기에는 목성 사진과 아래쪽 자막이 보입니다.">
+            <img src="{{root}}assets/film/history-3.webp" width="1800" height="1332" loading="lazy" alt="자막이 목성 사진 가운데로 올라갔습니다.">
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Two tracks: what the agent does, and where it waits for a person -->
     <section class="section" id="how" aria-labelledby="how-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="how-title">일은 에이전트가, 결정은 사람이</h2>
-          <p class="section-desc">주제 하나가 쇼츠로 올라가기까지의 순서입니다. 사람이 정할 차례가 되면 에이전트는 멈추고 기다립니다.</p>
+      <div class="pin-stage">
+        <div class="wrap how">
+          <div class="section-head">
+            <h2 id="how-title">일은 에이전트가, 결정은 사람이</h2>
+            <p class="section-desc">주제 하나가 쇼츠로 올라가기까지의 순서입니다. 사람이 정할 차례가 되면 에이전트는 멈추고 기다립니다.</p>
+          </div>
+          <ol class="lanes">
+            <li class="lane-step">
+              <h3>메시지</h3>
+              <p class="lane-agent"><span class="lane-who">에이전트</span> 주제를 조사하고 전할 메시지를 하나 제안합니다.</p>
+              <p class="lane-you"><span class="lane-who">사람</span> 메시지를 고릅니다.</p>
+            </li>
+            <li class="lane-step">
+              <h3>대본</h3>
+              <p class="lane-agent"><span class="lane-who">에이전트</span> 찾은 자료로 대본을 씁니다.</p>
+              <p class="lane-you"><span class="lane-who">사람</span> 대본을 승인합니다. 음성은 그다음에 만듭니다.</p>
+            </li>
+            <li class="lane-step">
+              <h3>음성</h3>
+              <p class="lane-agent"><span class="lane-who">에이전트</span> 나레이션을 만들고 단어마다 시각을 잽니다.</p>
+              <p class="lane-you"><span class="lane-who">사람</span> 유료 음성을 골랐다면 비용을 승인합니다.</p>
+            </li>
+            <li class="lane-step">
+              <h3>편집</h3>
+              <p class="lane-agent"><span class="lane-who">에이전트</span> 화면 자료와 자막, 소리를 놓습니다.</p>
+              <p class="lane-you"><span class="lane-who">사람</span> 캔버스나 타임라인에서 고칩니다.</p>
+            </li>
+            <li class="lane-step">
+              <h3>내보내기</h3>
+              <p class="lane-agent"><span class="lane-who">에이전트</span> 파일을 만들고 화면과 소리를 점검합니다.</p>
+              <p class="lane-you"><span class="lane-who">사람</span> 한 번 보고 승인합니다.</p>
+            </li>
+            <li class="lane-step">
+              <h3>게시</h3>
+              <p class="lane-agent"><span class="lane-who">에이전트</span> 제목과 설명의 초안을 씁니다.</p>
+              <p class="lane-you"><span class="lane-who">사람</span> 설정을 확인하고 업로드 버튼을 누릅니다.</p>
+            </li>
+          </ol>
         </div>
-        <ol class="lanes">
-          <li class="lane-step">
-            <h3>메시지</h3>
-            <p class="lane-agent"><span class="lane-who">에이전트</span> 주제를 조사하고 전할 메시지를 하나 제안합니다.</p>
-            <p class="lane-you"><span class="lane-who">사람</span> 메시지를 고릅니다.</p>
-          </li>
-          <li class="lane-step">
-            <h3>대본</h3>
-            <p class="lane-agent"><span class="lane-who">에이전트</span> 찾은 자료로 대본을 씁니다.</p>
-            <p class="lane-you"><span class="lane-who">사람</span> 대본을 승인합니다. 음성은 그다음에 만듭니다.</p>
-          </li>
-          <li class="lane-step">
-            <h3>음성</h3>
-            <p class="lane-agent"><span class="lane-who">에이전트</span> 나레이션을 만들고 단어마다 시각을 잽니다.</p>
-            <p class="lane-you"><span class="lane-who">사람</span> 유료 음성을 골랐다면 비용을 승인합니다.</p>
-          </li>
-          <li class="lane-step">
-            <h3>편집</h3>
-            <p class="lane-agent"><span class="lane-who">에이전트</span> 화면 자료와 자막, 소리를 놓습니다.</p>
-            <p class="lane-you"><span class="lane-who">사람</span> 캔버스나 타임라인에서 고칩니다.</p>
-          </li>
-          <li class="lane-step">
-            <h3>내보내기</h3>
-            <p class="lane-agent"><span class="lane-who">에이전트</span> 파일을 만들고 화면과 소리를 점검합니다.</p>
-            <p class="lane-you"><span class="lane-who">사람</span> 한 번 보고 승인합니다.</p>
-          </li>
-          <li class="lane-step">
-            <h3>게시</h3>
-            <p class="lane-agent"><span class="lane-who">에이전트</span> 제목과 설명의 초안을 씁니다.</p>
-            <p class="lane-you"><span class="lane-who">사람</span> 설정을 확인하고 업로드 버튼을 누릅니다.</p>
-          </li>
-        </ol>
       </div>
     </section>
 
@@ -149,74 +161,76 @@ blocked export
 
     <!-- The editor itself. The figure uses the word times and cuts of the recorded project. -->
     <section class="section" id="product" aria-labelledby="product-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="product-title">속은 진짜 편집기입니다</h2>
-          <p class="section-desc">나레이션의 단어마다 시각을 재므로, 그 단어를 말하는 순간에 컷을 시작할 수 있습니다. 아래는 사진마다 그 사진이 보여 주는 단어에서 자르라고 부탁한 결과입니다. 안테나는 "hello", 로켓은 "Voyager", 목성은 "Jupiter"라고 말할 때 나옵니다.</p>
-        </div>
-        <figure class="beat">
-          <div class="beat-scroll" tabindex="0" role="region" aria-label="완성한 영상의 컷 세 개와 그 아래 나레이션의 단어, 파형">
-            <div class="beat-track">
-              <div class="beat-clips">
-                <img src="{{root}}assets/film/beat-model.webp" width="540" height="526" loading="lazy" alt="" style="width: 6.99%">
-                <img src="{{root}}assets/film/beat-antenna.webp" width="1080" height="578" loading="lazy" alt="심우주 통신 안테나" style="width: 36.05%">
-                <img src="{{root}}assets/film/beat-voyager.webp" width="1080" height="520" loading="lazy" alt="보이저 1호를 쏘아 올린 로켓" style="width: 40.76%">
-                <img src="{{root}}assets/film/beat-jupiter.webp" width="530" height="686" loading="lazy" alt="목성" style="width: 16.19%">
-              </div>
-              <p class="beat-words" lang="en">
-              <span style="left: 3.85%">Say</span>
-              <b style="left: 6.99%">hello</b>
-              <span style="left: 12.09%">today,</span>
-              <span style="left: 21.48%">and</span>
-              <span style="left: 23.85%">it</span>
-              <span style="left: 25.41%">hears</span>
-              <span style="left: 29.73%">you</span>
-              <span style="left: 32.46%">tomorrow.</span>
-              <b style="left: 43.05%">Voyager</b>
-              <span style="left: 50.88%">1</span>
-              <span style="left: 53.63%">left</span>
-              <span style="left: 56.76%">in</span>
-              <span style="left: 59.51%">1977,</span>
-              <span style="left: 75.18%">and</span>
-              <span style="left: 77.54%">showed</span>
-              <span style="left: 81.86%">us</span>
-              <b style="left: 83.81%">Jupiter</b>
-              <span style="left: 90.86%">up</span>
-              <span style="left: 92.83%">close.</span>
-              </p>
-              <img class="beat-wave" src="{{root}}assets/film/beat-narration.svg" width="1200" height="48" loading="lazy" alt="">
-              <i style="left: 6.99%"></i><i style="left: 43.05%"></i><i style="left: 83.81%"></i>
-            </div>
+      <div class="pin-stage">
+        <div class="wrap words">
+          <div class="section-head">
+            <h2 id="product-title">속은 진짜 편집기입니다</h2>
+            <p class="section-desc">나레이션의 단어마다 시각을 재므로, 그 단어를 말하는 순간에 컷을 시작할 수 있습니다. 아래는 사진마다 그 사진이 보여 주는 단어에서 자르라고 부탁한 결과입니다. 안테나는 "hello", 로켓은 "Voyager", 목성은 "Jupiter"에서 나옵니다.</p>
           </div>
-          <figcaption>세로줄이 컷입니다. 완성한 영상의 5초를 실제 시각 그대로 그렸습니다.</figcaption>
-        </figure>
-        <ul class="facts">
-          <li>
-            <h3>CapCut 초안 호환</h3>
-            <p>국제판 CapCut의 평문 초안을 열어 같은 모습으로 렌더하는 것이 목표입니다. 모르는 필드는 그대로 보존하고, 지원하지 않는 자원은 이유를 알립니다. 암호화된 초안은 열지 않습니다.</p>
-          </li>
-          <li>
-            <h3>미리보기가 곧 결과물</h3>
-            <p>미리보기와 내보내기를 같은 합성기가 그립니다. 확인한 화면이 그대로 게시할 화면입니다.</p>
-          </li>
-          <li>
-            <h3>계정 없이 쓰는 음성</h3>
-            <p>로컬 음성은 무료이고 내 Mac에서 돕니다. 유료 음성과 모델은 직접 연결하고, 돈이 드는 호출은 매번 승인을 기다립니다.</p>
-          </li>
-          <li>
-            <h3>고쳐 쓰는 포맷</h3>
-            <p>화면 틀은 배치를, 대본 스타일은 글을 정합니다. 둘 다 JSON 파일이라 잘되는 포맷을 복사해 바꿀 수 있습니다.</p>
-          </li>
-          <li>
-            <h3>레퍼런스 분석</h3>
-            <p>마음에 드는 영상을 편집점, 전사, 음악, 효과음으로 나누고 노트를 프로젝트에 남깁니다.</p>
-          </li>
-          <li>
-            <h3>내 컴퓨터에서 실행</h3>
-            <p>프로젝트와 토큰은 이 컴퓨터에 저장합니다. 편집과 렌더는 외부 서비스 없이 작동합니다.</p>
-          </li>
-        </ul>
+          <figure class="beat">
+            <div class="beat-scroll" tabindex="0" role="region" aria-label="완성한 영상의 컷 세 개와 그 아래 나레이션의 단어, 파형">
+              <div class="beat-track">
+                <div class="beat-clips">
+                  <img src="{{root}}assets/film/beat-model.webp" width="540" height="526" loading="lazy" alt="" style="width: 6.99%">
+                  <img src="{{root}}assets/film/beat-antenna.webp" width="1080" height="578" loading="lazy" alt="심우주 통신 안테나" style="width: 36.05%">
+                  <img src="{{root}}assets/film/beat-voyager.webp" width="1080" height="520" loading="lazy" alt="보이저 1호를 쏘아 올린 로켓" style="width: 40.76%">
+                  <img src="{{root}}assets/film/beat-jupiter.webp" width="530" height="686" loading="lazy" alt="목성" style="width: 16.19%">
+                </div>
+                <p class="beat-words" lang="en">
+                <span style="left: 3.85%">Say</span>
+                <b style="left: 6.99%">hello</b>
+                <span style="left: 12.09%">today,</span>
+                <span style="left: 21.48%">and</span>
+                <span style="left: 23.85%">it</span>
+                <span style="left: 25.41%">hears</span>
+                <span style="left: 29.73%">you</span>
+                <span style="left: 32.46%">tomorrow.</span>
+                <b style="left: 43.05%">Voyager</b>
+                <span style="left: 50.88%">1</span>
+                <span style="left: 53.63%">left</span>
+                <span style="left: 56.76%">in</span>
+                <span style="left: 59.51%">1977,</span>
+                <span style="left: 75.18%">and</span>
+                <span style="left: 77.54%">showed</span>
+                <span style="left: 81.86%">us</span>
+                <b style="left: 83.81%">Jupiter</b>
+                <span style="left: 90.86%">up</span>
+                <span style="left: 92.83%">close.</span>
+                </p>
+                <img class="beat-wave" src="{{root}}assets/film/beat-narration.svg" width="1200" height="48" loading="lazy" alt="">
+                <i style="left: 6.99%"></i><i style="left: 43.05%"></i><i style="left: 83.81%"></i>
+              </div>
+            </div>
+            <figcaption>세로줄이 컷입니다. 완성한 영상의 5초를 실제 시각 그대로 그렸습니다.</figcaption>
+          </figure>
+        </div>
       </div>
+      <ul class="wrap facts">
+        <li>
+          <h3>CapCut 초안 호환</h3>
+          <p>국제판 CapCut의 평문 초안을 열어 같은 모습으로 렌더하는 것이 목표입니다. 모르는 필드는 그대로 보존하고, 지원하지 않는 자원은 이유를 알립니다. 암호화된 초안은 열지 않습니다.</p>
+        </li>
+        <li>
+          <h3>미리보기가 곧 결과물</h3>
+          <p>미리보기와 내보내기를 같은 합성기가 그립니다. 확인한 화면이 그대로 게시할 화면입니다.</p>
+        </li>
+        <li>
+          <h3>계정 없이 쓰는 음성</h3>
+          <p>로컬 음성은 무료이고 내 Mac에서 돕니다. 유료 음성과 모델은 직접 연결하고, 돈이 드는 호출은 매번 승인을 기다립니다.</p>
+        </li>
+        <li>
+          <h3>고쳐 쓰는 포맷</h3>
+          <p>화면 틀은 배치를, 대본 스타일은 글을 정합니다. 둘 다 JSON 파일이라 잘되는 포맷을 복사해 바꿀 수 있습니다.</p>
+        </li>
+        <li>
+          <h3>레퍼런스 분석</h3>
+          <p>마음에 드는 영상을 편집점, 전사, 음악, 효과음으로 나누고 노트를 프로젝트에 남깁니다.</p>
+        </li>
+        <li>
+          <h3>내 컴퓨터에서 실행</h3>
+          <p>프로젝트와 토큰은 이 컴퓨터에 저장합니다. 편집과 렌더는 외부 서비스 없이 작동합니다.</p>
+        </li>
+      </ul>
     </section>
 
     <!-- Real shorts made with fishcut -->
@@ -324,162 +338,4 @@ blocked export
           </li>
       </ul>
       <p class="wrap channel-line"><a href="https://www.youtube.com/@nomadamas_korea" target="_blank" rel="noopener">YouTube: 노마다마스 | AI 해커하우스<span class="sr-only"> 채널 (새 창)</span></a></p>
-    </section>
-
-    <!-- Install -->
-    <section class="section end" id="install" aria-labelledby="install-title">
-      <div class="wrap">
-        <h2 id="install-title">첫 편집은 에이전트에게 맡기세요</h2>
-        <p class="section-desc">fishcut은 Apple Silicon용 macOS 편집기입니다. GitHub에서 프로젝트 소개와 공개 소식을 확인하세요. 설치와 사용 문의는 <a href="mailto:{{email}}">{{email}}</a>으로 받습니다.</p>
-        <a class="btn btn-primary" href="{{github}}" target="_blank" rel="noopener">GitHub에서 보기</a>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="section calm" id="faq" aria-labelledby="faq-title">
-      <div class="wrap split">
-        <div class="split-head">
-          <h2 id="faq-title">자주 묻는 질문</h2>
-        </div>
-        <ul class="faq split-body">
-          <li>
-            <h3>내 영상과 토큰은 어디로 가나요?</h3>
-            <p>영상과 지표는 인증 중계 서버를 거치지 않습니다. 내장 Instagram과 TikTok 연결은 중계 서버가 토큰을 처리하며 저장하지 않습니다. Drive 연결 시 Instagram 전송마다 공개 링크로 공유되는 사본이 남습니다.</p>
-          </li>
-          <li>
-            <h3>에이전트가 마음대로 올리지는 않나요?</h3>
-            <p>앱에서는 마지막 업로드 버튼을 사람이 누릅니다. CLI로 에이전트에게 게시를 맡기면 검토한 영상과 게시 설정에 맞는 승인값이 있어야 전송할 수 있습니다.</p>
-          </li>
-          <li>
-            <h3>무료인가요?</h3>
-            <p>fishcut은 Apache-2.0 라이선스 오픈소스입니다. 무료 로컬 음성으로 끝까지 만들 수 있고, 유료 음성 API는 내 키를 넣고 승인할 때만 씁니다.</p>
-          </li>
-          <li>
-            <h3>어떤 에이전트와 쓰나요?</h3>
-            <p>Claude Code, Codex, Cursor, Gemini, Pi처럼 명령을 실행하고 스킬을 읽는 에이전트면 됩니다. fishcut은 CLI와 스킬로 호출하며, 에이전트의 편집도 사람이 앱에서 하는 편집과 같은 실행 취소 기록에 쌓입니다.</p>
-          </li>
-          <li>
-            <h3>TikTok 데이터는 어떻게 쓰나요?</h3>
-            <p>연결한 계정의 프로필, 게시물과 성과를 보여 줍니다. 사용자가 고른 공개 링크에서 제목과 작성자를 조회할 수 있습니다. 인기 영상 검색에는 별도 승인된 광고주용 Discovery 토큰이 필요합니다.</p>
-          </li>
-          <li>
-            <h3>누가 운영하나요?</h3>
-            <p>개인사업자 에이든(대표자 안승원)이 운영합니다. 사업자 정보는 <a href="https://www.aidenahn.com/business" target="_blank" rel="noopener">운영자 페이지</a>에 있고, 문의는 <a href="mailto:{{email}}">{{email}}</a>으로 받습니다.</p>
-          </li>
-          <li>
-            <h3>어떤 컴퓨터에서 도나요?</h3>
-            <p>macOS Apple Silicon에서 실행합니다.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Publishing and metrics -->
-    <section class="section calm" id="publish" aria-labelledby="publish-title">
-      <div class="wrap split">
-        <div class="split-head">
-          <h2 id="publish-title">올리고 나서 성과까지 확인합니다</h2>
-          <p class="section-desc">YouTube, Instagram, TikTok 채널을 연결해 영상을 게시하고 지표를 확인합니다. Instagram과 TikTok은 전송을 예약할 수 있고 YouTube는 미리 비공개로 올려 공개 시각을 정합니다.</p>
-          <p class="fine">사용 가능한 기능은 설치한 버전과 플랫폼 심사, 계정 권한에 따라 다릅니다. fishcut은 TikTok, Instagram, Meta, YouTube, Google과 제휴하거나 보증받지 않았습니다.</p>
-        </div>
-        <div class="split-body">
-          <table class="scope-table">
-            <caption>지표 화면에서 읽는 것</caption>
-            <thead>
-              <tr><th scope="col">서비스</th><th scope="col">읽는 지표</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">TikTok</th><td>연결한 계정의 프로필과 영상 지표를 읽습니다. 별도 승인과 설정을 거친 Business 분석은 같은 계정의 영상별 시청 시간, 완주율과 유입 경로 등을 더합니다.</td></tr>
-              <tr><th scope="row">YouTube</th><td>연결한 채널의 영상 목록과 조회수, 좋아요, 댓글 수, 평균 시청, 시청 유지율을 읽습니다.</td></tr>
-              <tr><th scope="row">Instagram</th><td>좋아요, 댓글, 조회수, 도달, 시청 시간과 계정 인사이트를 읽습니다. 허용한 경우 댓글을 읽고 답글을 달거나 관리합니다.</td></tr>
-            </tbody>
-          </table>
-          <ul class="notes">
-            <li>
-              <h3>TikTok 게시</h3>
-              <p>TikTok은 받은편지함 초안이 기본입니다. 직접 게시하려면 앱과 계정 권한을 갖추고 공개 범위, 홍보 표시와 음악 사용 조건을 확인하세요.</p>
-            </li>
-            <li>
-              <h3>이 컴퓨터에만 저장</h3>
-              <p>계정 토큰은 macOS 키체인에, 지표는 로컬 폴더에 둡니다. Instagram 음원이나 해시태그 검색을 선택하면 Facebook 사용자 토큰도 보관합니다.</p>
-            </li>
-            <li>
-              <h3>계정 분석과 공개 영상 탐색</h3>
-              <p>계정 지표를 판매하거나 사용자 간에 합치지 않습니다. 공개 영상은 Instagram 해시태그와 프로 계정, 별도 광고주 승인이 필요한 TikTok 인기 영상 검색으로 찾을 수 있습니다.</p>
-            </li>
-            <li>
-              <h3>언제든 취소</h3>
-              <p>채널 연결을 해제하면 연결 토큰을 지우고 TikTok에 폐기를 요청합니다. <a href="https://www.tiktok.com/setting" target="_blank" rel="noopener">TikTok 설정</a>에서 권한을 확인하세요. Business 분석과 Discovery 토큰은 각각 따로 제거합니다.</p>
-            </li>
-          </ul>
-          <p class="publish-more"><a href="{{home}}how-it-works/#tiktok">TikTok과 Instagram 연결과 지표 동작 보기</a>, <a href="{{home}}privacy/#meta-tiktok">개인정보처리방침의 TikTok 절 보기</a></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- YouTube connection and data -->
-    <section class="section calm" id="data" aria-labelledby="data-title">
-      <div class="wrap split">
-        <div class="split-head">
-          <h2 id="data-title">YouTube 연결과 데이터</h2>
-          <p class="section-desc">fishcut은 YouTube API Services를 사용합니다. YouTube 업로드는 선택 기능이고, 연결하지 않아도 제작과 편집은 모두 쓸 수 있습니다.</p>
-          <p class="fine">fishcut은 YouTube에 영상을 올릴 수 있는 도구입니다. YouTube나 Google과 제휴하거나 보증받지 않았습니다.</p>
-        </div>
-        <div class="split-body">
-          <table class="scope-table">
-            <caption>요청하는 권한</caption>
-            <thead>
-              <tr><th scope="col">권한</th><th scope="col">쓰는 곳</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row"><code>youtube.upload</code></th><td>영상 게시와 썸네일 지정</td></tr>
-              <tr><th scope="row"><code>youtube.readonly</code></th><td>채널과 영상 정보, 공개 상태와 예약 시각 조회</td></tr>
-              <tr><th scope="row"><code>yt-analytics.readonly</code></th><td>시청 시간, 유지율과 노출 지표 조회</td></tr>
-              <tr><th scope="row"><code>yt-analytics-monetary.readonly</code></th><td>선택한 경우 수익 보고서 조회</td></tr>
-              <tr><th scope="row"><code>youtube.force-ssl</code></th><td>선택한 경우 영상 정보와 예약 변경, 자막 추가, 댓글 작성과 관리</td></tr>
-              <tr><th scope="row"><code>drive.file</code></th><td>Drive를 연결하면 Instagram 전송마다 링크가 있는 누구나 볼 수 있는 영상 사본을 만듭니다.</td></tr>
-            </tbody>
-          </table>
-          <ul class="notes">
-            <li>
-              <h3>이 컴퓨터에만 저장</h3>
-              <p>연결 토큰은 macOS 키체인에 보관합니다. 연결한 채널의 이름, ID와 게시 기록은 이 컴퓨터의 상태 폴더에 저장합니다.</p>
-            </li>
-            <li>
-              <h3>YouTube로 직접 전송</h3>
-              <p>업로드와 채널 확인 요청은 이 컴퓨터에서 Google과 YouTube로 바로 갑니다. 중간 서버가 없습니다.</p>
-            </li>
-            <li>
-              <h3>게시 전 검토</h3>
-              <p>앱에서는 공개 범위, 아동용, 합성 콘텐츠, 예약 시각을 검토하고 마지막 버튼을 사람이 누릅니다.</p>
-            </li>
-            <li>
-              <h3>언제든 연결 해제</h3>
-              <p>YouTube 연결 해제 시 토큰을 지우고 Google에 취소를 요청합니다. <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener">Google 계정 권한 관리</a>에서도 취소할 수 있습니다. Drive 연결을 해제해도 기존 공유 사본은 남습니다.</p>
-            </li>
-          </ul>
-          <div class="yt-steps">
-            <h3>YouTube 업로드를 쓰려면</h3>
-            <ol>
-              <li>앱의 게시 패널에서 YouTube 채널 연결을 선택합니다.</li>
-              <li>브라우저에서 Google 계정을 선택하고 요청한 권한을 확인합니다.</li>
-              <li>연결된 채널과 올릴 영상, 공개 범위를 확인한 뒤 게시합니다.</li>
-            </ol>
-          </div>
-          <div class="limited">
-            <div class="limited-text">
-              <p>fishcut이 Google API에서 받은 정보를 사용하고 다른 앱으로 보내는 방식은 제한적 사용 요구사항을 포함한 Google API 서비스 사용자 데이터 정책을 따릅니다.</p>
-              <p lang="en">fishcut's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
-            </div>
-            <nav class="doc-links" aria-label="자세한 문서">
-              <p>자세한 내용</p>
-              <ul>
-                <li><a href="{{home}}privacy/">개인정보처리방침</a></li>
-                <li><a href="{{home}}terms/">이용약관</a></li>
-                <li><a href="{{home}}how-it-works/">업로드 동작 설명</a></li>
-              </ul>
-            </nav>
-          </div>
-        </div>
-      </div>
     </section>
