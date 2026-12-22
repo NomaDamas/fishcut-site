@@ -33,6 +33,7 @@
   const reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
   const hoverMQ = window.matchMedia("(hover: hover) and (pointer: fine)");
   const reduced = () => reduceMQ.matches;
+  const loaded = new Promise((done) => window.addEventListener("load", done, { once: true }));
 
   // Muted play that never throws. Browsers without H.264 keep the poster.
   const play = (video) => {
@@ -570,6 +571,15 @@
       time = moving ? now : 0;
       if (moving) ask();
     };
+    // The scenes make the page longer while it opens, and a browser can then lose the section that the address names
+    // (/#examples). Keep it at the top until the page has loaded or the visitor takes over. After a reload or a step
+    // back the browser restores the position itself.
+    const named = document.getElementById(location.hash.slice(1));
+    let landing = Boolean(named) && performance.getEntriesByType("navigation")[0]?.type === "navigate";
+    const land = () => landing && named.scrollIntoView({ behavior: "instant" });
+    for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+      window.addEventListener(type, () => (landing = false), { once: true, passive: true });
+    }
     const layout = () => {
       const headerHeight = getComputedStyle(header).position === "sticky" ? header.offsetHeight : 0;
       for (const entry of pins) {
@@ -583,6 +593,7 @@
         el.style.top = entry.on ? `${headerHeight + free / 2}px` : "";
       }
       layDive(headerHeight);
+      land();
       for (const item of scenes) item.at = null;
       update(0);
     };
@@ -596,7 +607,13 @@
     window.addEventListener("scroll", ask, { passive: true });
     window.addEventListener("resize", resize);
     resize();
-    if (document.fonts) document.fonts.ready.then(() => !reduced() && layout());
+    // the fonts, and whatever came last, change the heights
+    const again = () => !reduced() && layout();
+    const fonts = document.fonts ? document.fonts.ready.then(again) : null;
+    Promise.all([fonts, loaded]).then(() => {
+      again();
+      landing = false;
+    });
 
     // Motion switched off while the page is open, or the page printed: show the finished state and stay there.
     const finish = () => {
@@ -782,12 +799,18 @@
     });
   }
 
-  markCurrent();
-  initHomeMenu();
-  initScrollFade();
-  initScrollFocus();
-  initFilm();
-  initMotion(initLab());
-  initShorts();
-  initRail();
+  // Everything here measures the page, and Safari runs a deferred script before the style sheets have loaded.
+  const sheets = Array.from(document.querySelectorAll('link[rel="stylesheet"]'), (link) =>
+    link.sheet ? null : new Promise((done) => link.addEventListener("load", done, { once: true })),
+  );
+  Promise.race([Promise.all(sheets), loaded]).then(() => {
+    markCurrent();
+    initHomeMenu();
+    initScrollFade();
+    initScrollFocus();
+    initFilm();
+    initMotion(initLab());
+    initShorts();
+    initRail();
+  });
 })();

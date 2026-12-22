@@ -1,15 +1,16 @@
 // Optional browser regression check. Run against a local build, without calling YouTube.
 const assert = require("node:assert/strict");
-const { chromium } = require("playwright");
+const playwright = require("playwright");
 
 const TEXT = {
   ko: { menu: "메뉴", play: "녹화 재생", pause: "녹화 멈춤" },
   en: { menu: "Menu", play: "Play the recording", pause: "Pause the recording" },
 };
 
-async function open(browser, base, lang, options) {
+async function open(browser, base, lang, options, hash = "") {
   const page = await browser.newPage(options);
   page.setDefaultTimeout(8000);
+  page.setDefaultNavigationTimeout(30000);
   const errors = [];
   const embeds = [];
   page.on("pageerror", (error) => errors.push(error.message));
@@ -17,8 +18,9 @@ async function open(browser, base, lang, options) {
     embeds.push(route.request().url());
     return route.fulfill({ contentType: "text/html", body: "<title>Player fixture</title>" });
   });
-  await page.goto(new URL(lang === "en" ? "en/" : "./", base).href);
-  await page.evaluate(() => document.fonts.ready);
+  await page.goto(new URL((lang === "en" ? "en/" : "./") + hash, base).href);
+  // with scripts off, Firefox never settles a promise
+  if (options.javaScriptEnabled !== false) await page.evaluate(() => document.fonts.ready);
   return { page, errors, embeds };
 }
 
@@ -120,6 +122,7 @@ async function checkShorts(page, embeds, width) {
   const original = new URL(await card.locator('a[href*="youtube.com/shorts/"]').getAttribute("href"));
   assert.equal(embeds.length, 1);
   assert.equal(new URL(embeds[0]).pathname, original.pathname.replace("/shorts/", "/embed/"));
+  await player.scrollIntoViewIfNeeded();
   assert(await player.evaluate((frame) => {
     const box = frame.getBoundingClientRect();
     return document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2) === frame;
@@ -250,10 +253,11 @@ async function checkScenes(browser, base, lang, width, height) {
   assert.deepEqual(errors, []);
   await page.close();
 
-  // a link into the page lands on its section although the scenes above it are taller, and a jump to the end hides nothing
-  const linked = await open(browser, `${base.href}`, lang, { viewport: { width, height } });
-  await linked.page.goto(new URL(`${lang === "en" ? "en/" : "./"}#examples`, base).href);
-  await linked.page.waitForFunction(() => Math.abs(document.querySelector("#examples").getBoundingClientRect().top) < 120);
+  // an address that names a section opens there although the scenes above it are taller, and a jump to the end hides nothing
+  const linked = await open(browser, base, lang, { viewport: { width, height } }, "#examples");
+  await linked.page.waitForTimeout(300);
+  const top = await linked.page.evaluate(() => document.querySelector("#examples").getBoundingClientRect().top);
+  assert(top >= 0 && top < 120, `#examples opens at its section, not ${Math.round(top)}px away`);
   await scrollTo(linked.page, await bottom(linked.page));
   await linked.page.waitForFunction(() => !document.querySelector(".is-below, .is-stacked"));
   await linked.page.close();
@@ -276,7 +280,9 @@ async function checkPlain(browser, base, lang) {
 
 (async () => {
   const base = new URL(process.argv[2] || "http://127.0.0.1:8001/");
-  const browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || "chrome" });
+  // Chrome by default. CHECK_BROWSER=webkit or firefox runs the same checks in those engines.
+  const engine = process.env.CHECK_BROWSER || "chromium";
+  const browser = await playwright[engine].launch(engine === "chromium" ? { channel: process.env.CHROME_CHANNEL || "chrome" } : {});
   try {
     const sizes = [[320, 568], [390, 844], [568, 320], [820, 1180], [1440, 900]];
     // enough height to pin every scene, too little for some, and one column
