@@ -7,6 +7,12 @@
     <lastmod>2026-12-16</lastmod>
   </url>
   <url>
+    <loc>https://fishcut.nomadamas.org/data/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fishcut.nomadamas.org/data/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fishcut.nomadamas.org/en/data/"/>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
     <loc>https://fishcut.nomadamas.org/privacy/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://fishcut.nomadamas.org/privacy/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://fishcut.nomadamas.org/en/privacy/"/>
@@ -28,6 +34,12 @@
     <loc>https://fishcut.nomadamas.org/en/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://fishcut.nomadamas.org/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://fishcut.nomadamas.org/en/"/>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://fishcut.nomadamas.org/en/data/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fishcut.nomadamas.org/data/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fishcut.nomadamas.org/en/data/"/>
     <lastmod>2026-12-16</lastmod>
   </url>
   <url>

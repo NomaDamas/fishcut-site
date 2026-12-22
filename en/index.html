@@ -48,9 +48,8 @@
       <nav class="site-nav" aria-label="Main menu">
         <ul class="nav-pages">
           <li><a href="#how">How it works</a></li>
-          <li><a href="#publish">Publishing and metrics</a></li>
-          <li><a href="#data">Your data</a></li>
-          <li><a href="#install">Install</a></li>
+          <li><a href="#examples">Shorts</a></li>
+          <li><a href="data/" data-nav="data">Connections and data</a></li>
           <li><a href="privacy/" data-nav="privacy">Privacy Policy</a></li>
         </ul>
         <ul class="nav-tools">
@@ -389,164 +388,6 @@ blocked export
       </ul>
       <p class="wrap channel-line"><a href="https://www.youtube.com/@nomadamas_korea" target="_blank" rel="noopener">YouTube: NomaDamas | AI Hacker House<span class="sr-only"> channel (opens in a new window)</span></a></p>
     </section>
-
-    <!-- Install -->
-    <section class="section end" id="install" aria-labelledby="install-title">
-      <div class="wrap">
-        <h2 id="install-title">Let your agent make the first cut</h2>
-        <p class="section-desc">fishcut is a macOS editor for Apple Silicon. See GitHub for the project overview and release news. Contact <a href="mailto:hello@aidenahn.com">hello@aidenahn.com</a> for installation and usage questions.</p>
-        <a class="btn btn-primary" href="https://github.com/NomaDamas/fishcut" target="_blank" rel="noopener">View on GitHub</a>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="section calm" id="faq" aria-labelledby="faq-title">
-      <div class="wrap split">
-        <div class="split-head">
-          <h2 id="faq-title">Questions people ask</h2>
-        </div>
-        <ul class="faq split-body">
-          <li>
-            <h3>Where do my videos and tokens go?</h3>
-            <p>Videos and metrics bypass the auth relay. For built-in Instagram and TikTok connections, the relay processes tokens without storing them. With Drive connected, each Instagram delivery leaves a copy shared with anyone who has the link.</p>
-          </li>
-          <li>
-            <h3>Will the agent upload on its own?</h3>
-            <p>In the app, a person presses the final upload button. An agent using the CLI can publish only with an approval hash that matches the reviewed video and settings.</p>
-          </li>
-          <li>
-            <h3>Is it free?</h3>
-            <p>fishcut is open source under the Apache-2.0 license. You can make a short from start to finish with free local voices, and paid voice APIs are used only when you add your own key and approve.</p>
-          </li>
-          <li>
-            <h3>Which agents does it work with?</h3>
-            <p>Any agent that can run commands and read skills, such as Claude Code, Codex, Cursor, Gemini, or Pi. fishcut is called through its CLI and skills, and an agent's edits land in the same undo history as the edits a person makes in the app.</p>
-          </li>
-          <li>
-            <h3>How is TikTok data used?</h3>
-            <p>fishcut displays the connected profile, posts and metrics. It can also look up the title and author of a public link you choose. Trending searches require a separately authorized advertiser Discovery token.</p>
-          </li>
-          <li>
-            <h3>Who operates it?</h3>
-            <p>It is operated by 에이든 (Aiden), a sole proprietorship represented by 안승원 (Seungwon Ahn). Business details are on the <a href="https://www.aidenahn.com/business" target="_blank" rel="noopener">operator page</a>, and questions are welcome at <a href="mailto:hello@aidenahn.com">hello@aidenahn.com</a>.</p>
-          </li>
-          <li>
-            <h3>What computers does it run on?</h3>
-            <p>It runs on macOS with Apple Silicon.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Publishing and metrics -->
-    <section class="section calm" id="publish" aria-labelledby="publish-title">
-      <div class="wrap split">
-        <div class="split-head">
-          <h2 id="publish-title">Publish, then see how it performed</h2>
-          <p class="section-desc">Connect your YouTube, Instagram or TikTok account to publish and check performance. Schedule a send for Instagram or TikTok, or upload privately to YouTube and choose a release time.</p>
-          <p class="fine">Availability depends on the installed version, platform review and account permissions. fishcut is not affiliated with or endorsed by TikTok, Instagram, Meta, YouTube or Google.</p>
-        </div>
-        <div class="split-body">
-          <table class="scope-table">
-            <caption>What the Metrics screen reads</caption>
-            <thead>
-              <tr><th scope="col">Service</th><th scope="col">Metrics read</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">TikTok</th><td>Profile and video metrics for the connected account. Separately authorized Business analytics add watch time, completion rate and traffic sources for matching videos.</td></tr>
-              <tr><th scope="row">YouTube</th><td>The connected channel's list of videos with views, likes, comment counts, average watch time and audience retention.</td></tr>
-              <tr><th scope="row">Instagram</th><td>Likes, comments, views, reach, watch time and account insights. With permission, you can read, reply to and moderate comments.</td></tr>
-            </tbody>
-          </table>
-          <ul class="notes">
-            <li>
-              <h3>Publishing to TikTok</h3>
-              <p>TikTok defaults to inbox drafts. Direct Post requires app and account permissions. Review visibility, commercial disclosures and music terms before sending.</p>
-            </li>
-            <li>
-              <h3>Stored only on this computer</h3>
-              <p>Account tokens stay in macOS Keychain and metrics in a local folder. Opting into Instagram audio or hashtag search also saves a Facebook user token.</p>
-            </li>
-            <li>
-              <h3>Analytics and public discovery</h3>
-              <p>Account metrics are never sold or pooled across users. Find public Reels by hashtag or professional account, or search TikTok trends with separate advertiser authorization.</p>
-            </li>
-            <li>
-              <h3>Revoke at any time</h3>
-              <p>Disconnecting removes the publishing token and requests TikTok revocation. Check <a href="https://www.tiktok.com/setting" target="_blank" rel="noopener">TikTok settings</a>. Remove Business analytics and Discovery tokens separately.</p>
-            </li>
-          </ul>
-          <p class="publish-more"><a href="how-it-works/#tiktok">See how TikTok and Instagram connection and metrics work</a>, <a href="privacy/#meta-tiktok">see the TikTok section of the Privacy Policy</a></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- YouTube connection and data -->
-    <section class="section calm" id="data" aria-labelledby="data-title">
-      <div class="wrap split">
-        <div class="split-head">
-          <h2 id="data-title">YouTube connection and data</h2>
-          <p class="section-desc">fishcut uses YouTube API Services. YouTube upload is optional, and you can use all production and editing features without connecting.</p>
-          <p class="fine">fishcut is a tool that can upload videos to YouTube. It is not affiliated with or endorsed by YouTube or Google.</p>
-        </div>
-        <div class="split-body">
-          <table class="scope-table">
-            <caption>Permissions fishcut requests</caption>
-            <thead>
-              <tr><th scope="col">Permission</th><th scope="col">Used for</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row"><code>youtube.upload</code></th><td>Upload videos and set thumbnails.</td></tr>
-              <tr><th scope="row"><code>youtube.readonly</code></th><td>Read channel and video details, visibility and schedules.</td></tr>
-              <tr><th scope="row"><code>yt-analytics.readonly</code></th><td>Read watch time, retention and reach reports.</td></tr>
-              <tr><th scope="row"><code>yt-analytics-monetary.readonly</code></th><td>Optional revenue reports.</td></tr>
-              <tr><th scope="row"><code>youtube.force-ssl</code></th><td>Optional video and schedule changes, caption uploads and comment management.</td></tr>
-              <tr><th scope="row"><code>drive.file</code></th><td>When Drive is connected, each Instagram delivery creates a copy viewable by anyone with the link.</td></tr>
-            </tbody>
-          </table>
-          <ul class="notes">
-            <li>
-              <h3>Stored only on this computer</h3>
-              <p>Connection tokens stay in macOS Keychain. The channel name, ID and publishing records are stored in the local state folder.</p>
-            </li>
-            <li>
-              <h3>Direct to YouTube</h3>
-              <p>Upload and channel check requests go directly from this computer to Google and YouTube. There is no server in between.</p>
-            </li>
-            <li>
-              <h3>Review before publishing</h3>
-              <p>In the app, you review visibility, audience, synthetic content and the scheduled time before pressing the upload button.</p>
-            </li>
-            <li>
-              <h3>Disconnect anytime</h3>
-              <p>Disconnecting YouTube removes its token and requests revocation from Google. You can also revoke access under <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener">Google Account permissions</a>. Disconnecting Drive leaves shared copies in place.</p>
-            </li>
-          </ul>
-          <div class="yt-steps">
-            <h3>To use YouTube upload</h3>
-            <ol>
-              <li>Choose YouTube in the publishing panel to connect a channel.</li>
-              <li>Select your Google account in the browser and review the requested permissions.</li>
-              <li>Check the channel, video and visibility before publishing.</li>
-            </ol>
-          </div>
-          <div class="limited">
-            <div class="limited-text">
-              <p>When fishcut uses information it receives from Google APIs, or transfers that information to another app, it follows the Google API Services User Data Policy, including the Limited Use requirements.</p>
-              <p lang="en">fishcut's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
-            </div>
-            <nav class="doc-links" aria-label="Detailed documents">
-              <p>Details</p>
-              <ul>
-                <li><a href="privacy/">Privacy Policy</a></li>
-                <li><a href="terms/">Terms of Service</a></li>
-                <li><a href="how-it-works/">How uploads work</a></li>
-              </ul>
-            </nav>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
@@ -560,6 +401,7 @@ blocked export
       </div>
       <nav class="footer-links" aria-label="Footer links">
         <ul>
+          <li><a href="data/" data-nav="data">Connections and data</a></li>
           <li><a href="privacy/" data-nav="privacy">Privacy Policy</a></li>
           <li><a href="terms/" data-nav="terms">Terms of Service</a></li>
           <li><a href="how-it-works/" data-nav="how-it-works">How uploads work</a></li>
@@ -573,6 +415,7 @@ blocked export
       </div>
     </div>
     <div class="wrap footer-legal">
+      <p>Connecting YouTube, Instagram or TikTok is optional. When you connect an account, fishcut uses its data to publish your videos and show their metrics. <a href="data/">What it asks for and where data is stored</a></p>
       <p>CapCut is a trademark of its owner, and TikTok is a trademark of TikTok Pte. Ltd. YouTube is a trademark of Google LLC, and Instagram and Meta are trademarks of Meta Platforms, Inc. fishcut is not affiliated with or endorsed by CapCut, TikTok, YouTube, Google, Instagram or Meta. The names and logos of Claude (Anthropic), Codex (OpenAI), Cursor (Anysphere), Gemini (Google), and Pi (Earendil) belong to their owners, and fishcut is not affiliated with them either.</p>
       <p>Updated 2026-12-16</p>
     </div>
