@@ -216,10 +216,12 @@ async function checkMotion(browser, base, lang) {
 }
 
 // Scrolls through the page as a visitor does and checks that each scene plays in order and ends finished.
-// Over a dark scene the words of the header stay readable, also under the pointer.
+// Over a dark scene the words of the header stay readable, also under the pointer. hover() is no use here: Chrome
+// scrolls the page to a sticky element first, and the header turns light.
 async function checkDarkHeader(page) {
   for (const item of await page.locator(".site-nav :is(a, select)").all()) {
-    await item.hover();
+    const box = await item.boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
     await page.waitForTimeout(250);
     assert(await item.evaluate((el) => {
       const { color, backgroundColor } = getComputedStyle(el);
@@ -227,7 +229,7 @@ async function checkDarkHeader(page) {
         const [r, g, b, alpha = 1] = value.match(/[\d.]+/g).map(Number);
         return { light: (r + g + b) / 3, alpha };
       });
-      return Math.abs(word.light - (under.alpha > 0.5 ? under.light : 20)) > 120;
+      return el.matches(".is-dark :hover") && Math.abs(word.light - (under.alpha > 0.5 ? under.light : 20)) > 120;
     }), "Header words disappear over a dark scene");
   }
   await page.mouse.move(1, 300);
