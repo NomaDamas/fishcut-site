@@ -7,11 +7,11 @@
 		<tr><th scope="col">Connection</th><th scope="col">Used for</th></tr>
 	</thead>
 	<tbody>
-		<tr><th scope="row">YouTube</th><td>Upload videos and set thumbnails (<code>youtube.upload</code>), read channel and video details, visibility and schedules (<code>youtube.readonly</code>), and read watch time, retention and reach reports (<code>yt-analytics.readonly</code>)</td></tr>
+		<tr><th scope="row">YouTube</th><td>Upload videos and set thumbnails (<code>youtube.upload</code>), read channel and video details, visibility and schedules (<code>youtube.readonly</code>), and read watch time, retention, impressions, traffic sources and audience breakdowns (<code>yt-analytics.readonly</code>)</td></tr>
 		<tr><th scope="row">YouTube, if you opt in</th><td>Revenue reports (<code>yt-analytics-monetary.readonly</code>), and video and schedule changes, caption uploads and comment management (<code>youtube.force-ssl</code>)</td></tr>
-		<tr><th scope="row">Instagram</th><td>Publish videos and read likes, comments, views, reach, watch time and account insights. With permission, you can read, reply to and moderate comments.</td></tr>
+		<tr><th scope="row">Instagram</th><td>Publish videos and read likes and comment counts. With permission, fishcut can read views, reach, watch time and account insights, and read, reply to and moderate comments.</td></tr>
 		<tr><th scope="row">TikTok</th><td>Send videos, to inbox drafts by default, and read profile and video metrics for the connected account</td></tr>
-		<tr><th scope="row">Google Drive, if connected</th><td>Create a copy of each Instagram delivery that anyone with the link can view (<code>drive.file</code>)</td></tr>
+		<tr><th scope="row">Google Drive, if connected</th><td>For each Instagram delivery, create a copy of the video or reuse the same copy, and share it with anyone who has the link (<code>drive.file</code>)</td></tr>
 	</tbody>
 </table>
 <p>In the app, you review visibility, audience, synthetic content and the scheduled time, and a person presses the final upload button. Availability depends on the installed version, platform review and account permissions.</p>
@@ -20,8 +20,9 @@
 <ul>
 	<li>Account tokens stay in macOS Keychain. Metrics and publishing records stay in a local folder on this computer.</li>
 	<li>YouTube upload and channel check requests go directly from this computer to Google and YouTube. There is no server in between.</li>
-	<li>For built-in Instagram and TikTok connections, a relay processes tokens without storing them. Videos and metrics bypass the relay.</li>
+	<li>For built-in Instagram and TikTok connections and for TikTok Business connections, a relay processes tokens without storing them. Videos and metrics bypass the relay.</li>
 	<li>Account metrics are never sold or pooled across users.</li>
+	<li>If you give an AI agent a question or task that needs metrics, what it reads is sent to the service of the model you chose.</li>
 </ul>
 
 <h2 id="revoke">Disconnecting</h2>

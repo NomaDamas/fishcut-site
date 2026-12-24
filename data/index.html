@@ -93,11 +93,11 @@
 		<tr><th scope="col">연결</th><th scope="col">쓰는 곳</th></tr>
 	</thead>
 	<tbody>
-		<tr><th scope="row">YouTube</th><td>영상 게시와 썸네일 지정(<code>youtube.upload</code>), 채널과 영상 정보, 공개 상태와 예약 시각 조회(<code>youtube.readonly</code>), 시청 시간, 유지율과 노출 지표 조회(<code>yt-analytics.readonly</code>)</td></tr>
+		<tr><th scope="row">YouTube</th><td>영상 게시와 썸네일 지정(<code>youtube.upload</code>), 채널과 영상 정보, 공개 상태와 예약 시각 조회(<code>youtube.readonly</code>), 시청 시간, 유지율, 노출, 유입 경로와 시청자 분포 조회(<code>yt-analytics.readonly</code>)</td></tr>
 		<tr><th scope="row">YouTube, 따로 선택한 경우</th><td>수익 보고서 조회(<code>yt-analytics-monetary.readonly</code>), 영상 정보와 예약 변경, 자막 추가, 댓글 작성과 관리(<code>youtube.force-ssl</code>)</td></tr>
-		<tr><th scope="row">Instagram</th><td>영상 게시, 좋아요, 댓글, 조회수, 도달, 시청 시간과 계정 인사이트 조회. 허용한 경우 댓글을 읽고 답글을 달거나 관리합니다.</td></tr>
+		<tr><th scope="row">Instagram</th><td>영상 게시, 좋아요와 댓글 수 조회. 허용한 경우 조회수, 도달, 시청 시간과 계정 인사이트를 조회하고, 댓글을 읽고 답글을 달거나 관리합니다.</td></tr>
 		<tr><th scope="row">TikTok</th><td>영상 전송(받은편지함 초안이 기본), 연결한 계정의 프로필과 영상 지표 조회</td></tr>
-		<tr><th scope="row">Google Drive, 연결한 경우</th><td>Instagram 전송마다 링크가 있는 누구나 볼 수 있는 영상 사본 만들기(<code>drive.file</code>)</td></tr>
+		<tr><th scope="row">Google Drive, 연결한 경우</th><td>Instagram으로 보낼 때 영상 사본을 만들거나 같은 사본을 다시 쓰고, 링크가 있는 누구나 볼 수 있게 공유(<code>drive.file</code>)</td></tr>
 	</tbody>
 </table>
 <p>앱에서는 공개 범위, 아동용, 합성 콘텐츠, 예약 시각을 검토하고 마지막 버튼을 사람이 누릅니다. 사용 가능한 기능은 설치한 버전과 플랫폼 심사, 계정 권한에 따라 다릅니다.</p>
@@ -106,14 +106,15 @@
 <ul>
 	<li>계정 토큰은 macOS 키체인에, 지표와 게시 기록은 이 컴퓨터의 로컬 폴더에 둡니다.</li>
 	<li>YouTube 업로드와 채널 확인 요청은 이 컴퓨터에서 Google과 YouTube로 바로 갑니다. 중간 서버가 없습니다.</li>
-	<li>내장 Instagram과 TikTok 연결은 중계 서버가 토큰을 처리하며 저장하지 않습니다. 영상과 지표는 중계 서버를 거치지 않습니다.</li>
+	<li>내장 Instagram과 TikTok 연결, TikTok Business 연결은 중계 서버가 토큰을 처리하며 저장하지 않습니다. 영상과 지표는 중계 서버를 거치지 않습니다.</li>
 	<li>계정 지표를 판매하거나 사용자 간에 합치지 않습니다.</li>
+	<li>AI 에이전트에게 지표가 필요한 질문이나 일을 맡기면 읽은 내용이 고른 모델의 서비스로 전송됩니다.</li>
 </ul>
 
 <h2 id="revoke">연결 해제</h2>
 <ul>
 	<li>YouTube 연결 해제 시 토큰을 지우고 Google에 취소를 요청합니다. <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener">Google 계정 권한 관리</a>에서도 취소할 수 있습니다.</li>
-	<li>TikTok 연결을 해제하면 연결 토큰을 지우고 TikTok에 폐기를 요청합니다. <a href="https://www.tiktok.com/setting" target="_blank" rel="noopener">TikTok 설정</a>에서 권한을 확인하세요.</li>
+	<li>TikTok 연결을 해제하면 게시 연결의 토큰을 지우고 TikTok에 폐기를 요청합니다. <a href="https://www.tiktok.com/setting" target="_blank" rel="noopener">TikTok 설정</a>에서 권한을 확인하세요.</li>
 	<li>Drive 연결을 해제해도 기존 공유 사본은 남습니다.</li>
 </ul>
 
@@ -158,7 +159,7 @@
     <div class="wrap footer-legal">
       <p>YouTube, Instagram, TikTok 연결은 선택입니다. 연결하면 영상을 게시하고 지표를 확인하는 데 계정 데이터를 씁니다. <a href="../data/">요청하는 권한과 저장하는 곳</a></p>
       <p>CapCut은 소유자의 상표이고, TikTok은 TikTok Pte. Ltd.의 상표입니다. YouTube는 Google LLC의 상표이고, Instagram과 Meta는 Meta Platforms, Inc.의 상표입니다. fishcut은 CapCut, TikTok, YouTube, Google, Instagram, Meta와 제휴하거나 보증받지 않았습니다. Claude(Anthropic), Codex(OpenAI), Cursor(Anysphere), Gemini(Google), Pi(Earendil)의 이름과 로고는 각 회사의 것이며, fishcut은 이들과도 제휴하지 않았습니다.</p>
-      <p>갱신일 2026-12-16</p>
+      <p>갱신일 2026-12-24</p>
     </div>
   </footer>
 </body>

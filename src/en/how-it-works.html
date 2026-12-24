@@ -1,6 +1,6 @@
 <h1>How uploads work</h1>
 <p class="lede">This guide covers publishing, analytics, public video discovery and revocation in fishcut. Available features depend on the installed version, platform review and account permissions.</p>
-<p class="meta">Updated <time datetime="2026-12-13">2026-12-13</time></p>
+<p class="meta">Updated <time datetime="2026-12-24">2026-12-24</time></p>
 
 <nav class="toc" aria-label="Contents of this page">
 	<ol>
@@ -83,7 +83,7 @@
 	</li>
 	<li>
 		<h3>Check the channel</h3>
-		<p>Once you are connected, the editor uses <code>youtube.readonly</code> to read the name and ID of the connected channel and shows them. On this screen, check that it is the channel you want to upload to.</p>
+		<p>Once you are connected, the editor uses <code>youtube.readonly</code> to read the name, ID and description of the connected channel, and shows the channel name. On this screen, check that it is the channel you want to upload to.</p>
 	</li>
 	<li>
 		<h3>Review the upload settings</h3>
@@ -100,7 +100,7 @@
 	</li>
 	<li>
 		<h3>Check the status after upload</h3>
-		<p>For scheduled publication, fishcut uploads privately and YouTube handles release. The record shows the scheduled time. Use post management with <code>youtube.readonly</code> to check the current state. Changing or canceling a schedule requires additional access. Cancellation leaves the video private.</p>
+		<p>For scheduled publication, fishcut uploads privately and YouTube releases the video at the time you set. Separately from the scheduled time in the publishing record, you can check the actual state in post management with <code>youtube.readonly</code>. Changing or canceling a schedule requires additional access. Cancellation leaves the video private.</p>
 	</li>
 </ol>
 
@@ -112,7 +112,7 @@
 	<tbody>
 		<tr><td><code>youtube.upload</code></td><td>Upload reviewed videos and set thumbnails on processed videos</td><td>Comment moderation</td></tr>
 		<tr><td><code>youtube.readonly</code></td><td>Read channel and video details, visibility and scheduled time</td><td>Collecting watch history or subscriptions</td></tr>
-		<tr><td><code>yt-analytics.readonly</code></td><td>Watch time, retention, impressions and thumbnail click-through rate</td><td>Revenue reports</td></tr>
+		<tr><td><code>yt-analytics.readonly</code></td><td>Channel analytics such as watch time, retention, impressions, thumbnail click-through rate, traffic sources and audience breakdowns</td><td>Revenue reports</td></tr>
 		<tr><td><code>yt-analytics-monetary.readonly</code></td><td>Optional video revenue reports</td><td>Editing videos</td></tr>
 		<tr><td><code>youtube.force-ssl</code></td><td>Optional title, description, tag, category and schedule changes, caption uploads, comment posting and moderation</td><td>Unrequested changes</td></tr>
 		<tr><td><code>drive.file</code></td><td>A separate Drive connection for saving and sharing Instagram delivery copies</td><td>Browsing all Drive files</td></tr>
@@ -129,9 +129,9 @@
 	</thead>
 	<tbody>
 		<tr><td>Google refresh tokens</td><td>Authorize YouTube or Drive requests</td><td>Removed from Keychain when you disconnect the corresponding service</td></tr>
-		<tr><td>Channel ID and name</td><td>Identify the destination</td><td>Removed from the connection list on disconnect</td></tr>
+		<tr><td>Channel ID and name</td><td>Identify the destination</td><td>Removed from the connection list on disconnect. The account ID stays until the retention period of the publishing records below ends</td></tr>
 		<tr><td>YouTube publishing records, hashes and analytics</td><td>Check results and prevent duplicates</td><td>Retained by account for 7 days after disconnect. Analytics data also expires 30 days after the last read</td></tr>
-		<tr><td>Upload settings (title, description, tags, visibility, and more)</td><td>Reusing what you entered for the next upload</td><td>Kept until you change or delete them.</td></tr>
+		<tr><td>Upload settings (title, description, tags, visibility, and more)</td><td>Reusing what you entered for the next upload</td><td>Kept until you change or delete them. Earlier versions of the text for each video are kept as well, and defaults saved for a channel are deleted when you disconnect it.</td></tr>
 		<tr><td>Custom OAuth client ID and secret</td><td>Connecting to Google</td><td>Kept until you change or remove them</td></tr>
 		<tr><td>TikTok and Instagram tokens</td><td>Authenticating upload and metric-reading requests</td><td>Deleted from the Keychain right away when you disconnect.</td></tr>
 		<tr><td>TikTok and Instagram publishing records and metrics</td><td>Channel analytics</td><td>Retained by account for 30 days after disconnect. Instagram comment text is excluded</td></tr>
@@ -146,7 +146,7 @@
 <ol>
 	<li>Disconnecting YouTube requests revocation from Google and removes the local token even if revocation cannot be confirmed. Disconnecting Drive removes only the local connection.</li>
 	<li>Use <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener">Google Account permissions</a> to revoke access. Delete copies or stop link sharing directly in Drive.</li>
-	<li>Deleting the state folder removes only the local data in that folder and does not send Google a revocation request. Keys in the OS credential store, separate project files, backups and videos already uploaded to YouTube are not affected.</li>
+	<li>Deleting the state folder removes the local data in it together with the projects in its <code>projects</code> folder, and does not send Google a revocation request. Keys in macOS Keychain, projects kept in other folders, backups and videos already uploaded to YouTube are not affected.</li>
 </ol>
 
 <h2 id="quota">6. Upload limit</h2>
@@ -161,14 +161,14 @@
 	</li>
 	<li>
 		<h3>Review and upload</h3>
-		<p>TikTok defaults to an inbox draft that you publish in the app. Direct Post requires access and checks current account settings. Review the video, choose visibility and disclosures, and confirm music usage and any branded content terms. Timed sends require this computer to stay awake.</p>
-		<p>Instagram offers regular Reels or Trial Reels shown to non-followers first. You can select a cover, collaborators and audio. When you separately connect Drive, each Instagram delivery uses a copy shared with anyone who has the link, regardless of duration. The shared copy remains in Drive after posting.</p>
+		<p>TikTok defaults to an inbox draft that you publish in the TikTok app. Direct Post requires access and checks current account settings. Review the video, choose the visibility and commercial content disclosure, and agree to the music usage terms and any applicable branded content terms. Timed sends require this computer to be on with fishcut running. They can be missed if you close the lid or the computer goes to sleep.</p>
+		<p>For Instagram, you choose a regular Reel or a Trial Reel, which is shown to non-followers first. You can select a cover, collaborators and audio. When you separately connect Drive, each Instagram delivery goes through a copy in Drive, regardless of duration. fishcut reuses the same copy if there is one, or uploads a new one, and shares it with anyone who has the link. The copy in Drive and its sharing remain after posting.</p>
 	</li>
 	<li>
 		<h3>Read metrics</h3>
 		<p>Metrics reads posts and performance for connected accounts. Channel settings also show the bio, verification badge and profile link when provided by TikTok. With separately authorized TikTok Business credentials for the same account, fishcut reads watch time, completion rate and traffic sources for matching videos. With permission, Instagram supports insights, reading comments, and sending reviewed replies and moderation requests.</p>
 		<p>Discovery supports YouTube API key searches, Instagram public professional accounts and hashtags, TikTok public link lookup and trending video search. Opting into Instagram audio or hashtag search also saves a Facebook user token in Keychain. TikTok trending video search requires separate Discovery approval, an advertiser ID and a dedicated token.</p>
-		<p>If TikTok Business appears under Publishing in Settings, choose your publishing channel for account video insights and authorize the same account. For trend searches, authorize Discovery separately and choose an advertiser from the approved list. Disconnect requests revocation from TikTok. Local removal alone leaves the remote grant active.</p>
+		<p>If TikTok Business appears under Publishing in Settings, choose your publishing channel for account video insights and authorize the same account. For trend searches, authorize Discovery separately and choose an advertiser from the approved list. Disconnect requests revocation from TikTok. Choosing “이 기기에서만 지우기” (Remove locally only) leaves the remote grant active.</p>
 	</li>
 	<li>
 		<h3>Disconnect and revoke access</h3>
