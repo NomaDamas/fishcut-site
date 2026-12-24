@@ -231,6 +231,7 @@
 	<li>Instagram and TikTok videos and metrics bypass the auth relay. Drive copies for Instagram and their sharing settings remain after delivery.</li>
 	<li>The AI workspace in the app sends your messages and what it uses to answer to the service of the model you choose. This includes project details, files and command results the agent reads, and images you attach or the agent looks at. If you give it a question or task that needs the metrics of a connected channel, the channel name, video titles and addresses, posting times and metrics are included too. If you give it a question or task that needs references, your saved references and notes, the links, creators, text and metrics of public posts already on this computer, and your saved words (searches you keep) are included too. If you choose a model server you registered yourself, they go to that server. That service’s policies apply to what it receives.</li>
 	<li>You connect models for the AI workspace by registering an API key or by signing in with a ChatGPT, GitHub Copilot, Grok, Kimi or Meta account. When you sign in, fishcut sends an app ID to that service, and sends ChatGPT an ID of the Pi installation on this computer as well (a random value kept in Pi’s settings). It asks ChatGPT, GitHub Copilot and Grok for permission to see your name, email or profile, but what it receives and stores is the sign-in tokens with their details, such as the expiry time, and the list of models you can use. Signing in with GitHub Copilot also turns on models that are not yet enabled in your account. The permissions requested from each service are listed in the app’s settings under “정보와 개인정보” (About and privacy).</li>
+	<li>While you use the AI workspace, fishcut gets new model lists for your connected model services from Pi’s server (<code>pi.dev</code>). It sends which service the list is for, Pi’s version and the type of operating system, and does not send your keys, sign-ins or conversations. If you connected OpenRouter, it asks OpenRouter with your key which models you can use.</li>
 	<li>AI agents you invoke through the CLI and skills can read video projects, channel settings, publishing records, schedules, references and notes, and requested metrics. If you ask an agent to read comments or publish videos, its provider may receive that content. Reading the detailed metrics of an Instagram channel also reads the stored comment text. The policies of the agent provider you choose also apply.</li>
 </ul>
 
@@ -402,7 +403,7 @@
     <div class="wrap footer-legal">
       <p>Connecting YouTube, Instagram or TikTok is optional. When you connect an account, fishcut uses its data to publish your videos and show their metrics. <a href="../data/">What it asks for and where data is stored</a></p>
       <p>CapCut is a trademark of its owner, and TikTok is a trademark of TikTok Pte. Ltd. YouTube is a trademark of Google LLC, and Instagram and Meta are trademarks of Meta Platforms, Inc. fishcut is not affiliated with or endorsed by CapCut, TikTok, YouTube, Google, Instagram or Meta. The names and logos of Claude (Anthropic), Codex (OpenAI), Cursor (Anysphere), Gemini (Google), and Pi (Earendil) belong to their owners, and fishcut is not affiliated with them either.</p>
-      <p>Updated 2026-12-24</p>
+      <p>Updated 2026-12-25</p>
     </div>
   </footer>
 </body>
