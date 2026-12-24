@@ -1,6 +1,6 @@
 <h1>上传流程说明</h1>
 <p class="lede">本页说明 fishcut 如何发布视频、分析数据、查找公开视频，以及如何断开连接。可用功能取决于安装的版本、平台审核和账号权限。</p>
-<p class="meta">更新日期 <time datetime="2026-12-13">2026-12-13</time></p>
+<p class="meta">更新日期 <time datetime="2026-12-24">2026-12-24</time></p>
 
 <nav class="toc" aria-label="本页目录">
 	<ol>
@@ -83,7 +83,7 @@
 	</li>
 	<li>
 		<h3>确认频道</h3>
-		<p>连接完成后，编辑器用 <code>youtube.readonly</code> 读取并显示所连接频道的名称和 ID。请在此界面确认要上传到的频道是否正确。</p>
+		<p>连接完成后，编辑器用 <code>youtube.readonly</code> 读取所连接频道的名称、ID 和说明，并显示频道名称。请在此界面确认要上传到的频道是否正确。</p>
 	</li>
 	<li>
 		<h3>检查上传设置</h3>
@@ -112,7 +112,7 @@
 	<tbody>
 		<tr><td><code>youtube.upload</code></td><td>上传检查过的视频，并为处理完成的视频设置缩略图</td><td>管理评论</td></tr>
 		<tr><td><code>youtube.readonly</code></td><td>读取频道和视频信息、公开状态和定时发布时间</td><td>收集观看记录或订阅列表</td></tr>
-		<tr><td><code>yt-analytics.readonly</code></td><td>读取观看时长、留存率、展示次数和缩略图点击率等频道分析数据</td><td>读取收入</td></tr>
+		<tr><td><code>yt-analytics.readonly</code></td><td>读取观看时长、留存率、展示次数、缩略图点击率、流量来源和观众构成等频道分析数据</td><td>读取收入</td></tr>
 		<tr><td><code>yt-analytics-monetary.readonly</code></td><td>您另行选择时，读取各视频的收入报告</td><td>修改视频</td></tr>
 		<tr><td><code>youtube.force-ssl</code></td><td>您另行选择时，修改标题、说明、标签、类别和定时发布，添加字幕，发表和管理评论</td><td>您没有要求的更改</td></tr>
 		<tr><td><code>drive.file</code></td><td>您另行连接 Drive 时，保存用于发送到 Instagram 的副本并共享链接</td><td>浏览 Drive 中的全部文件</td></tr>
@@ -122,16 +122,16 @@
 <p lang="en">fishcut's use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.</p>
 
 <h2 id="data">4. fishcut 存储的数据</h2>
-<p>账号连接令牌保存在这台设备的 macOS 钥匙串中。发布状态和项目文件不另行加密。</p>
+<p>账号连接令牌保存在这台电脑的 macOS 钥匙串中。发布状态和项目文件不另行加密。</p>
 <table>
 	<thead>
 		<tr><th scope="col">数据</th><th scope="col">用途</th><th scope="col">保留与删除</th></tr>
 	</thead>
 	<tbody>
 		<tr><td>Google 刷新令牌</td><td>YouTube 或 Drive 请求的认证</td><td>断开相应服务的连接时，从钥匙串中删除</td></tr>
-		<tr><td>频道 ID 和名称</td><td>确认目标频道</td><td>断开连接时，从连接列表中移除</td></tr>
+		<tr><td>频道 ID 和名称</td><td>确认目标频道</td><td>断开连接时，从连接列表中移除。账号 ID 保留到下方发布记录的保留期限结束</td></tr>
 		<tr><td>YouTube 发布记录、文件哈希值和频道分析数据</td><td>确认结果，防止重复发布</td><td>断开连接后按账号保留 7 天。分析数据还适用最后一次读取后 30 天的期限</td></tr>
-		<tr><td>上传设置（标题、说明、标签、公开范围等）</td><td>下次上传时重新使用您输入的内容</td><td>保留到您更改或删除为止。</td></tr>
+		<tr><td>上传设置（标题、说明、标签、公开范围等）</td><td>下次上传时重新使用您输入的内容</td><td>保留到您更改或删除为止。每个视频的发布文案会连同修改前的内容一起保留，为频道保存的默认值会在断开连接时删除。</td></tr>
 		<tr><td>您自行注册的 OAuth 客户端 ID 和密钥</td><td>连接 Google</td><td>保留到您更改或删除为止</td></tr>
 		<tr><td>TikTok 和 Instagram 令牌</td><td>上传请求和指标读取请求的认证</td><td>断开连接时，立即从钥匙串中删除。</td></tr>
 		<tr><td>TikTok 和 Instagram 的发布记录和指标</td><td>频道分析</td><td>断开连接后按账号保留 30 天。断开连接时，不保留 Instagram 评论正文</td></tr>
@@ -146,7 +146,7 @@
 <ol>
 	<li>断开 YouTube 连接时，fishcut 会请求 Google 取消授权。即使无法确认响应，也会删除本地令牌。断开 Drive 连接只会移除本地连接。</li>
 	<li>请在 <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener">Google 账号权限管理</a>中取消授权。如需删除已有的 Drive 副本或停止共享链接，请直接在 Drive 中操作。</li>
-	<li>删除状态文件夹只会清除该文件夹中的本地数据，不会向 Google 发送取消授权的请求。操作系统凭据存储中的密钥、单独的项目文件、备份和已上传到 YouTube 的视频不受影响。</li>
+	<li>删除状态文件夹会清除其中的本地数据以及 <code>projects</code> 文件夹内的项目，不会向 Google 发送取消授权的请求。macOS 钥匙串中的密钥、存放在其他文件夹中的项目、备份和已上传到 YouTube 的视频不受影响。</li>
 </ol>
 
 <h2 id="quota">6. 上传限额</h2>
@@ -161,14 +161,14 @@
 	</li>
 	<li>
 		<h3>检查并上传</h3>
-		<p>fishcut 默认向 TikTok 发送草稿，由您在 TikTok 应用中自行发布。如果有直接发布权限，fishcut 会查询账号的最新设置，由您确认视频、公开范围、商业内容披露和音乐使用条件，并表示同意。定时发送要求这台电脑处于开机状态。</p>
-		<p>Instagram 可以选择普通 Reels，或先向非粉丝公开的试播 Reels（Trial Reels）。您可以指定封面、合作者和音频。如果您另行连接了 Drive，无论视频长短，每次向 Instagram 发送时都会上传一份副本，并共享给任何知道链接的人。发布后，Drive 中的副本和共享仍会保留。</p>
+		<p>fishcut 默认向 TikTok 发送草稿，由您在 TikTok 应用中自行发布。如果有直接发布权限，fishcut 会查询账号的最新设置，由您确认视频、公开范围和商业内容披露，并同意音乐使用条件和适用的品牌内容条件。定时发送要求这台电脑处于开机状态，并且 fishcut 正在运行。如果合上盖子或电脑进入睡眠，可能会错过发送时间。</p>
+		<p>对于 Instagram，您可以选择普通 Reels，或先向非粉丝公开的试播 Reels（Trial Reels）。您可以指定封面、合作者和音频。如果您另行连接了 Drive，无论视频长短，都会通过 Drive 中的副本发送到 Instagram。如已有相同的副本则重复使用，没有则上传新的副本，并共享给任何知道链接的人。发布后，Drive 中的副本和共享仍会保留。</p>
 	</li>
 	<li>
 		<h3>读取指标</h3>
 		<p>“指标”页面读取已连接账号的帖子和表现。如果 TikTok 提供，您还可以在频道设置中查看个人简介、认证标识和主页链接。如果您设置了另行授权的 TikTok Business 令牌，并且该令牌与已连接频道属于同一账号，fishcut 还会读取匹配视频的观看时长、完播率和流量来源。对于 Instagram，经您允许后，fishcut 会读取成效分析和评论，并发送您检查过的回复或评论管理请求。</p>
 		<p>查找公开视频的方式有：用 YouTube API 密钥搜索，查询 Instagram 公开专业账户和搜索话题标签，查询 TikTok 公开链接的信息和搜索热门视频。如果您选择搜索 Instagram 音频或话题标签，Facebook 用户令牌也会保存在钥匙串中。搜索 TikTok 热门视频需要另行获得 Discovery 批准，还需要广告主 ID 和专用令牌。</p>
-		<p>如果“设置”的发布页面中有 TikTok Business，请在账号视频分析中选择发布频道，然后用同一账号授权。如需搜索热门视频，请另行授权 Discovery，并从已授权的列表中选择广告主。断开连接时，fishcut 也会请求 TikTok 取消授权。如果只在设备上删除，TikTok 上的授权仍然有效。</p>
+		<p>如果“设置”的发布页面中有 TikTok Business，请在账号视频分析中选择发布频道，然后用同一账号授权。如需搜索热门视频，请另行授权 Discovery，并从已授权的列表中选择广告主。断开连接时，fishcut 也会请求 TikTok 取消授权。如果选择“이 기기에서만 지우기”（只在这台设备上删除），TikTok 上的授权仍然有效。</p>
 	</li>
 	<li>
 		<h3>断开连接并取消授权</h3>

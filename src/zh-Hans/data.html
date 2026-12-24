@@ -7,11 +7,11 @@
 		<tr><th scope="col">连接</th><th scope="col">用途</th></tr>
 	</thead>
 	<tbody>
-		<tr><th scope="row">YouTube</th><td>上传视频并设置缩略图（<code>youtube.upload</code>），读取频道和视频信息、公开状态和定时发布时间（<code>youtube.readonly</code>），读取观看时长、留存率和展示次数相关指标（<code>yt-analytics.readonly</code>）</td></tr>
+		<tr><th scope="row">YouTube</th><td>上传视频并设置缩略图（<code>youtube.upload</code>），读取频道和视频信息、公开状态和定时发布时间（<code>youtube.readonly</code>），读取观看时长、留存率、展示次数、流量来源和观众构成（<code>yt-analytics.readonly</code>）</td></tr>
 		<tr><th scope="row">YouTube（如另行选择）</th><td>读取收入报告（<code>yt-analytics-monetary.readonly</code>），修改视频信息和定时发布、添加字幕、发表和管理评论（<code>youtube.force-ssl</code>）</td></tr>
-		<tr><th scope="row">Instagram</th><td>发布视频，读取点赞数、评论数、播放量、覆盖人数、观看时长和账号成效分析（Insights）。经您允许后，可以读取、回复和管理评论。</td></tr>
+		<tr><th scope="row">Instagram</th><td>发布视频，读取点赞数和评论数。经您允许后，可以读取播放量、覆盖人数、观看时长和账号成效分析（Insights），以及读取、回复和管理评论。</td></tr>
 		<tr><th scope="row">TikTok</th><td>发送视频（默认作为草稿发送到收件箱），读取已连接账号的个人资料和视频指标</td></tr>
-		<tr><th scope="row">Google Drive（如已连接）</th><td>每次向 Instagram 发送视频时，创建一份任何知道链接的人都能查看的视频副本（<code>drive.file</code>）</td></tr>
+		<tr><th scope="row">Google Drive（如已连接）</th><td>向 Instagram 发送视频时，创建视频副本或重复使用相同的副本，并共享给任何知道链接的人查看（<code>drive.file</code>）</td></tr>
 	</tbody>
 </table>
 <p>在应用中，您检查公开范围、是否面向儿童、合成内容和定时发布时间，最后的上传按钮由人按下。可用功能取决于安装的版本、平台审核和账号权限。</p>
@@ -20,14 +20,15 @@
 <ul>
 	<li>账号令牌存储在 macOS 钥匙串中，指标和发布记录存储在这台电脑的本地文件夹中。</li>
 	<li>YouTube 上传请求和频道确认请求从这台电脑直接发送到 Google 和 YouTube，中间没有服务器。</li>
-	<li>使用内置的 Instagram 和 TikTok 连接时，中继服务器会处理令牌，但不存储令牌。视频和指标不经过中继服务器。</li>
+	<li>使用内置的 Instagram 和 TikTok 连接，以及连接 TikTok Business 时，中继服务器会处理令牌，但不存储令牌。视频和指标不经过中继服务器。</li>
 	<li>账号指标不会被出售，也不会跨用户合并。</li>
+	<li>如果您向 AI 智能体提出需要指标的问题或任务，所读取的内容会发送给您所选模型的服务。</li>
 </ul>
 
 <h2 id="revoke">断开连接</h2>
 <ul>
 	<li>断开 YouTube 连接时，fishcut 会删除令牌，并请求 Google 取消授权。您也可以在 <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener">Google 账号权限管理</a>中取消授权。</li>
-	<li>断开 TikTok 连接时，fishcut 会删除连接令牌，并请求 TikTok 取消授权。请在 <a href="https://www.tiktok.com/setting" target="_blank" rel="noopener">TikTok 设置</a>中确认权限。</li>
+	<li>断开 TikTok 连接时，fishcut 会删除发布连接的令牌，并请求 TikTok 取消授权。请在 <a href="https://www.tiktok.com/setting" target="_blank" rel="noopener">TikTok 设置</a>中确认权限。</li>
 	<li>断开 Drive 连接后，已共享的副本仍会保留。</li>
 </ul>
 
